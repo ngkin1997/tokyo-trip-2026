@@ -398,7 +398,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="food">
     <div class="eyebrow">餐廳與訂位</div>
     <h2>百年老店</h2>
-    <p class="lede">照每天路線排入（2026-12-06），公休日已逐家對過：朝日寿司週六日休、神田まつや週日週一休、ぽん多週一休、煉瓦亭週日休、今半 12 月店休 1、8、16、23、31 日。資料取自 Gurunavi、Tabelog 和店家官網（2026-11-29；今半年末公告 2026-12-04）。</p>
+    <p class="lede">2026-12-06 依 <b>Tabelog 3.5 以上、平價為主</b>重選，貴的只留 2 家（ぽん多本家、人形町今半）。分數、價位是當天在 Tabelog 店家頁核對的；營業時間以官網為準，沒有官網的以 Tabelog 店家資訊為準。不到 3.5 而拿掉的：朝日寿司 3.34、大黒家 3.49、煉瓦亭 3.49、上野藪そば 3.49、玉ひで 3.49、船橋屋 3.49。</p>
     <div class="tw"><table style="min-width:860px">
       <thead><tr><th>日期</th><th>店家</th><th>地址・電話</th><th>營業時間・公休</th><th>訂位</th></tr></thead>
       <tbody id="foodbody"></tbody>
@@ -406,11 +406,10 @@ footer{margin-top:40px;padding-bottom:48px}
     <div class="card" style="margin-top:18px">
       <h3>訂位小抄</h3>
       <ul style="margin:10px 0 0;padding-left:1.1em">
-        <li>要先訂（皆 2 位）：朝日寿司 12/25 18:30（電話 03-3255-0889）、ぽん多本家 12/26 17:30（電話 03-3831-2351）、人形町今半 12/30 11:30（TableCheck 或電話，一定要訂）。</li>
-        <li>不收訂位、現場排：神田まつや 12/26 午餐、大黒家 12/28 11:00 開門就去、煉瓦亭 12/28 17:30 晚餐。</li>
-        <li>要給店家：日期、時間、人數、護照英文姓、台灣手機號碼（+886 開頭，去掉開頭 0）。</li>
-        <li>電話範本：<b>「12月25日の18時半に2名で予約をお願いします。台湾から来ています。名前は（姓の羅馬拼音）です。」</b></li>
-        <li>備案：朝日寿司訂不到 → 神田「すし定」（第三方資料，週五有開）；想吃鰻魚 → 12/28 午餐改駒形前川（要訂）。12/29 池袋、中野那天路線上沒有清單裡的老店，現場找。</li>
+        <li>要先訂（皆 2 位）：ぽん多本家 12/26 17:30（電話 03-3831-2351）、人形町今半 12/30 11:30（TableCheck 或電話，一定要訂）。</li>
+        <li>不收訂位、現場排：喜楽、神田まつや、並木藪蕎麦、六厘舎、無敵家、青葉。拉麵店多半是先買餐券再排隊。</li>
+        <li>電話範本：<b>「12月26日の17時半に2名で予約をお願いします。台湾から来ています。名前は（姓の羅馬拼音）です。」</b></li>
+        <li>官網核對：今半（12/30 正常營業）、六厘舎（店址）已在官網確認；神田まつや官網憑證錯誤打不開；無敵家、青葉官網沒列營業時間；ぽん多、並木藪蕎麦、喜楽沒有官網，以 Tabelog 店家資訊為準。12/29 起年末營業都要再確認。</li>
       </ul>
     </div>
   </section>
@@ -528,13 +527,12 @@ footer{margin-top:40px;padding-bottom:48px}
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">4</span><div><h3>餐廳訂位</h3><p class="note">3 家要先訂，其他現場排</p></div></div>
+        <div class="bk-hd"><span class="step">4</span><div><h3>餐廳訂位</h3><p class="note">2 家要先訂，其他現場排</p></div></div>
         <div class="links">
-          <a class="btn ghost" href="tel:+81332550889">朝日寿司 12/25 18:30（03-3255-0889）</a>
           <a class="btn ghost" href="tel:+81338312351">ぽん多本家 12/26 17:30（03-3831-2351）</a>
           <a class="btn" href="https://www.tablecheck.com/th/imahanhonten" target="_blank" rel="noopener">人形町今半 12/30 11:30</a>
         </div>
-        <ul class="bk-notes"><li>今半官網公告 12/30 正常營業；12 月店休日 1、8、16、23、31 日。</li><li>ぽん多晚餐幾點開始、朝日寿司晚餐幾點結束都沒查到，訂位時一起問。</li></ul>
+        <ul class="bk-notes"><li>今半官網公告 12/30 正常營業；12 月店休日 1、8、16、23、31 日。</li><li>ぽん多週六晚餐 16:30 開始（Tabelog 2026/09 更新）。</li></ul>
       </article>
 
       <article class="card bk">
@@ -576,20 +574,20 @@ d6:`<svg viewBox="0 0 240 150" role="img" aria-label="壽喜燒鍋與銀座鐘�
 
 /* ---------- restaurants ---------- */
 const R={
-matsuya:{name:'神田まつや 本店',year:1884,dish:'蕎麥麵',addr:'東京都千代田区神田須田町1-13',tel:'03-3251-1556',hours:'週二至五 11:00–20:30、週六 11:00–19:30；週日、週一公休（12/26 週六營業）',res:'no',resTxt:'不收訂位，直接排隊',day:'12/25 午'},
-asahi:{name:'朝日寿司 総本店',year:1805,dish:'壽司',addr:'東京都千代田区神田松永町17 アサヒKビル1F',tel:'03-3255-0889',hours:'11:30–14:00、17:00–（晚餐結束時間未載）；週六、週日、國定假日公休（12/25 週五營業）',res:'rec',resTxt:'可電話預約，建議先訂 18:00；晚餐結束時間一起問。秋葉原站走路約 2 分',day:'12/25 晚'},
-daikokuya:{name:'大黒家天麩羅',year:1887,dish:'天丼',addr:'東京都台東区浅草1-38-10',tel:'03-3844-1111',hours:'11:00–20:00，無休',res:'ask',resTxt:'資料未載訂位，可電話問；用餐尖峰要排隊',day:'12/26 午'},
-komagata:{name:'駒形前川 浅草本店',year:'江戶文政年間',dish:'鰻魚',addr:'東京都台東区駒形2-1-29',tel:'050-5485-1187',hours:'11:30–21:00（L.O. 20:30），年中無休',res:'must',resTxt:'備選：想吃鰻魚就把 12/28 午餐從大黒家換成這家，要先訂。Gurunavi 網路預約或電話',book:'https://r.gnavi.co.jp/plan/g113300/plan-reserve/plan/plan_list/#wrapper',day:'12/26 晚'},
-ponta:{name:'ぽん多本家',year:1905,dish:'炸豬排',addr:'東京都台東区上野3-23-3',tel:'03-3831-2351',hours:'週二至日 11:00–14:00（L.O. 13:45）；晚餐至 20:20（L.O. 19:45）；週一公休（12/26 週六營業；晚餐幾點開始未查）',res:'rec',resTxt:'建議訂，2 人以上可電話預約',day:'12/27 午'},
-yabu:{name:'上野藪そば',year:1892,dish:'蕎麥麵',addr:'東京都台東区上野6-9-16',tel:'03-3831-4728',hours:'11:30–21:00（L.O. 20:30）；週三公休（12/27 週日營業）',res:'ask',resTxt:'資料未載訂位，可電話問',day:'12/27 晚'},
-imahan:{name:'人形町今半 本店',year:1895,dish:'壽喜燒',addr:'東京都中央区日本橋人形町2-9-12',tel:'03-3666-7006',hours:'平日 11:00–15:00／17:00–22:00、週末假日 11:00–22:00；12 月店休日 1、8、16、23、31 日；官網公告 12/29、12/30 正常營業',res:'must',resTxt:'必訂。TableCheck 網路預約或電話；午餐平均預算約 ¥6,000／人',book:'https://www.tablecheck.com/th/imahanhonten',day:'12/28 午'},
-rengatei:{name:'煉瓦亭',year:1895,dish:'元祖蛋包飯',addr:'東京都中央区銀座3-5-16',tel:'03-3561-3882',hours:'週一至六 11:15–15:00（L.O. 14:00）、17:30–21:00（L.O. 20:00）；週日公休（12/28 週一營業）',res:'no',resTxt:'多數資料寫不收訂位，現場排隊；剛吃完今半，建議兩人分一份「元祖オムライス」',day:'12/28 下午'},
-izuei:{name:'伊豆榮 本店（備選）',year:'約 300 年',dish:'鰻魚',addr:'東京都台東区上野2-12-22',tel:'03-3831-0954',hours:'11:00–21:00（L.O. 20:15）；不定休，12/31、1/1 休',res:'rec',resTxt:'建議電話訂；週末午餐不收訂位',day:'備選'}
+kiraku:{name:'中華麺店 喜楽',year:1952,dish:'中華麵（炸蔥醬油拉麵）',addr:'東京都渋谷区道玄坂2-17-6',tel:'未查',hours:'11:30–20:30；週三公休（12/25 週五營業）',res:'no',resTxt:'Tabelog 3.74（5,071 則）・～¥999・拉麵百名店；不收訂位，排隊',tabelog:'https://tabelog.com/tokyo/A1303/A130301/13001705/',price:'平價'},
+matsuya:{name:'神田まつや 本店',year:1884,dish:'蕎麥麵',addr:'東京都千代田区神田須田町1-13',tel:'03-3251-1556',hours:'週二至五 11:00–20:30、週六 11:00–19:30；週日週一公休（12/26 週六營業）',res:'no',resTxt:'Tabelog 3.65（3,258 則）・¥1,000–1,999；不收訂位，排隊',tabelog:'https://tabelog.com/tokyo/A1310/A131002/13000340/',price:'平價'},
+ponta:{name:'ぽん多本家',year:1905,dish:'炸豬排',addr:'東京都台東区上野3-23-3',tel:'03-3831-2351',hours:'週二至六 11:00–14:00（L.O. 13:45）、16:30–20:20（L.O. 19:45）；週一公休（12/26 週六營業）',res:'rec',resTxt:'Tabelog 3.77（2,085 則）・晚餐 ¥6,000–7,999（貴）；2 人以上可電話訂',tabelog:'https://tabelog.com/tokyo/A1311/A131101/13003587/',price:'貴'},
+namiki:{name:'並木藪蕎麦',year:1913,dish:'蕎麥麵',addr:'東京都台東区雷門2-11-9',tel:'未查',hours:'11:00–19:00；週三、週四公休（12/28 週一營業）',res:'no',resTxt:'Tabelog 3.66（2,699 則）・¥1,000–1,999；不收訂位',tabelog:'https://tabelog.com/tokyo/A1311/A131102/13003650/',price:'平價'},
+rokurinsha:{name:'六厘舎 東京駅東京ラーメンストリート',year:'—',dish:'沾麵',addr:'東京都千代田区丸の内1-9-1 東京駅一番街 B1F',tel:'03-3286-0166',hours:'07:30–09:45、10:00–23:00（L.O. 22:30）；無休（Tabelog）',res:'no',resTxt:'Tabelog 3.77（7,967 則）・～¥999・拉麵百名店；跟東京動漫人物街同在一番街 B1',tabelog:'https://tabelog.com/tokyo/A1302/A130201/13093047/',price:'平價'},
+mutekiya:{name:'無敵家',year:'—',dish:'豚骨拉麵',addr:'東京都豊島区南池袋1-17-1 崎本ビル',tel:'未查',hours:'10:30–翌 03:30（Tabelog）',res:'no',resTxt:'Tabelog 3.60（2,111 則）・～¥999；排隊名店',tabelog:'https://tabelog.com/tokyo/A1305/A130501/13003927/',price:'平價'},
+aoba:{name:'中華そば 青葉 中野本店',year:'—',dish:'中華そば・沾麵',addr:'東京都中野区中野5-58-1',tel:'03-3388-5552',hours:'10:30–21:00（Tabelog）；官網去年有公告年末營業',res:'no',resTxt:'Tabelog 3.54（1,819 則）・～¥999',tabelog:'https://tabelog.com/tokyo/A1319/A131902/13001092/',price:'平價'},
+imahan:{name:'人形町今半 本店',year:1895,dish:'壽喜燒',addr:'東京都中央区日本橋人形町2-9-12',tel:'03-3666-7006',hours:'平日 11:00–15:00／17:00–22:00；12 月店休日 1、8、16、23、31 日；官網公告 12/29、12/30 正常營業',res:'must',resTxt:'Tabelog 3.67（1,560 則）・午餐 ¥5,000–5,999（貴）；TableCheck 或電話一定要訂',book:'https://www.tablecheck.com/th/imahanhonten',tabelog:'https://tabelog.com/tokyo/A1302/A130204/13003059/',price:'貴'},
+dozeu:{name:'駒形どぜう 本店（備選）',year:1801,dish:'泥鰍鍋',addr:'東京都台東区駒形1-7-12',tel:'未查',hours:'11:00–20:00；不定休',res:'ask',resTxt:'Tabelog 3.59（2,131 則）・¥3,000–3,999（中價）；12/28 午餐想換口味的備選',tabelog:'https://tabelog.com/tokyo/A1311/A131102/13003684/',price:'中價'}
 };
 const RB={must:['必訂','hot'],rec:['建議訂','acc'],no:['不收訂位','ok'],ask:['電話確認','']};
 const rbadge=k=>`<span class="pill ${RB[k][1]}">${RB[k][0]}</span>`;
 
-const DAYLBL={asahi:'12/25 晚',matsuya:'12/26 午',ponta:'12/26 晚',daikokuya:'12/28 午',rengatei:'12/28 晚',imahan:'12/30 午',komagata:'備選・12/28 午',yabu:'備選',izuei:'備選'};for(const k in DAYLBL)R[k].day=DAYLBL[k]; // 2026-12-06：照每天路線排入
+const DAYLBL={kiraku:'12/25 晚',matsuya:'12/26 午',ponta:'12/26 晚',namiki:'12/28 午',rokurinsha:'12/28 晚',mutekiya:'12/29 午',aoba:'12/29 晚',imahan:'12/30 午',dozeu:'備選'};for(const k in DAYLBL)R[k].day=DAYLBL[k]; // 2026-12-06：Tabelog 3.5 以上、平價為主，貴的只有今半、ぽん多
 
 /* ---------- 補一張 Day 2 插圖（鳥居＋澀谷高樓） ---------- */
 ART.d7=`<svg viewBox="0 0 240 150" role="img" aria-label="鳥居與澀谷高樓"><rect x="22" y="30" width="96" height="9" rx="3" fill="var(--hot)"/><rect x="30" y="46" width="80" height="7" fill="var(--hot)"/><rect x="38" y="39" width="9" height="96" fill="var(--hot)"/><rect x="93" y="39" width="9" height="96" fill="var(--hot)"/><g fill="var(--ok)" opacity=".85"><circle cx="16" cy="118" r="16"/><circle cx="124" cy="120" r="14"/></g><rect x="150" y="20" width="40" height="116" fill="var(--ink)"/><rect x="194" y="52" width="32" height="84" fill="var(--accent)"/><g fill="var(--warm)"><rect x="158" y="32" width="8" height="8"/><rect x="174" y="32" width="8" height="8"/><rect x="158" y="50" width="8" height="8"/><rect x="174" y="66" width="8" height="8"/><rect x="200" y="64" width="8" height="8"/><rect x="212" y="84" width="8" height="8"/></g><g stroke="var(--surface)" stroke-width="3"><path d="M140 140 L236 140"/><path d="M150 132 L230 132" stroke-dasharray="6 5"/></g></svg>`;
@@ -605,15 +603,15 @@ const DAYS=[
  {t:'10:00',x:'京王百貨店 B1「我的英雄學院 聖誕市集」快閃店（12/25 最後一天，17:00 關門），之後逛新宿百貨、Bic Camera。'},
  {t:'14:06',x:'新宿搭 JR 埼京線到澀谷：澀谷十字路口、澀谷 PARCO 6F（JUMP SHOP 澀谷；任天堂 TOKYO、寶可夢中心 SHIBUYA、CAPCOM STORE 也在 PARCO，樓層以現場為準）。',go:'12 分，¥200'},
  {t:'16:00',x:'SHIBUYA SKY 看夕陽和夜景（要事先預約時段）。',go:'在澀谷站正上方的 Scramble Square'},
- {t:'17:46',x:'澀谷搭 JR 山手線到秋葉原，晚餐朝日寿司 総本店（1805，壽司；週五有開）。',go:'18:23 到，全程 40 分，¥260；建議先電話訂 18:30'},
- {t:'20:12',x:'秋葉原搭 JR 山手線回大塚。',go:'全程 29 分，¥210'}],meals:['asahi']},
+ {t:'17:40',x:'晚餐：中華麺店 喜楽（1952，Tabelog 3.74，一碗不到 ¥1,000；週五有開，不收訂位）。',go:'從 SHIBUYA SKY 走 9 分（550 m）'},
+ {t:'18:54',x:'澀谷搭 JR 山手線直達大塚。',go:'全程 31 分，¥210'}],meals:['kiraku']},
 {n:3,date:'12/26',wd:'六',title:'秋葉原動漫＋阿美橫町',art:'d3',tags:['動漫','扭蛋','鋼彈'],items:[
  {t:'09:36',x:'大塚搭 JR 山手線直達秋葉原。',go:'飯店到 Animate 全程 26 分，¥210'},
  {t:'10:00',x:'Animate 秋葉原（我英官方周邊）。'},
- {t:'11:30',x:'午餐：神田まつや（1884，蕎麥麵；週六有開，不收訂位要排隊）。',go:'從 Animate 走 9 分（650 m）'},
+ {t:'11:30',x:'午餐：神田まつや（1884，蕎麥麵，Tabelog 3.65，¥1,000–1,999；週六有開，不收訂位要排隊）。',go:'從 Animate 走 9 分（650 m）'},
  {t:'下午',x:'駿河屋 本館與駅前店，友都八喜 Akiba 6 樓（模型、鋼彈），秋葉原扭蛋會館。'},
  {t:'16:05',x:'秋葉原搭日比谷線到上野，逛阿美橫町（藥妝、零食）。',go:'13 分，¥180；也可搭山手線 12 分'},
- {t:'17:30',x:'晚餐：ぽん多本家（1905，炸豬排；週六有開，週一休）。',go:'從阿美橫町走 7 分（550 m）；建議電話訂，晚餐幾點開始未查'},
+ {t:'17:30',x:'晚餐：ぽん多本家（1905，炸豬排，Tabelog 3.77；晚餐 ¥6,000–7,999，這趟兩家貴的之一；週六 16:30 開始）。',go:'從阿美橫町走 7 分（550 m）；建議電話訂'},
  {t:'19:05',x:'御徒町搭 JR 山手線回大塚。',go:'全程 23 分，¥210'}],meals:['matsuya','ponta']},
 {n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
  {t:'07:46',x:'大塚搭 JR 山手線到東京站，08:20 在八重洲南口 5 號乘車處搭 JR 巴士直達迪士尼海洋。',go:'08:47 到，¥990；全程只走約 10 分'},
@@ -621,20 +619,21 @@ const DAYS=[
  {t:'21:10',x:'迪士尼海洋搭巴士到新宿 BUSTA，再轉 JR 山手線回大塚。',go:'22:17 到飯店，¥1,210'}],meals:[],note:'12/25 是聖誕節最後一天，票價最高（¥12,400），過去兩年 12/25 的熱門設施等待時間都不比 12/27 短；12/29 最擠。巴士要不要預約未查。用餐在園內。'},
 {n:5,date:'12/28',wd:'一',title:'淺草寺＋晴空塔商場＋東京車站動漫街',art:'d2',tags:['美景②','JUMP SHOP','寶可夢'],items:[
  {t:'08:06',x:'大塚搭山手線到上野，轉銀座線到淺草，一早逛雷門、淺草寺、仲見世通。',go:'08:35 到，¥390'},
- {t:'11:00',x:'午餐：大黒家天麩羅（1887，天丼；無休，11:00 開門就去比較不用排）。想吃鰻魚可改駒形前川（要訂位）。'},
+ {t:'11:00',x:'午餐：並木藪蕎麦（1913，Tabelog 3.66，¥1,000–1,999；週一有開，週三四休）。想換口味可改駒形どぜう（3.59，¥3,000–3,999）。',go:'在雷門南邊，走幾分鐘（未查）'},
  {t:'12:12',x:'淺草搭東武晴空塔線到押上：晴空塔商場 Solamachi（JUMP SHOP 4F、寶可夢中心等），不上展望台。',go:'8 分，¥160'},
  {t:'14:30',x:'押上搭半藏門線，走到東京車站一番街「東京動漫人物街」（JUMP SHOP、寶可夢、吉卜力等角色店）。',go:'約 23 分，¥210'},
- {t:'17:07',x:'東京站搭丸之內線到銀座，17:30 晚餐：煉瓦亭（1895，元祖蛋包飯；週一有開，不收訂位）。',go:'13 分，¥180'},
- {t:'19:10',x:'有樂町搭 JR 山手線回大塚。',go:'全程 36 分，¥260'}],meals:['daikokuya','rengatei']},
+ {t:'17:30',x:'晚餐：六厘舎（沾麵，Tabelog 3.77，不到 ¥1,000），就在同一層的東京拉麵街，不用再移動。'},
+ {t:'18:30',x:'東京站搭 JR 山手線直達大塚。',go:'全程 31 分，¥260'}],meals:['namiki','rokurinsha']},
 {n:6,date:'12/29',wd:'二',title:'池袋＋中野百老匯',art:'d5',tags:['動漫','扭蛋','二手周邊'],items:[
  {t:'10:03',x:'大塚站前搭都電荒川線到東池袋四丁目：太陽城（寶可夢中心、扭蛋專賣店、南夢宮）、Animate 池袋本店、乙女路。',go:'5 分，¥170；直接走要 16 分'},
- {t:'13:03',x:'太陽城搭公車到池袋 PARCO：JUMP SHOP 池袋（B2F）、Bic Camera。',go:'11 分，¥240；走路 10 分也可以'},
+ {t:'13:03',x:'太陽城搭公車到池袋 PARCO：JUMP SHOP 池袋（B2F）、Bic Camera；午餐無敵家（豚骨拉麵，Tabelog 3.60，不到 ¥1,000，在池袋站南側，常排隊）。',go:'公車 11 分，¥240；PARCO 走到無敵家距離未查'},
  {t:'15:04',x:'池袋搭山手線轉東西線到中野：中野百老匯（Mandarake 等二手動漫、模型）。',go:'21 分，¥340；年末營業時間未查'},
- {t:'20:06',x:'中野搭東西線轉 JR 山手線回大塚。',go:'全程 30 分，¥380'}],meals:[],note:'中野百老匯很多店中午才開、晚上 8 點左右關，所以排在下午。這天路線上沒有清單裡的老店，午晚餐在池袋、中野現場找；伴手禮這天買齊。'},
+ {t:'19:00',x:'晚餐：中華そば 青葉 中野本店（Tabelog 3.54，不到 ¥1,000），在中野百老匯附近。'},
+ {t:'20:06',x:'中野搭東西線轉 JR 山手線回大塚。',go:'全程 30 分，¥380'}],meals:['mutekiya','aoba'],note:'中野百老匯很多店中午才開、晚上 8 點左右關，所以排在下午。兩餐都是平價拉麵，不想連吃兩碗可把其中一餐改成池袋百貨美食街；伴手禮這天買齊。'},
 {n:7,date:'12/30',wd:'三',title:'人形町今半午餐，傍晚回家',art:'d6',tags:['回程日','壽喜燒'],items:[
  {t:'早上',x:'退房，行李寄放在飯店櫃台（寄放規定入住時問）。'},
  {t:'10:56',x:'大塚搭 JR 山手線轉日比谷線到人形町。',go:'11:29 到，全程 37 分，¥390'},
- {t:'11:30',x:'午餐：人形町今半 本店（1895，壽喜燒；官網公告 12/30 正常營業，一定要先訂）。'},
+ {t:'11:30',x:'午餐：人形町今半 本店（1895，壽喜燒，Tabelog 3.67；午餐 ¥5,000–5,999，這趟兩家貴的之一；官網公告 12/30 正常營業，一定要先訂）。'},
  {t:'12:56',x:'人形町搭日比谷線轉 JR 山手線回大塚，回飯店拿行李。',go:'13:28 到，全程 36 分，¥390'},
  {t:'14:06',x:'從飯店出發：大塚搭山手線到日暮里，轉 Skyliner，15:01 到成田 T2。',go:'¥2,780；晚一點也可以 14:21（15:21 到）或 14:44（15:42 到）'},
  {t:'18:25',x:'台灣虎航 IT203 起飛，21:50 回到桃園。'}],meals:['imahan'],note:'LCC 櫃台通常起飛前 50 分鐘關閉，15 點多到機場很寬裕。'}
@@ -659,11 +658,13 @@ const PL={
   ikeparco:{n:'池袋 PARCO',q:'池袋PARCO',c:[35.7302,139.7118]},
   nakano:{n:'中野百老匯',q:'中野ブロードウェイ',c:[35.7090,139.6656]},
   ikebukuro:{n:'池袋站',q:'池袋駅',c:[35.7295,139.7109]},
-  asahi:{n:'朝日寿司 総本店',q:'朝日寿司 総本店 東京都千代田区神田松永町17',c:[35.7003,139.7753]},
+  kiraku:{n:'中華麺店 喜楽',q:'中華麺店 喜楽 渋谷区道玄坂2-17-6',c:[35.6576,139.6975]},
+  namiki:{n:'並木藪蕎麦',q:'並木藪蕎麦 東京都台東区雷門2-11-9',c:[35.7100,139.7958]},
+  rokurinsha:{n:'六厘舎（東京拉麵街）',q:'六厘舎 東京駅東京ラーメンストリート',c:[35.6800,139.7680]},
+  mutekiya:{n:'無敵家',q:'無敵家 池袋',c:[35.7276,139.7114]},
+  aoba:{n:'青葉 中野本店',q:'中華そば 青葉 中野本店',c:[35.7080,139.6660]},
   matsuya:{n:'神田まつや',q:'神田まつや 東京都千代田区神田須田町1-13',c:[35.6957,139.7700]},
   ponta:{n:'ぽん多本家',q:'ぽん多本家 東京都台東区上野3-23-3',c:[35.7086,139.7733]},
-  daikoku:{n:'大黒家天麩羅',q:'大黒家天麩羅 東京都台東区浅草1-38-10',c:[35.7117,139.7955]},
-  rengatei:{n:'煉瓦亭',q:'煉瓦亭 東京都中央区銀座3-5-16',c:[35.6728,139.7660]},
   imahan:{n:'人形町今半 本店',q:'人形町今半 本店',c:[35.6857,139.7836]}
 };
 const LN={
@@ -675,8 +676,8 @@ const LEGS={
 1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'20:43','20:43 → 21:20 日暮里 → 21:29 山手線 → 21:38 大塚 → 21:42 到飯店',2780,'¥2,780','只轉一次車；步行合計約 7 分；下一班 21:03 → 22:01']],
 2:[['hotel','keio','r',['walk','yamanote','walk'],'09:32','大塚 09:36 → 新宿，全程 21 分',210,'¥210','步行合計 7 分；京王百貨店和新宿站西口相連'],
    ['keio','shibuya','r',['walk','saikyo','walk'],'14:01','新宿 14:06 → 澀谷，全程 12 分',200,'¥200','步行合計 8 分；也可搭山手線 15 分'],
-   ['sky','asahi','r',['walk','yamanote','walk'],'17:43','澀谷 17:46 → 秋葉原 → 18:23 朝日寿司，全程 40 分',260,'¥260','步行合計 9 分'],
-   ['asahi','hotel','r',['walk','yamanote','walk'],'20:05','秋葉原 20:12 → 大塚，全程 29 分',210,'¥210','步行合計 11 分']],
+   ['sky','kiraku','w',['walk'],'17:30','步行 9 分（550 m）',0,'免費','晚餐喜楽'],
+   ['kiraku','hotel','r',['walk','yamanote','walk'],'18:46','澀谷 18:54 → 大塚，全程 31 分',210,'¥210','步行合計 12 分']],
 3:[['hotel','akiba','r',['walk','yamanote','walk'],'09:32','大塚 09:36 → 秋葉原，全程 26 分',210,'¥210','步行合計 9 分；10:00 Animate 開門'],
    ['akiba','matsuya','w',['walk'],'11:20','步行 9 分（650 m）',0,'免費','午餐神田まつや，不收訂位'],
    ['matsuya','yodo','w',['walk'],'13:00','步行（時間看地圖）',0,'免費','駿河屋、友都八喜 6 樓、扭蛋會館都在電器街一帶'],
@@ -686,11 +687,10 @@ const LEGS={
 4:[['hotel','tds','r',['walk','yamanote','bus'],'07:42','大塚 07:46 → 08:07 東京站 → 08:20 八重洲南口 JR 巴士 → 08:45 迪士尼海洋',990,'¥990','步行合計 10 分；比在東京站轉京葉線少走很多'],
    ['tds','hotel','r',['bus','yamanote','walk'],'21:07','21:10 巴士 → 21:55 新宿 BUSTA → 22:02 山手線 → 22:17 到飯店',1210,'¥1,210','步行合計 10 分；巴士是否要預約未查']],
 5:[['hotel','kaminarimon','r',['walk','yamanote','ginza','walk'],'08:02','大塚 08:06 → 上野轉銀座線 → 08:35 雷門',390,'¥390','步行合計 10 分'],
-   ['kaminarimon','daikoku','w',['walk'],'10:50','步行（時間看地圖）',0,'免費','大黒家 11:00 開門'],
-   ['daikoku','skytree','r',['walk','tobu','walk'],'12:07','淺草 12:12 → 東京晴空塔站，全程 8 分',160,'¥160','步行合計 5 分'],
+   ['kaminarimon','namiki','w',['walk'],'10:50','步行（時間看地圖）',0,'免費','並木藪蕎麦 11:00 開門'],
+   ['namiki','skytree','r',['walk','tobu','walk'],'12:07','淺草 12:12 → 東京晴空塔站，全程 8 分',160,'¥160','步行合計 5 分'],
    ['skytree','charst','r',['walk','hanzomon','walk'],'14:30','押上 半藏門線，走到東京車站一番街，全程約 23 分',210,'¥210','步行合計 11 分（13:31 那班實查；14:30 前後班次未逐班查）'],
-   ['charst','rengatei','r',['walk','marunouchi','walk'],'17:00','東京 17:07 → 銀座，全程 13 分',180,'¥180','步行合計 11 分；煉瓦亭晚餐 17:30 開始'],
-   ['rengatei','hotel','r',['walk','yamanote','walk'],'19:02','有樂町 19:10 → 大塚，全程 36 分',260,'¥260','步行合計 12 分']],
+   ['charst','hotel','r',['walk','yamanote','walk'],'18:30','東京 → 大塚，全程 31 分',260,'¥260','步行合計 9 分；晚餐六厘舎就在動漫人物街同一層']],
 6:[['hotel','sunshine','r',['walk','toden','walk'],'10:01','大塚站前 10:03 → 東池袋四丁目（都電 5 分）',170,'¥170','步行合計約 7 分；直接走過去要 16 分'],
    ['sunshine','ikeparco','r',['bus'],'13:01','太陽城 13:03 → 池袋 PARCO（公車 11 分）',240,'¥240','步行合計 4 分；走路 10 分（700 m）也可以'],
    ['ikeparco','nakano','r',['walk','yamanote','tozai','walk'],'15:01','池袋 15:04 → 高田馬場轉東西線 → 中野，全程 21 分',340,'¥340','步行合計 10 分；中野百老匯年末營業時間未查'],
@@ -725,7 +725,7 @@ function renderDay(){
     <div class="hd"><span class="d">Day ${d.n}　${d.date}</span><span class="w">週${d.wd}・${esc(d.title)}</span></div>
     <div class="badge-row" style="margin-top:0">${d.tags.map(t=>`<span class="pill acc">${esc(t)}</span>`).join('')}</div>
     <ul class="tl">${d.items.map(i=>`<li><span class="t">${esc(i.t)}</span><span>${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}</span></li>`).join('')}</ul>
-    ${d.meals.length?`<div class="meals">${d.meals.map(k=>{const r=R[k];return `<div class="meal"><div class="r1"><a class="nm" href="${gmap(r.name+' '+r.addr)}" target="_blank" rel="noopener">${esc(r.name)}</a>${rbadge(r.res)}</div><span class="sm">${esc(r.day)}・${esc(r.dish)}・${typeof r.year==='number'?r.year+' 年創業':esc(r.year)}</span></div>`}).join('')}</div>`:''}
+    ${d.meals.length?`<div class="meals">${d.meals.map(k=>{const r=R[k];return `<div class="meal"><div class="r1"><a class="nm" href="${gmap(r.name+' '+r.addr)}" target="_blank" rel="noopener">${esc(r.name)}</a>${rbadge(r.res)}</div><span class="sm">${esc(r.day)}・${esc(r.dish)}・${typeof r.year==='number'?r.year+' 年創業・':''}${esc(r.resTxt.split('；')[0])}</span></div>`}).join('')}</div>`:''}
     ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
    </div></article>
   <div class="sum"><div><b>${L.length} 段</b><span>移動</span></div><div><b>${fmtKm(total)}</b><span>直線距離合計</span></div><div><b>¥${fare.toLocaleString()}${unk?'+':''}</b><span>交通費／人${unk?'（含未查）':''}</span></div></div>
@@ -783,8 +783,8 @@ const T=[
 ['12/24 晚','成田 T2 → 飯店','Skyliner → 日暮里轉 JR 山手線 → 大塚，走 4 分','20:43 → 21:42（下一班 21:03 → 22:01）','¥2,780'],
 ['12/25','飯店 → 新宿（京王百貨店）','JR 山手線直達','全程 21 分','¥210'],
 ['12/25','新宿 → 澀谷','JR 埼京線（或山手線 15 分）','12 分','¥200'],
-['12/25 晚','澀谷 → 秋葉原（朝日寿司）','JR 山手線','17:46 → 18:23','¥260'],
-['12/25 晚','秋葉原 → 飯店','JR 山手線直達','全程 29 分','¥210'],
+['12/25 晚','SHIBUYA SKY → 喜楽','步行','9 分（550 m）','免費'],
+['12/25 晚','澀谷 → 飯店','JR 山手線直達','全程 31 分','¥210'],
 ['12/26','飯店 → 秋葉原','JR 山手線直達','全程 26 分','¥210'],
 ['12/26','秋葉原 → 上野（阿美橫町）','日比谷線（或山手線 12 分）','13 分','¥180'],
 ['12/26','Animate → 神田まつや','步行','9 分','免費'],
@@ -793,10 +793,9 @@ const T=[
 ['12/27 早','飯店 → 迪士尼海洋','山手線到東京站，八重洲南口 5 號搭 JR 巴士直達','07:42 → 08:47','¥990'],
 ['12/27 晚','迪士尼海洋 → 飯店','巴士到新宿 BUSTA，轉 JR 山手線','21:07 → 22:17','¥1,210'],
 ['12/28','飯店 → 雷門','山手線→上野轉銀座線','08:02 → 08:35','¥390'],
-['12/28','淺草（大黒家）→ 晴空塔','東武晴空塔線','8 分','¥160'],
+['12/28','淺草 → 晴空塔','東武晴空塔線','8 分','¥160'],
 ['12/28','押上 → 東京動漫人物街','半藏門線，走到東京車站一番街','23 分','¥210'],
-['12/28','東京站 → 銀座（煉瓦亭）','丸之內線','13 分','¥180'],
-['12/28 晚','有樂町 → 飯店','JR 山手線直達','全程 36 分','¥260'],
+['12/28 晚','東京站 → 飯店','JR 山手線直達','全程 31 分','¥260'],
 ['12/29','飯店 → 池袋太陽城','都電荒川線（大塚站前→東池袋四丁目）','5 分','¥170'],
 ['12/29','太陽城 → 池袋 PARCO','公車（或走路 10 分）','11 分','¥240'],
 ['12/29','池袋 → 中野百老匯','山手線→高田馬場轉東西線','全程 21 分','¥340'],
@@ -808,13 +807,13 @@ const T=[
 $('#transitbody').innerHTML=T.map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${esc(r[4])}</td></tr>`).join('');
 
 /* ---------- food table（暫不排入行程） ---------- */
-const order=['asahi','matsuya','ponta','daikokuya','rengatei','imahan','komagata','yabu','izuei'];
+const order=['kiraku','matsuya','ponta','namiki','rokurinsha','mutekiya','aoba','imahan','dozeu'];
 $('#foodbody').innerHTML=order.map(k=>{const r=R[k];return `<tr>
  <td class="n">${esc(r.day)}</td>
  <td><div class="stack"><a class="rest-name" href="${gmap(r.name.replace('（備選）','')+' '+r.addr)}" target="_blank" rel="noopener">${esc(r.name)}</a><span class="note">${typeof r.year==='number'?r.year+' 年創業':esc(r.year)}・${esc(r.dish)}</span></div></td>
  <td><div class="stack"><span>${esc(r.addr)}</span><span class="note">${esc(r.tel)}</span></div></td>
  <td>${esc(r.hours)}</td>
- <td><div class="stack">${rbadge(r.res)}<span class="note">${esc(r.resTxt)}</span>${r.book?`<a href="${r.book}" target="_blank" rel="noopener">預約連結</a>`:''}</div></td></tr>`}).join('');
+ <td><div class="stack">${rbadge(r.res)}<span class="note">${esc(r.resTxt)}</span>${r.book?`<a href="${r.book}" target="_blank" rel="noopener">預約連結</a>`:''}${r.tabelog?`<a href="${r.tabelog}" target="_blank" rel="noopener">Tabelog</a>`:''}</div></td></tr>`}).join('');
 
 /* ---------- budget（2 人，NT$，不含已付機票、住宿） ---------- */
 const B=[
@@ -833,7 +832,6 @@ const TODO=[
  '預約 SHIBUYA SKY 12/25 夕陽時段（約 16:00 入場）',
  '買 Skyliner 外國人網路優惠票（單程 ¥2,310，12/24、12/30 各一張）',
  '查 12/27 迪士尼往返巴士（東京站八重洲南口出發、回程往新宿 BUSTA）要不要預約',
- '訂位：朝日寿司 12/25 18:30（電話 03-3255-0889）',
  '訂位：ぽん多本家 12/26 17:30（電話 03-3831-2351）',
  '訂位：人形町今半 12/30 11:30（TableCheck 或電話）',
  '入住時問飯店：12/30 退房後能不能寄放行李',
