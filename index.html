@@ -298,7 +298,7 @@ footer{margin-top:40px;padding-bottom:48px}
     <a class="brand" href="#top"><i aria-hidden="true"></i>TOKYO 12/24–30</a>
     <div class="pages" role="tablist" aria-label="切換頁面">
       <button class="pg" role="tab" data-page="trip" aria-selected="true">行程</button>
-      <button class="pg" role="tab" data-page="book" aria-selected="false">訂房・訂位</button>
+      <button class="pg" role="tab" data-page="book" aria-selected="false">要買的票</button>
     </div>
   </div>
 </header>
@@ -309,20 +309,20 @@ footer{margin-top:40px;padding-bottom:48px}
     <div>
       <div class="eyebrow">2026/12/24 – 12/30 · 2 人 · 台灣虎航直飛</div>
       <h1>東京<em>冬日</em>七天</h1>
-      <p class="sub">以淺草橋為基地：秋葉原動漫與扭蛋、淺草、迪士尼海洋，吃遍百年老店。</p>
+      <p class="sub">以 JR 山手線大塚站為基地：澀谷、原宿、淺草、晴空塔、東京鐵塔、秋葉原、池袋與迪士尼海洋，盡量少走路。</p>
       <div class="cta-row">
         <a class="cta primary" href="#days">看每一天 →</a>
-        <button class="cta glass" type="button" data-goto="book">訂房・訂位</button>
+        <button class="cta glass" type="button" data-goto="book">要買的票</button>
       </div>
       <div class="hero-stats">
         <div><b>7 天 6 夜</b><span>12/24（四）→ 12/30（三）</span></div>
-        <div><b>8 間</b><span>百年老店</span></div>
+        <div><b>山手線</b><span>大塚站走 4 分</span></div>
         <div><b>4–13°C</b><span>12 月平均氣溫</span></div>
       </div>
     </div>
 
     <aside class="preview" aria-label="訂位預覽">
-      <div class="ph"><b>訂位預覽</b><span>機票已訂・飯店未訂</span></div>
+      <div class="ph"><b>訂位預覽</b><span>機票、飯店都已訂</span></div>
       <div class="ticket">
         <span class="code">TPE</span><span class="mid">虎航 IT202</span><span class="code">NRT</span>
         <span class="t">12/24 15:35 T1</span><span></span><span class="t r">19:35 T2</span>
@@ -331,10 +331,10 @@ footer{margin-top:40px;padding-bottom:48px}
         <span class="code">NRT</span><span class="mid">虎航 IT203</span><span class="code">TPE</span>
         <span class="t">12/30 18:25 T2</span><span></span><span class="t r">21:50 T1</span>
       </div>
-      <div class="stay"><span>APA 淺草橋站北（建議）<small>6 晚・可免費取消・Booking 12/04</small></span><b>TWD 20,505</b></div>
+      <div class="stay"><span>APA 山手大塚站前塔<small>6 晚・APA 官網訂・大塚站南口走 4 分</small></span><b>已訂 ✓</b></div>
       <div class="tot">
-        <div><small>機票</small><b>已訂 ✓</b></div>
-        <button class="cta primary" type="button" data-goto="book">去訂房 →</button>
+        <div><small>還要買</small><b>迪士尼・SHIBUYA SKY</b></div>
+        <button class="cta primary" type="button" data-goto="book">去買票 →</button>
       </div>
     </aside>
   </div>
@@ -348,7 +348,7 @@ footer{margin-top:40px;padding-bottom:48px}
 
   <section id="dest">
     <div class="sec-hd">
-      <div><div class="eyebrow">目的地</div><h2>五個街區，<span class="grad-text">五種東京</span></h2></div>
+      <div><div class="eyebrow">目的地</div><h2>經典地標，<span class="grad-text">一次走完</span></h2></div>
       <p class="lede">點卡片，直接跳到那天的行程和 Google 地圖路線。</p>
     </div>
     <div class="dest" id="destgrid"></div>
@@ -357,7 +357,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="days">
     <div class="eyebrow">逐日行程＋地圖</div>
     <h2>七天怎麼排、怎麼走</h2>
-    <p class="lede">選 Day 1–7。左邊是當天行程和每一段交通（搭什麼、時刻、票價、距離），點任一段，右邊的 Google 地圖就顯示那段路線；地圖裡的公里數與時間是 Google 實際規劃。時刻、票價是 2026-12-04 從 APA 淺草橋站北出發查的預定時刻表，「直線」距離由座標計算，僅供參考。</p>
+    <p class="lede">選 Day 1–7。左邊是當天行程和每一段交通（搭什麼、時刻、票價、距離），點任一段，右邊的 Google 地圖就顯示那段路線；地圖裡的公里數與時間是 Google 實際規劃。時刻、票價是 2026-12-06 從 APA 山手大塚站前塔出發查的預定時刻表，每段都選步行最少的走法並標出步行分鐘；「直線」距離由座標計算，僅供參考。餐廳先不排。</p>
     <div class="daytabs" role="tablist" id="daytabs"></div>
     <div class="dayview">
       <div id="daypanel"></div>
@@ -376,40 +376,39 @@ footer{margin-top:40px;padding-bottom:48px}
       <p class="lede">不是別人的評價，是這趟規劃時寫下的心願清單。</p>
     </div>
     <div class="wishes">
-      <figure class="wish" style="--wc:var(--d-akiba);margin:0"><q>聖誕節在秋葉原過一整天：Animate、駿河屋、友都八喜 6 樓的鋼彈，扭蛋轉到手軟。</q><figcaption class="who"><i>2</i><span><b>Day 2 · 12/25</b>秋葉原動漫日</span></figcaption></figure>
-      <figure class="wish" style="--wc:var(--d-asakusa);margin:0"><q>在淺草寺求籤，晚上去駒形前川吃鰻魚。</q><figcaption class="who"><i>3</i><span><b>Day 3 · 12/26</b>淺草・晴空塔</span></figcaption></figure>
-      <figure class="wish" style="--wc:var(--d-sea);margin:0"><q>迪士尼海洋玩一整天，看完夜間表演再慢慢回飯店。</q><figcaption class="who"><i>6</i><span><b>Day 6 · 12/29</b>東京迪士尼海洋</span></figcaption></figure>
-      <figure class="wish" style="--wc:var(--d-ueno);margin:0"><q>每一餐都吃百年老店：天丼、蕎麥麵、壽司、炸豬排、壽喜燒，再加銀座的元祖蛋包飯。</q><figcaption class="who"><i>老</i><span><b>全程</b>百年老店巡禮</span></figcaption></figure>
+      <figure class="wish" style="--wc:var(--d-ginza);margin:0"><q>聖誕節在澀谷 SHIBUYA SKY 看夕陽，順路去新宿京王的我英快閃店。</q><figcaption class="who"><i>2</i><span><b>Day 2 · 12/25</b>原宿・澀谷</span></figcaption></figure>
+      <figure class="wish" style="--wc:var(--d-akiba);margin:0"><q>秋葉原一整天：Animate、駿河屋、友都八喜 6 樓的鋼彈，扭蛋轉到手軟。</q><figcaption class="who"><i>3</i><span><b>Day 3 · 12/26</b>秋葉原動漫日</span></figcaption></figure>
+      <figure class="wish" style="--wc:var(--d-asakusa);margin:0"><q>一早到淺草寺求籤，白天上晴空塔，晚上看東京鐵塔亮燈。</q><figcaption class="who"><i>5</i><span><b>Day 5 · 12/28</b>淺草・晴空塔・東京鐵塔</span></figcaption></figure>
+      <figure class="wish" style="--wc:var(--d-sea);margin:0"><q>迪士尼海洋玩一整天，看完夜間表演再慢慢回飯店。</q><figcaption class="who"><i>4</i><span><b>Day 4 · 12/27</b>東京迪士尼海洋</span></figcaption></figure>
+      
     </div>
   </section>
 
   <section id="transit">
     <div class="eyebrow">交通</div>
     <h2>怎麼搭、搭什麼</h2>
-    <p class="lede">用 Google 地圖查詢（2026-12-04），起點是 APA 淺草橋站北，時刻為日本時間的預定時刻表，不是即時班次。</p>
+    <p class="lede">用 Google 地圖查詢（2026-12-06），起點是 APA 山手大塚站前塔，時刻為日本時間的預定時刻表，不是即時班次。大塚在 JR 山手線上，大部分景點都能直達、不用轉車。</p>
     <div class="tw"><table>
       <thead><tr><th>日期</th><th>路段</th><th>搭什麼</th><th>時間</th><th>單程費用／人</th></tr></thead>
       <tbody id="transitbody"></tbody>
     </table></div>
-    <p class="hint">淺草橋在都營淺草線上，京成 Access 特急可以直通成田機場，比 Skyliner 便宜一半，去程不用轉車；不是指定席，年末晚上帶行李可能要站。虎航在成田走第 2 航廈，以訂位確認信為準。</p>
+    <p class="hint">機場往返：Skyliner 到日暮里轉 JR 山手線，只轉一次車；Skyliner 是全車指定席。迪士尼那天搭 JR 巴士（東京站八重洲南口出發，回程到新宿 BUSTA），比在東京站轉京葉線少走很多。虎航在成田走第 2 航廈，以訂位確認信為準。</p>
   </section>
 
   <section id="food">
     <div class="eyebrow">餐廳與訂位</div>
     <h2>百年老店</h2>
-    <p class="lede">店名、地址、電話、營業日取自 Gurunavi、Tabelog 和店家官網（2026-11-29；今半年末資訊 2026-12-04）。12/24–12/28 的公休日已逐家對過；12/29 起是年末，除了今半官網有公告，其他店的年末營業時間訂位時要問。</p>
+    <p class="lede"><b>餐廳先不排進行程（2026-12-06）。</b>下面是之前整理的百年老店清單，之後要排再依當天路線挑。資料取自 Gurunavi、Tabelog 和店家官網（2026-11-29；今半年末資訊 2026-12-04）；12/29 起是年末，營業時間要再確認。</p>
     <div class="tw"><table style="min-width:860px">
       <thead><tr><th>日期</th><th>店家</th><th>地址・電話</th><th>營業時間・公休</th><th>訂位</th></tr></thead>
       <tbody id="foodbody"></tbody>
     </table></div>
     <div class="card" style="margin-top:18px">
-      <h3>訂位小抄</h3>
+      <h3>之後要排餐廳時</h3>
       <ul style="margin:10px 0 0;padding-left:1.1em">
-        <li>建議時段（皆 2 位）：朝日寿司 総本店 12/25 18:00、駒形前川 12/26 18:00、ぽん多本家 12/27 12:00、人形町今半 12/28 11:30。煉瓦亭 12/28 13:16 左右現場排隊（午餐 L.O. 14:00）。</li>
-        <li>要給店家：日期、時間、人數、護照英文姓、台灣手機號碼（+886 開頭，去掉開頭 0）。能網路預約就不用講日文。</li>
+        <li>依當天路線挑：澀谷・原宿那天、秋葉原那天（神田まつや、朝日寿司在附近）、淺草那天（大黒家、駒形前川）。</li>
+        <li>公休：朝日寿司週六日休、神田まつや週日週一休、ぽん多週一休、煉瓦亭週日休、上野藪そば週三休；12/29 起年末營業要再確認。</li>
         <li>電話範本：<b>「12月25日の18時に2名で予約をお願いします。台湾から来ています。名前は（姓の羅馬拼音）です。」</b></li>
-        <li>訂不到的備案：駒形前川 → 12/26 晚改大黒家天麩羅；朝日寿司 → 12/25 晚改神田「すし定」（1903，週五有開，電話問）或伊豆榮。</li>
-        <li>12/24 晚 22 點多才到飯店，吃便利商店；12/30 中午年末營業沒確認，不排老店。</li>
       </ul>
     </div>
   </section>
@@ -427,8 +426,8 @@ footer{margin-top:40px;padding-bottom:48px}
       <div class="card">
         <h3>行程怎麼看天氣</h3>
         <ul style="margin:10px 0 0;padding-left:1.1em">
-          <li><b>最看天氣：</b>12/26 淺草＋晴空塔、12/29 迪士尼海洋，幾乎都在戶外，海邊體感更冷。帶暖暖包，雨天可在園內買雨衣。</li>
-          <li><b>影響小：</b>12/25 秋葉原、12/27 上野＋東京車站、12/28 人形町＋銀座，大多在室內或有遮蔽的商店街。</li>
+          <li><b>最看天氣：</b>12/25 明治神宮、SHIBUYA SKY 屋頂，12/27 迪士尼海洋，12/28 淺草與兩座塔，幾乎都在戶外，海邊、高處體感更冷。帶暖暖包，雨天可在園內買雨衣。</li>
+          <li><b>影響小：</b>12/26 秋葉原、12/29 新宿百貨、12/30 池袋太陽城，大多在室內。</li>
           <li><b>穿搭：</b>保暖外套、手套、圍巾、帽子，洋蔥式穿法，進室內可脫。折疊傘放包包。</li>
           <li><b>12/24 晚：</b>22 點多才到飯店，外套放隨身行李，不要托運。</li>
         </ul>
@@ -438,13 +437,13 @@ footer{margin-top:40px;padding-bottom:48px}
 
   <section id="budget">
     <div class="eyebrow">預算</div>
-    <h2>2 人，12/24–12/30（不含已付機票）</h2>
+    <h2>2 人，12/24–12/30（不含已付機票、住宿）</h2>
     <div class="two" style="margin-top:14px">
       <div class="card">
         <h3>錢花在哪</h3>
         <div class="bar" id="budbar" role="img" aria-label="預算比例（中間值）"></div>
         <div class="bl" id="budlist"></div>
-        <p class="note" style="margin-top:10px">長條用各項中間值畫。住宿是 Booking 12/04 查到的價格，門票是官網價，其他是估算。公仔、模型等周邊請另外抓預算。</p>
+        <p class="note" style="margin-top:10px">長條用各項中間值畫。迪士尼是官網價，交通照 Google 地圖票價加總（匯率 0.21–0.23 估），SHIBUYA SKY 是第三方整理價，晴空塔、東京鐵塔門票未查。公仔、模型等周邊請另外抓預算。</p>
       </div>
       <div class="card">
         <h3>航班（已訂）</h3>
@@ -470,10 +469,10 @@ footer{margin-top:40px;padding-bottom:48px}
   <div class="ctaband">
     <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="eyebrow" style="color:#c7d2fe">旅程規劃</div>
-    <h2>機票訂好了，剩下這 3 件事</h2>
-    <p>年末房價變動快、週六晚上的餐廳會滿。先訂可免費取消的飯店，再買迪士尼門票、打電話訂位。</p>
+    <h2>機票、飯店都訂好了，剩下這 3 張票</h2>
+    <p>迪士尼和 SHIBUYA SKY 的熱門時段會賣完，先搶；Skyliner 優惠票只能買 30 天內的日期，現在兩趟都能買。</p>
     <ol>
-      <li><b>1</b>住宿</li><li><b>2</b>迪士尼門票</li><li><b>3</b>餐廳訂位</li>
+      <li><b>1</b>迪士尼門票</li><li><b>2</b>SHIBUYA SKY</li><li><b>3</b>Skyliner</li>
     </ol>
     <div class="cta-row">
       <button class="cta primary" type="button" data-goto="book">開始訂 →</button>
@@ -484,9 +483,9 @@ footer{margin-top:40px;padding-bottom:48px}
 
   <div id="page-book" hidden>
   <section>
-    <div class="eyebrow">訂房・訂位</div>
-    <h2>照順序點下去就能訂</h2>
-    <p class="lede">機票已訂。住宿價格是 2026-12-04 查的、門票是官網 12/05 的資訊，之後會變，下單前以網站顯示為準。所有連結都在新分頁開啟。</p>
+    <div class="eyebrow">要買的票</div>
+    <h2>機票、飯店已訂，剩下照順序買</h2>
+    <p class="lede">門票是官網 12/05 的資訊，之後會變，下單前以網站顯示為準。所有連結都在新分頁開啟。餐廳先不排。</p>
 
     <div class="bookgrid">
       <article class="card bk">
@@ -502,42 +501,48 @@ footer{margin-top:40px;padding-bottom:48px}
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">1</span><div><h3>住宿：APA 淺草橋站北 6 晚（建議）</h3><p class="note">12/24 入住 → 12/30 退房，2 人，TWD 20,505（Booking，可免費取消，2026-12-04）</p></div></div>
+        <div class="bk-hd"><span class="step">✓</span><div><h3>住宿：APA 山手大塚站前塔（已訂）</h3><p class="note">12/24 入住 → 12/30 退房・APA 官網訂</p></div></div>
         <div class="links">
-          <a class="btn" href="https://www.booking.com/searchresults.zh-tw.html?ss=APA+Hotel+Asakusabashi+Ekikita&amp;checkin=2026-12-24&amp;checkout=2026-12-30&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0" target="_blank" rel="noopener">Booking 搜尋 APA 淺草橋站北（已帶入日期、2 人）</a>
-          <a class="btn ghost" href="https://www.booking.com/searchresults.zh-tw.html?ss=%E4%B8%8A%E9%87%8E%E9%A7%85&amp;checkin=2026-12-24&amp;checkout=2026-12-30&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;order=price&amp;nflt=ht_id%3D204%3Breview_score%3D80%3Bdistance%3D3000%3Bfc%3D2" target="_blank" rel="noopener">備案：上野 3 公里內・8 分以上・可免費取消</a>
+          <a class="btn ghost" href="https://www.apahotel.com/hotel/syutoken/tokyo/yamanote-otsuka-ekimae-tower/" target="_blank" rel="noopener">APA 官網飯店頁</a>
         </div>
-        <ul class="bk-notes">
-          <li>這次查到可免費取消的雙人房裡最便宜的；到秋葉原 15 分、淺草寺 13 分、今半 12 分，成田直達不用轉車。</li>
-          <li>社群實住分享：樓下有 Lawson、離 JR 淺草橋站近、房間不大（Dcard，搜尋摘要）。</li>
-          <li>不建議中途換飯店：拆兩段只省約 TWD 600。</li>
-          <li>備案（6 晚）：APA 淺草新御徒町站前 21,781、MYSTAYS 上野稻荷町 23,953。東京住宿稅入住時另付。</li>
-        </ul>
+        <ul class="bk-notes"><li>豊島区南大塚3-31-10；JR 山手線大塚站南口走 3–4 分。</li><li>入住時問：12/30 退房後能不能寄放行李到下午 2 點。</li></ul>
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">2</span><div><h3>迪士尼海洋門票 12/29（二）</h3><p class="note">¥11,900／人（浮動票價，官網 12/05 00:05）</p></div></div>
+        <div class="bk-hd"><span class="step">1</span><div><h3>迪士尼海洋門票 12/27（日）</h3><p class="note">¥11,900／人（浮動票價，官網 12/05）</p></div></div>
         <div class="links">
-          <a class="btn" href="https://www.tokyodisneyresort.jp/tc/ticket/index/202612/" target="_blank" rel="noopener">官網 12 月票價與餘票</a>
+          <a class="btn" href="https://www.tokyodisneyresort.jp/tc/tdr/calendar.html" target="_blank" rel="noopener">官網營運時間表（每天票價、售票狀況）</a>
+          <a class="btn ghost" href="https://www.tokyodisneyresort.jp/tc/ticket/index/202612/" target="_blank" rel="noopener">官網 12 月票券</a>
         </div>
-        <ul class="bk-notes"><li>12/25、12/26 是 ¥12,400；12/27–12/31 是 ¥11,900。買之前確認 12/29 還有票。</li></ul>
+        <ul class="bk-notes"><li>官方票價：12/25、12/26 ¥12,400（最高），12/27–12/31 ¥11,900。官方不公布人潮預測；非官方預測多數認為 12/27 比 12/28、12/29 少人。</li></ul>
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">3</span><div><h3>餐廳訂位</h3><p class="note">細節與電話日文範本在「行程」頁的餐廳區</p></div></div>
+        <div class="bk-hd"><span class="step">2</span><div><h3>SHIBUYA SKY 12/25 夕陽時段</h3><p class="note">要事先預約入場時段</p></div></div>
         <div class="links">
-          <a class="btn ghost" href="tel:+81332550889">朝日寿司 12/25 18:00（電話 03-3255-0889）</a>
-          <a class="btn ghost" href="https://r.gnavi.co.jp/plan/g113300/plan-reserve/plan/plan_list/#wrapper" target="_blank" rel="noopener">駒形前川 12/26 18:00</a>
-          <a class="btn ghost" href="https://www.tablecheck.com/th/imahanhonten" target="_blank" rel="noopener">人形町今半 12/28 11:30</a>
+          <a class="btn" href="https://www.shibuya-scramble-square.com/sky/" target="_blank" rel="noopener">SHIBUYA SKY 官網</a>
         </div>
-        <ul class="bk-notes"><li>ぽん多本家 12/27 12:00：電話訂 03-3831-2351（2 人以上可預約）。</li><li>訂位時順便問年末營業時間（煉瓦亭、ぽん多、朝日寿司、上野藪そば未確認）。</li></ul>
+        <ul class="bk-notes"><li>第三方整理：入場前 2 週開賣，網路票 15:00 前 ¥2,700、之後 ¥3,400；以官網為準。</li><li>12 月東京大約 16:30 日落，建議預約 16:00 左右入場。</li></ul>
+      </article>
+
+      <article class="card bk">
+        <div class="bk-hd"><span class="step">3</span><div><h3>Skyliner 外國人網路優惠票</h3><p class="note">單程 ¥2,310／人（現場 ¥2,580）・京成官網 11/29 試算</p></div></div>
+        <div class="flt">
+          <div><b>12/24 20:43 成田 T2·3 → 21:20 日暮里</b><span class="note">轉 JR 山手線到大塚</span></div>
+          <div><b>12/30 日暮里約 14:25 → 15:01 成田 T2·3</b><span class="note">從大塚搭山手線過來</span></div>
+        </div>
+        <div class="links">
+          <a class="btn" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/ticket/skyliner-ticket/index.php" target="_blank" rel="noopener">買優惠票</a>
+          <a class="btn ghost" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/" target="_blank" rel="noopener">京成 Skyliner 官網（繁中）</a>
+        </div>
+        <ul class="bk-notes"><li>只能買 30 天內的日期，要用護照兌換；建議買兩張單程（來回票只能在成田兌換）。日暮里站內有京成和 JR 的轉乘閘門。</li></ul>
       </article>
     </div>
   </section>
   </div><!-- /page-book -->
 
   <footer>
-    住宿價格 2026-12-04、迪士尼票價 2026-12-05、餐廳營業資訊 2026-11-29 查詢，之後可能變動；訂房、訂位前請再確認。電車時刻來自 Google 地圖的預定時刻表。地圖與插圖為示意，非實景照片。
+    交通 2026-12-06、迪士尼票價 2026-12-05、餐廳營業資訊 2026-11-29 查詢，之後可能變動；訂房、訂位前請再確認。電車時刻來自 Google 地圖的預定時刻表。地圖與插圖為示意，非實景照片。
   </footer>
 </div>
 
@@ -572,95 +577,101 @@ izuei:{name:'伊豆榮 本店（備選）',year:'約 300 年',dish:'鰻魚',addr
 const RB={must:['必訂','hot'],rec:['建議訂','acc'],no:['不收訂位','ok'],ask:['電話確認','']};
 const rbadge=k=>`<span class="pill ${RB[k][1]}">${RB[k][0]}</span>`;
 
-/* ---------- days ---------- */
+for(const k in R)R[k].day='暫不排'; // 2026-12-06：餐廳先不排進行程，只留清單
+
+/* ---------- 補一張 Day 2 插圖（明治神宮鳥居＋澀谷高樓） ---------- */
+ART.d7=`<svg viewBox="0 0 240 150" role="img" aria-label="明治神宮鳥居與澀谷高樓"><rect x="22" y="30" width="96" height="9" rx="3" fill="var(--hot)"/><rect x="30" y="46" width="80" height="7" fill="var(--hot)"/><rect x="38" y="39" width="9" height="96" fill="var(--hot)"/><rect x="93" y="39" width="9" height="96" fill="var(--hot)"/><g fill="var(--ok)" opacity=".85"><circle cx="16" cy="118" r="16"/><circle cx="124" cy="120" r="14"/></g><rect x="150" y="20" width="40" height="116" fill="var(--ink)"/><rect x="194" y="52" width="32" height="84" fill="var(--accent)"/><g fill="var(--warm)"><rect x="158" y="32" width="8" height="8"/><rect x="174" y="32" width="8" height="8"/><rect x="158" y="50" width="8" height="8"/><rect x="174" y="66" width="8" height="8"/><rect x="200" y="64" width="8" height="8"/><rect x="212" y="84" width="8" height="8"/></g><g stroke="var(--surface)" stroke-width="3"><path d="M140 140 L236 140"/><path d="M150 132 L230 132" stroke-dasharray="6 5"/></g></svg>`;
+
+/* ---------- days（2026-12-06 版：住 APA 山手大塚站前塔；交通皆 Google 地圖 12/06 查） ---------- */
 const DAYS=[
 {n:1,date:'12/24',wd:'四',title:'抵達，直接回飯店',art:'d1',tags:['飛行日'],items:[
  {t:'15:35',x:'台灣虎航 IT202 桃園 T1 起飛，19:35 落地成田 T2。'},
- {t:'21:12',x:'成田空港第2・第3航廈站搭京成 Access 特急（往西馬込），不用轉車，22:15 到淺草橋。',go:'¥1,380／人；出關快的話可搭 20:43 Skyliner（要轉 2 次車，21:49 到，¥2,780）'},
- {t:'22:19',x:'到 APA 淺草橋站北，晚餐吃便利商店。',go:'淺草橋站走 4 分（300 m）；實住分享說樓下就有 Lawson'}],meals:[],note:'到飯店已經 22 點多，這晚不排餐廳。'},
-{n:2,date:'12/25',wd:'五',title:'秋葉原動漫日',art:'d3',tags:['聖誕節','動漫','扭蛋'],items:[
- {t:'09:39',x:'淺草橋搭 JR 總武線到秋葉原。',go:'飯店到 Animate 全程 15 分，¥160'},
- {t:'10:00',x:'Animate 秋葉原開門，逛 1、2 號館；ANNEX 有扭蛋專區。'},
- {t:'午餐',x:'神田まつや，蕎麥麵（週五有開，不收訂位）。'},
- {t:'下午',x:'駿河屋 本館與駅前店；友都八喜 Akiba 6 樓看模型與鋼彈；秋葉原扭蛋會館（約 500 台）。'},
- {t:'18:00',x:'朝日寿司 総本店吃壽司（1805 年創業）。',go:'從友都八喜走 4 分（300 m）'}],meals:['matsuya','asahi']},
-{n:3,date:'12/26',wd:'六',title:'淺草與晴空塔',art:'d2',tags:['老街','JUMP SHOP'],items:[
- {t:'09:33',x:'淺草橋搭都營淺草線到淺草。',go:'飯店到淺草寺全程 13 分；也可搭東42 公車（¥210）'},
- {t:'上午',x:'淺草寺求籤、現做小糰子。'},
- {t:'午餐',x:'大黒家天麩羅，吃天丼。'},
- {t:'下午',x:'晴空塔 JUMP SHOP、押上商場。',go:'東武晴空塔線 淺草→晴空塔 6 分'},
- {t:'18:00',x:'駒形前川吃鰻魚晚餐（週六晚上一定要訂）。',go:'回飯店：駒形橋搭東42 公車或淺草線，約 9–10 分'}],meals:['daikokuya','komagata']},
-{n:4,date:'12/27',wd:'日',title:'阿美橫町與東京車站',art:'d5',tags:['扭蛋','JUMP SHOP'],items:[
- {t:'上午',x:'阿美橫町：山城屋玩具大樓、唐吉訶德，再轉上野ガシャポン横丁。',go:'飯店到阿美橫町約 21–24 分（JR 或都營線）'},
- {t:'12:00',x:'ぽん多本家吃炸豬排（週日有開）。'},
- {t:'下午',x:'東京車站 Character Street：JUMP SHOP 等動漫商店。',go:'JR 上野→東京約 8 分'},
- {t:'晚上',x:'回上野吃上野藪そば；不想回上野就在東京車站吃，直接回飯店。',go:'東京車站→淺草橋 JR 總武線快速 21 分，¥160'}],meals:['ponta','yabu']},
-{n:5,date:'12/28',wd:'一',title:'今半、煉瓦亭與銀座',art:'d6',tags:['壽喜燒','蛋包飯'],items:[
- {t:'11:30',x:'人形町今半壽喜燒午餐（12/28 有開）。',go:'都營淺草線 淺草橋→人形町，全程 12 分，¥180'},
- {t:'13:16',x:'煉瓦亭吃元祖蛋包飯（1895，蛋包飯發源店），兩人分一份。',go:'13:00 從今半出發：走 3 分到人形町，日比谷線 9 分到銀座，再走 4 分，¥180；午餐 L.O. 14:00'},
- {t:'下午',x:'銀座：Bic Camera、GINZA SIX。',go:'煉瓦亭走到 GINZA SIX 7 分、到 Bic Camera 有樂町店 8 分'},
- {t:'晚上',x:'回飯店。',go:'東銀座搭都營淺草線直達淺草橋，17 分，¥180'}],meals:['imahan','rengatei']},
-{n:6,date:'12/29',wd:'二',title:'東京迪士尼海洋',art:'d4',tags:['整天'],items:[
- {t:'07:34',x:'出發，08:27 到東京迪士尼海洋。',go:'淺草線→人形町轉日比谷線→八丁堀轉京葉線→舞濱轉園區單軌，¥720'},
+ {t:'20:43',x:'成田空港第2・第3航廈站搭 Skyliner，21:20 到日暮里，轉 JR 山手線到大塚。',go:'¥2,780／人（Skyliner ¥2,580＋JR ¥200；外國人網路優惠票 Skyliner 單程 ¥2,310）；下一班 21:03 → 22:01 到飯店'},
+ {t:'21:42',x:'到 APA 山手大塚站前塔，晚餐吃便利商店。',go:'大塚站南口走 4 分（270 m）'}],meals:[],note:'到飯店已經 21 點多，這晚不排行程。'},
+{n:2,date:'12/25',wd:'五',title:'明治神宮・原宿・新宿・澀谷',art:'d7',tags:['經典地標','我英快閃店','夕陽夜景'],items:[
+ {t:'08:51',x:'大塚搭 JR 山手線到原宿，走到明治神宮。',go:'飯店到明治神宮全程 26 分，¥210'},
+ {t:'上午',x:'明治神宮 → 原宿竹下通 → 表參道。',go:'這段都是步行，竹下通就在原宿站對面；累了表參道可以只逛一小段'},
+ {t:'12:36',x:'原宿搭山手線到新宿，逛京王百貨店 B1「我的英雄學院 聖誕市集」快閃店。',go:'12 分，¥160；快閃店 12/25 是最後一天，17:00 關門'},
+ {t:'14:06',x:'新宿搭 JR 埼京線到澀谷：澀谷十字路口、JUMP SHOP 澀谷（PARCO 6F）。',go:'12 分，¥200'},
+ {t:'16:00',x:'SHIBUYA SKY 看夕陽和夜景（要事先預約時段）。',go:'在澀谷站正上方的 Scramble Square，不用多走路'},
+ {t:'18:04',x:'澀谷搭 JR 山手線直達大塚回飯店。',go:'全程 26 分，¥210'}],meals:[],note:'還有體力：澀谷→新宿都廳南展望室（免費，開到 22:00），從澀谷約 22 分。'},
+{n:3,date:'12/26',wd:'六',title:'秋葉原動漫＋阿美橫町',art:'d3',tags:['動漫','扭蛋','我的英雄學院'],items:[
+ {t:'09:36',x:'大塚搭 JR 山手線到秋葉原。',go:'飯店到 Animate 全程 26 分，¥210'},
+ {t:'10:00',x:'Animate 秋葉原（我英官方周邊），駿河屋 本館與駅前店，友都八喜 Akiba 6 樓（模型、鋼彈），秋葉原扭蛋會館。'},
+ {t:'16:05',x:'秋葉原搭日比谷線到上野，逛阿美橫町。',go:'13 分，¥180；也可搭山手線 12 分'},
+ {t:'19:07',x:'上野搭 JR 山手線回大塚。',go:'全程 22 分，¥210'}],meals:[]},
+{n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
+ {t:'07:46',x:'大塚搭 JR 山手線到東京站，08:20 在八重洲南口 5 號乘車處搭 JR 巴士直達迪士尼海洋。',go:'08:47 到，¥990；巴士直接停在園區，全程只走約 10 分'},
  {t:'開園後',x:'園區整天。門票 ¥11,900／人（官網 12/05）。'},
- {t:'21:11',x:'看完夜間表演回飯店，21:59 到。',go:'單軌→京葉線→日比谷線→淺草線，¥850'}],meals:[],note:'12/29 起日本很多公司放年假，人可能比較多；想避人潮可以跟 Day 5 對調（煉瓦亭 12/29 年末營業未確認）。'},
-{n:7,date:'12/30',wd:'三',title:'最後半天，傍晚回家',art:'d1',tags:['回程日'],items:[
- {t:'上午',x:'退房，行李寄放在飯店（寄放規定入住時問）。去阿美橫町年末市集，或回秋葉原補貨。',go:'12/29–12/31 是阿美橫町一年最熱鬧的時候，人非常多'},
- {t:'午餐',x:'年末營業沒確認的店先不排，現場找或吃便利商店。'},
- {t:'14:50',x:'從飯店出發去成田，15:56 到第 2 航廈。',go:'淺草橋搭淺草線，淺草站轉機場快特，¥1,380'},
- {t:'18:25',x:'台灣虎航 IT203 起飛，21:50 回到桃園。'}],meals:[],note:'LCC 櫃台通常起飛前 50 分鐘關閉，15:56 到機場時間很寬裕。'}
+ {t:'21:10',x:'迪士尼海洋搭巴士到新宿 BUSTA，再轉 JR 山手線回大塚。',go:'22:17 到飯店，¥1,210'}],meals:[],note:'選 12/27 的理由：官方票價 12/25–26 最高（¥12,400），12/27–29 同為 ¥11,900；非官方預測多數認為 12/27 比 12/28、12/29 少人。巴士要不要預約未查。'},
+{n:5,date:'12/28',wd:'一',title:'淺草・晴空塔・東京鐵塔',art:'d2',tags:['老街','高空景觀','夜景'],items:[
+ {t:'08:06',x:'大塚搭山手線到上野，轉銀座線到淺草，一早逛雷門、淺草寺避開人潮。',go:'08:35 到，¥390'},
+ {t:'11:09',x:'淺草搭都營淺草線到押上：東京晴空塔、JUMP SHOP（Solamachi 4F）。',go:'9 分，¥180'},
+ {t:'15:01',x:'押上搭都營淺草線直達大門，到東京鐵塔看傍晚和夜景。',go:'不用轉車，15:36 到，¥220'},
+ {t:'19:13',x:'御成門搭三田線轉 JR 山手線回大塚。',go:'19:43 到，¥440；這段步行合計約 19 分，是這趟最多的一段'}],meals:[]},
+{n:6,date:'12/29',wd:'二',title:'上野・阿美橫町＋新宿夜晚',art:'d5',tags:['散步','百貨','夜景'],items:[
+ {t:'09:37',x:'大塚搭 JR 山手線到上野，逛上野公園，再走到阿美橫町看年末市集、買藥妝零食。',go:'20 分，¥210；博物館年末休館日未查；12/29 起阿美橫町人非常多'},
+ {t:'14:10',x:'上野御徒町搭都營大江戶線到新宿：逛百貨公司。',go:'28 分，¥220'},
+ {t:'晚上',x:'歌舞伎町、回憶橫丁（思い出横丁）。',go:'都廳展望室 12/29–12/31 休室，這天看不到'},
+ {t:'20:37',x:'新宿搭 JR 山手線回大塚。',go:'21 分，¥210'}],meals:[],note:'回程前一天排輕鬆一點，晚上順便採買伴手禮。'},
+{n:7,date:'12/30',wd:'三',title:'池袋半天，傍晚回家',art:'d1',tags:['回程日','動漫'],items:[
+ {t:'早上',x:'退房，行李寄放在飯店櫃台（寄放規定入住時問）。'},
+ {t:'10:03',x:'大塚站前搭都電荒川線到東池袋四丁目：太陽城（寶可夢中心等）、Animate 池袋本店、乙女路。',go:'5 分，¥170；比走路（16 分）輕鬆'},
+ {t:'13:30',x:'搭都電回大塚，回飯店拿行李。',go:'5 分，¥170；年末各店營業時間出發前確認'},
+ {t:'14:06',x:'從飯店出發：大塚搭山手線到日暮里，轉 Skyliner，15:01 到成田 T2。',go:'¥2,780；晚一點也可以 14:21（15:21 到）或 14:44（15:42 到）'},
+ {t:'18:25',x:'台灣虎航 IT203 起飛，21:50 回到桃園。'}],meals:[],note:'LCC 櫃台通常起飛前 50 分鐘關閉，15 點多到機場很寬裕。'}
 ];
 /* ---------- 地點（q 給 Google 地圖查詢；c 為約略座標，只用來算直線距離） ---------- */
 const PL={
   nrt:{n:'成田機場 T2',q:'成田空港第2・第3ターミナル駅',c:[35.7731,140.3870]},
-  hotel:{n:'APA 淺草橋站北',q:'APA Hotel Asakusabashi Ekikita',c:[35.7001,139.7877]},
+  hotel:{n:'APA 山手大塚站前塔',q:'アパホテル〈山手大塚駅前タワー〉',c:[35.7315,139.7263]},
+  meiji:{n:'明治神宮',q:'明治神宮',c:[35.6764,139.6993]},
+  takeshita:{n:'竹下通・表參道',q:'竹下通り',c:[35.6716,139.7031]},
+  keio:{n:'京王百貨店 新宿店',q:'京王百貨店 新宿店',c:[35.6900,139.6990]},
+  shibuya:{n:'澀谷十字路口',q:'渋谷スクランブル交差点',c:[35.6595,139.7005]},
+  sky:{n:'SHIBUYA SKY',q:'SHIBUYA SKY',c:[35.6585,139.7022]},
   akiba:{n:'Animate 秋葉原',q:'アニメイト秋葉原',c:[35.7005,139.7717]},
-  matsuya:{n:'神田まつや',q:'神田まつや 東京都千代田区神田須田町1-13',c:[35.6957,139.7700]},
   yodo:{n:'友都八喜 Akiba',q:'ヨドバシAkiba',c:[35.6990,139.7745]},
-  asahi:{n:'朝日寿司 総本店',q:'朝日寿司 総本店 東京都千代田区神田松永町17',c:[35.7003,139.7753]},
+  ameyoko:{n:'阿美橫町',q:'アメ横商店街',c:[35.7101,139.7745]},
+  tds:{n:'東京迪士尼海洋',q:'東京ディズニーシー',c:[35.6267,139.8851]},
+  kaminarimon:{n:'雷門・淺草寺',q:'雷門',c:[35.7111,139.7963]},
   sensoji:{n:'淺草寺',q:'浅草寺',c:[35.7148,139.7967]},
-  daikoku:{n:'大黒家天麩羅',q:'大黒家天麩羅 東京都台東区浅草1-38-10',c:[35.7117,139.7955]},
-  skytree:{n:'晴空塔',q:'東京スカイツリー',c:[35.7101,139.8107]},
-  komagata:{n:'駒形前川',q:'駒形前川 浅草本店 東京都台東区駒形2-1-29',c:[35.7082,139.7963]},
-  ameyoko:{n:'阿美橫町',q:'アメ横商店街',c:[35.7098,139.7748]},
-  ponta:{n:'ぽん多本家',q:'ぽん多本家 東京都台東区上野3-23-3',c:[35.7086,139.7733]},
-  tokyo:{n:'東京車站 Character Street',q:'東京キャラクターストリート',c:[35.6805,139.7683]},
-  yabu:{n:'上野藪そば',q:'上野藪そば 東京都台東区上野6-9-16',c:[35.7107,139.7763]},
-  imahan:{n:'人形町今半 本店',q:'人形町今半 本店 東京都中央区日本橋人形町2-9-12',c:[35.6862,139.7827]},
-  rengatei:{n:'煉瓦亭',q:'煉瓦亭 東京都中央区銀座3-5-16',c:[35.6728,139.7660]},
-  gsix:{n:'GINZA SIX',q:'GINZA SIX',c:[35.6696,139.7640]},
-  ginza:{n:'東銀座站',q:'東銀座駅',c:[35.6693,139.7673]},
-  tds:{n:'東京迪士尼海洋',q:'東京ディズニーシー',c:[35.6267,139.8851]}
+  skytree:{n:'東京晴空塔',q:'東京スカイツリー',c:[35.7101,139.8107]},
+  tower:{n:'東京鐵塔',q:'東京タワー',c:[35.6586,139.7454]},
+  uenopark:{n:'上野公園',q:'上野恩賜公園',c:[35.7148,139.7737]},
+  omoide:{n:'新宿 回憶橫丁',q:'新宿 思い出横丁',c:[35.6930,139.6996]},
+  sunshine:{n:'池袋 太陽城',q:'サンシャインシティ',c:[35.7290,139.7195]}
 };
 const LN={
-  walk:['步行','--l-walk'],access:['京成 Access 特急','--l-keisei'],asakusa:['都營淺草線','--l-ginza'],hibiya:['日比谷線','--l-hibiya'],
-  jr:['JR 總武線／山手線','--l-jr'],keiyo:['JR 京葉線','--l-keiyo'],tobu:['東武晴空塔線','--l-tobu'],mono:['迪士尼度假區單軌','--l-mono'],bus:['都營公車','--l-walk']
+  walk:['步行','--l-walk'],skyliner:['京成 Skyliner','--l-keisei'],yamanote:['JR 山手線','--l-jr'],saikyo:['JR 埼京線','--l-jr'],ginza:['銀座線','--l-ginza'],asakusa:['都營淺草線','--l-ginza'],
+  hibiya:['日比谷線','--l-hibiya'],mita:['都營三田線','--l-tobu'],oedo:['都營大江戶線','--l-keiyo'],bus:['機場巴士／高速巴士','--l-mono'],toden:['都電荒川線','--ok']
 };
-/* 每段：[起, 迄, 模式(r 大眾運輸／w 步行), 線路[], 出發時刻, 搭乘時間, 票價/人(數字或 null=未查), 票價文字, 備註]；Google 地圖 2026-12-04 查 */
+/* 每段：[起, 迄, 模式(r 大眾運輸／w 步行), 線路[], 出發時刻, 搭乘時間, 票價/人(數字或 null=未查), 票價文字, 備註(含步行分鐘)]；Google 地圖 2026-12-06 查 */
 const LEGS={
-1:[['nrt','hotel','r',['access','asakusa','walk'],'21:12','21:12 → 22:15 淺草橋，再走 4 分（全程 67 分）',1380,'¥1,380','直通不用轉車；出關快可搭 20:43 Skyliner（轉 2 次車，21:49 到，¥2,780）']],
-2:[['hotel','akiba','r',['walk','jr'],'09:32','淺草橋→秋葉原，全程 15 分',160,'¥160','10:00 Animate 開門'],
-   ['akiba','matsuya','w',['walk'],'12:00','步行約 5–8 分',0,'免費','不收訂位，直接排隊'],
-   ['matsuya','yodo','w',['walk'],'13:00','步行（時間看地圖）',0,'免費','友都八喜 6 樓、駿河屋、扭蛋會館'],
-   ['yodo','asahi','w',['walk'],'17:50','步行 4 分（300 m）',0,'免費','18:00 壽司，建議先電話訂'],
-   ['asahi','hotel','r',['walk','jr'],'20:01','秋葉原→淺草橋，全程 13 分',160,'¥160','']],
-3:[['hotel','sensoji','r',['walk','asakusa'],'09:33','淺草橋→淺草，全程 13 分',null,'未查（約 ¥180）','也可搭東42 公車，¥210'],
-   ['sensoji','daikoku','w',['walk'],'11:30','步行（時間看地圖）',0,'免費','午餐天丼，尖峰要排隊'],
-   ['daikoku','skytree','r',['walk','tobu'],'13:50','淺草→晴空塔 6 分',null,'未查',''],
-   ['skytree','komagata','r',['tobu','walk'],'17:30','東武線 6 分＋步行約 10 分',null,'未查','18:00 晚餐，必訂'],
-   ['komagata','hotel','r',['bus'],'20:00','駒形橋搭東42 公車，全程 9 分',210,'¥210','或都營淺草線，約 10 分']],
-4:[['hotel','ameyoko','r',['walk','jr'],'10:01','總武線→山手線，全程約 22 分',null,'未查','也可搭都02 公車（¥210）或淺草線轉銀座線'],
-   ['ameyoko','ponta','w',['walk'],'11:50','步行（時間看地圖）',0,'免費','12:00 炸豬排，建議訂'],
-   ['ponta','tokyo','r',['walk','jr'],'13:30','JR 上野→東京 約 8 分',200,'約 ¥200 內','ぽん多在御徒町，從 JR 御徒町站上車更近'],
-   ['tokyo','hotel','r',['jr','walk'],'18:00','總武線快速 東京→淺草橋，全程 21 分',160,'¥160','回上野吃藪そば的話，上野→淺草橋約 15–20 分（未逐班查）']],
-5:[['hotel','imahan','r',['walk','asakusa'],'11:03','淺草橋→人形町，全程 12 分',180,'¥180','11:30 壽喜燒，必訂'],
-   ['imahan','rengatei','r',['walk','hibiya','walk'],'13:00','走 3 分到人形町，日比谷線 13:03 → 13:12 銀座，再走 4 分；全程 16 分',180,'¥180','午餐 L.O. 14:00，不收訂位要排隊'],
-   ['rengatei','gsix','w',['walk'],'14:30','步行 7 分（400 m）',0,'免費','Bic Camera 有樂町店：從煉瓦亭走 8 分'],
-   ['ginza','hotel','r',['asakusa','walk'],'17:00','東銀座→淺草橋直達，全程 17 分',180,'¥180','']],
-6:[['hotel','tds','r',['walk','asakusa','hibiya','keiyo','mono'],'07:34','07:34 → 08:27（全程 53 分，人形町、八丁堀、舞濱轉車）',720,'¥720（含單軌）',''],
-   ['tds','hotel','r',['mono','keiyo','hibiya','asakusa'],'21:11','21:11 → 21:59（全程 48 分）',850,'¥850（含單軌）','夜間表演後人多，預留時間']],
-7:[['hotel','nrt','r',['walk','asakusa','access'],'14:50','淺草橋 14:58 → 淺草轉機場快特 → 15:56 成田 T2（全程 66 分）',1380,'¥1,380','IT203 18:25 起飛']]
+1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'20:43','20:43 → 21:20 日暮里 → 21:29 山手線 → 21:38 大塚 → 21:42 到飯店',2780,'¥2,780','只轉一次車；步行合計約 7 分；下一班 21:03 → 22:01']],
+2:[['hotel','meiji','r',['walk','yamanote','walk'],'08:47','大塚 08:51 → 原宿，全程 26 分',210,'¥210','步行合計 11 分（原宿站到神宮本殿那段參道比較長）'],
+   ['meiji','takeshita','w',['walk'],'11:00','步行（時間看地圖）',0,'免費','竹下通就在原宿站對面'],
+   ['takeshita','keio','r',['walk','yamanote'],'12:32','原宿 12:36 → 新宿，全程 12 分',160,'¥160','步行合計 7 分；京王百貨店和新宿站西口相連'],
+   ['keio','shibuya','r',['walk','saikyo','walk'],'14:01','新宿 14:06 → 澀谷，全程 12 分',200,'¥200','步行合計 8 分；也可搭山手線 15 分'],
+   ['sky','hotel','r',['walk','yamanote','walk'],'18:01','澀谷 18:04 → 大塚，全程 26 分',210,'¥210','步行合計 7 分；不用轉車']],
+3:[['hotel','akiba','r',['walk','yamanote','walk'],'09:32','大塚 09:36 → 秋葉原，全程 26 分',210,'¥210','步行合計 9 分；10:00 Animate 開門'],
+   ['akiba','yodo','w',['walk'],'13:00','步行（時間看地圖）',0,'免費','駿河屋、友都八喜 6 樓、扭蛋會館都在電器街一帶'],
+   ['yodo','ameyoko','r',['walk','hibiya','walk'],'16:01','秋葉原 16:05 → 上野，全程 13 分',180,'¥180','步行合計 10 分；山手線 12 分也可以'],
+   ['ameyoko','hotel','r',['walk','yamanote','walk'],'19:02','上野 19:07 → 大塚，全程 22 分',210,'¥210','步行合計 9 分']],
+4:[['hotel','tds','r',['walk','yamanote','bus'],'07:42','大塚 07:46 → 08:07 東京站 → 08:20 八重洲南口 JR 巴士 → 08:45 迪士尼海洋',990,'¥990','步行合計 10 分；比在東京站轉京葉線少走很多'],
+   ['tds','hotel','r',['bus','yamanote','walk'],'21:07','21:10 巴士 → 21:55 新宿 BUSTA → 22:02 山手線 → 22:17 到飯店',1210,'¥1,210','步行合計 10 分；巴士是否要預約未查']],
+5:[['hotel','kaminarimon','r',['walk','yamanote','ginza','walk'],'08:02','大塚 08:06 → 上野轉銀座線 → 08:35 雷門',390,'¥390','步行合計 10 分'],
+   ['sensoji','skytree','r',['walk','asakusa','walk'],'11:03','淺草 11:09 → 押上，全程 9 分',180,'¥180','步行合計 6 分；東武晴空塔線 7 分也可以'],
+   ['skytree','tower','r',['asakusa','walk'],'15:01','押上 15:01 → 大門（直達）→ 15:36 東京鐵塔',220,'¥220','不用轉車；步行合計 15 分（大門站走到鐵塔）'],
+   ['tower','hotel','r',['walk','mita','yamanote','walk'],'19:02','御成門 19:13 三田線 → 山手線 → 19:43 到飯店',440,'¥440','步行合計約 19 分，這趟最多；累的話可在鐵塔叫計程車到濱松町站（未查價）']],
+6:[['hotel','uenopark','r',['walk','yamanote','walk'],'09:33','大塚 09:37 → 上野，全程 20 分',210,'¥210','步行合計 6 分'],
+   ['ameyoko','omoide','r',['walk','oedo','walk'],'14:03','上野御徒町 14:10 → 新宿，全程 28 分',220,'¥220','步行合計 11 分'],
+   ['omoide','hotel','r',['walk','yamanote','walk'],'20:32','新宿 20:37 → 大塚，全程 21 分',210,'¥210','步行合計 9 分']],
+7:[['hotel','sunshine','r',['walk','toden','walk'],'10:01','大塚站前 10:03 → 東池袋四丁目（都電 5 分）',170,'¥170','步行合計約 7 分；直接走過去要 16 分'],
+   ['sunshine','hotel','r',['walk','toden','walk'],'13:30','東池袋四丁目 → 大塚站前（都電 5 分）',170,'¥170','回飯店拿行李'],
+   ['hotel','nrt','r',['walk','yamanote','skyliner'],'14:06','大塚 14:10 → 14:19 日暮里 → Skyliner → 15:01 成田 T2',2780,'¥2,780','步行合計 8 分；晚一點：14:21 → 15:21、14:44 → 15:42']]
 };
+
 function km(a,b){const R=6371,r=x=>x*Math.PI/180;const dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const fmtKm=k=>k<1?Math.round(k*100)*10+' m':k.toFixed(1)+' km';
@@ -717,11 +728,11 @@ renderDayTabs();renderDay();
 
 /* ---------- destination showcase ---------- */
 const DEST=[
- {n:2,cls:'c-akiba',size:'big',art:'d3',tag:'Day 2 · 12/25 聖誕節',name:'秋葉原',txt:'Animate、駿河屋、友都八喜 6 樓鋼彈、扭蛋會館；午餐神田まつや，晚餐朝日寿司。'},
- {n:3,cls:'c-asakusa',size:'',art:'d2',tag:'Day 3 · 12/26',name:'淺草・晴空塔',txt:'淺草寺求籤、大黒家天丼、晴空塔 JUMP SHOP、駒形前川鰻魚。'},
- {n:4,cls:'c-ueno',size:'',art:'d5',tag:'Day 4 · 12/27',name:'上野・阿美橫町',txt:'山城屋玩具、扭蛋橫丁、ぽん多本家炸豬排。'},
- {n:5,cls:'c-ginza',size:'',art:'d6',tag:'Day 5 · 12/28',name:'人形町・銀座',txt:'今半壽喜燒、煉瓦亭元祖蛋包飯、銀座逛街。'},
- {n:6,cls:'c-sea',size:'',art:'d4',tag:'Day 6 · 12/29',name:'迪士尼海洋',txt:'整天在園區，看完夜間表演回淺草橋。'}
+ {n:2,cls:'c-ginza',size:'big',art:'d7',tag:'Day 2 · 12/25 聖誕節',name:'明治神宮・原宿・澀谷',txt:'明治神宮、竹下通、表參道，新宿京王我英快閃店，傍晚上 SHIBUYA SKY 看夕陽夜景。'},
+ {n:3,cls:'c-akiba',size:'',art:'d3',tag:'Day 3 · 12/26',name:'秋葉原',txt:'Animate、駿河屋、友都八喜 6 樓鋼彈、扭蛋會館，傍晚阿美橫町。'},
+ {n:4,cls:'c-sea',size:'',art:'d4',tag:'Day 4 · 12/27',name:'迪士尼海洋',txt:'年末相對少人的一天，巴士直達、少走路。'},
+ {n:5,cls:'c-asakusa',size:'',art:'d2',tag:'Day 5 · 12/28',name:'淺草・晴空塔・東京鐵塔',txt:'早上雷門淺草寺，中午晴空塔，晚上東京鐵塔夜景。'},
+ {n:7,cls:'c-ueno',size:'',art:'d5',tag:'Day 6–7 · 12/29–30',name:'上野・新宿・池袋',txt:'上野公園、阿美橫町、新宿夜晚，最後半天池袋太陽城與 Animate。'}
 ];
 $('#destgrid').innerHTML=DEST.map(d=>`<button type="button" class="dcard ${d.cls} ${d.size}" data-n="${d.n}"><span class="art" aria-hidden="true">${ART[d.art]}</span><span class="tag">${esc(d.tag)}</span><h3>${esc(d.name)}</h3><p>${esc(d.txt)}</p><span class="go">看這天的路線 →</span></button>`).join('');
 $('#destgrid').addEventListener('click',e=>{const c=e.target.closest('.dcard');if(!c)return;curD=+c.dataset.n;curLeg=0;renderDayTabs();renderDay();$('#days').scrollIntoView({behavior:'smooth'})});
@@ -742,26 +753,29 @@ showPage(location.hash==='#book'?'book':'trip');
 
 /* ---------- transit ---------- */
 const T=[
-['12/24 晚','成田 T2 → 飯店','京成 Access 特急（往西馬込），直通都營淺草線，淺草橋下車走 4 分','21:12 → 22:19（不用轉車）','¥1,380'],
-['12/24 晚（備案）','成田 T2 → 飯店','Skyliner → 日暮里轉山手線 → 秋葉原轉總武線','20:43 → 21:49','¥2,780'],
-['12/25','飯店 → Animate 秋葉原','JR 總武線（淺草橋→秋葉原）','全程 15 分','¥160'],
-['12/25 晚','朝日寿司 → 飯店','JR 總武線（秋葉原→淺草橋）','全程 13 分','¥160'],
-['12/26','飯店 → 淺草寺','都營淺草線（淺草橋→淺草），或東42 公車','全程 13 分','地鐵未查（約 ¥180）；公車 ¥210'],
-['12/26','淺草 → 晴空塔','東武晴空塔線','6 分','未查'],
-['12/26 晚','駒形前川 → 飯店','東42 公車（駒形橋）或都營淺草線','9–10 分','公車 ¥210'],
-['12/27','飯店 → 阿美橫町','JR 總武線→山手線，或都營線','約 21–24 分','未查'],
-['12/27','上野 → 東京車站','JR 山手線等','約 8 分','約 ¥200 內'],
-['12/27 晚','東京車站 → 飯店','JR 總武線快速','全程 21 分','¥160'],
-['12/28','飯店 → 人形町今半','都營淺草線（淺草橋→人形町）','全程 12 分','¥180'],
-['12/28','人形町今半 → 煉瓦亭','步行 3 分＋日比谷線 人形町→銀座＋步行 4 分','13:00 → 13:16','¥180'],
-['12/28 晚','東銀座 → 飯店','都營淺草線直達','全程 17 分','¥180'],
-['12/29 早','飯店 → 迪士尼海洋','淺草線→人形町轉日比谷線→八丁堀轉京葉線→舞濱轉單軌','07:34 → 08:27（53 分）','¥720（含單軌）'],
-['12/29 晚','迪士尼海洋 → 飯店','單軌→京葉線→日比谷線→淺草線','21:11 → 21:59（48 分）','¥850（含單軌）'],
-['12/30','飯店 → 成田 T2','淺草線，淺草站轉機場快特','14:50 → 15:56（66 分）','¥1,380']
+['12/24 晚','成田 T2 → 飯店','Skyliner → 日暮里轉 JR 山手線 → 大塚，走 4 分','20:43 → 21:42（下一班 21:03 → 22:01）','¥2,780'],
+['12/25','飯店 → 明治神宮','JR 山手線（大塚→原宿）','全程 26 分','¥210'],
+['12/25','原宿 → 京王百貨店（新宿）','JR 山手線','全程 12 分','¥160'],
+['12/25','新宿 → 澀谷','JR 埼京線','全程 12 分','¥200'],
+['12/25 晚','澀谷 → 飯店','JR 山手線直達','全程 26 分','¥210'],
+['12/26','飯店 → 秋葉原','JR 山手線直達','全程 26 分','¥210'],
+['12/26','秋葉原 → 上野（阿美橫町）','日比谷線（或山手線）','13 分','¥180'],
+['12/26 晚','上野 → 飯店','JR 山手線直達','全程 22 分','¥210'],
+['12/27 早','飯店 → 迪士尼海洋','山手線到東京站，八重洲南口 5 號搭 JR 巴士直達','07:42 → 08:47','¥990'],
+['12/27 晚','迪士尼海洋 → 飯店','巴士到新宿 BUSTA，轉 JR 山手線','21:07 → 22:17','¥1,210'],
+['12/28','飯店 → 雷門','山手線→上野轉銀座線','08:02 → 08:35','¥390'],
+['12/28','淺草 → 晴空塔','都營淺草線（淺草→押上）','全程 9 分','¥180'],
+['12/28','晴空塔 → 東京鐵塔','都營淺草線直達大門，走到鐵塔','15:01 → 15:36','¥220'],
+['12/28 晚','東京鐵塔 → 飯店','御成門搭三田線 → 山手線','19:02 → 19:43','¥440'],
+['12/29','飯店 → 上野公園','JR 山手線直達','全程 20 分','¥210'],
+['12/29','上野 → 新宿','都營大江戶線（上野御徒町→新宿）','全程 28 分','¥220'],
+['12/29 晚','新宿 → 飯店','JR 山手線直達','全程 21 分','¥210'],
+['12/30','飯店 ↔ 池袋太陽城','都電荒川線（大塚站前↔東池袋四丁目）','5 分','¥170'],
+['12/30','飯店 → 成田 T2','山手線到日暮里，轉 Skyliner','14:06 → 15:01（或 14:21 → 15:21、14:44 → 15:42）','¥2,780']
 ];
 $('#transitbody').innerHTML=T.map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${esc(r[4])}</td></tr>`).join('');
 
-/* ---------- food table ---------- */
+/* ---------- food table（暫不排入行程） ---------- */
 const order=['matsuya','asahi','daikokuya','komagata','ponta','yabu','imahan','rengatei','izuei'];
 $('#foodbody').innerHTML=order.map(k=>{const r=R[k];return `<tr>
  <td class="n">${esc(r.day)}</td>
@@ -770,37 +784,36 @@ $('#foodbody').innerHTML=order.map(k=>{const r=R[k];return `<tr>
  <td>${esc(r.hours)}</td>
  <td><div class="stack">${rbadge(r.res)}<span class="note">${esc(r.resTxt)}</span>${r.book?`<a href="${r.book}" target="_blank" rel="noopener">預約連結</a>`:''}</div></td></tr>`}).join('');
 
-/* ---------- budget（2 人，NT$，不含已付機票） ---------- */
+/* ---------- budget（2 人，NT$，不含已付機票、住宿） ---------- */
 const B=[
- ['住宿 6 晚（APA 淺草橋站北）',20505,'20,505','var(--ink)'],
- ['迪士尼海洋門票 2 張',5250,'5,000–5,500','var(--hot)'],
- ['交通（機場往返、市內、舞濱）',3750,'3,000–4,500','var(--l-jr)'],
+ ['迪士尼海洋門票 2 張（¥11,900×2）',5250,'5,000–5,500','var(--hot)'],
+ ['交通（機場往返、市內、迪士尼巴士，約 ¥22,700）',5000,'4,800–5,200','var(--l-jr)'],
+ ['展望台門票（SHIBUYA SKY 等）',3000,'約 2,000–4,000','var(--accent)'],
  ['餐費與購物（7 天）',28000,'21,000–35,000','var(--warm)']
 ];
 const sum=B.reduce((a,b)=>a+b[1],0);
 $('#budbar').innerHTML=B.map(b=>`<i style="width:${(b[1]/sum*100).toFixed(1)}%;background:${b[3]}" title="${b[0]}"></i>`).join('');
-$('#budlist').innerHTML=B.map(b=>`<div><span class="k"><i style="background:${b[3]}"></i>${b[0]}</span><span class="v">NT$${b[2]}</span></div>`).join('')+`<div class="total"><span class="k">合計（不含機票）</span><span class="v">約 NT$49,500–65,500</span></div>`;
+$('#budlist').innerHTML=B.map(b=>`<div><span class="k"><i style="background:${b[3]}"></i>${b[0]}</span><span class="v">NT$${b[2]}</span></div>`).join('')+`<div class="total"><span class="k">合計（不含機票、住宿）</span><span class="v">約 NT$32,800–49,700</span></div>`;
 
 /* ---------- checklist ---------- */
 const TODO=[
- '訂住宿：APA 淺草橋站北 12/24–12/30，選可免費取消（Booking 12/04 TWD 20,505）',
- '買迪士尼海洋 12/29 門票（¥11,900／人），官網確認有票',
- '訂位：朝日寿司 総本店 12/25 18:00（電話 03-3255-0889）',
- '訂位：駒形前川 12/26 18:00（週六，一定要訂）',
- '訂位：ぽん多本家 12/27 12:00（電話 03-3831-2351）',
- '訂位：人形町今半 12/28 11:30（TableCheck 或電話）',
- '訂位時順便問：煉瓦亭、ぽん多、朝日寿司、上野藪そば的年末營業時間',
+ '買迪士尼海洋 12/27 門票（¥11,900／人），官網確認有票',
+ '預約 SHIBUYA SKY 12/25 夕陽時段（約 16:00 入場）',
+ '買 Skyliner 外國人網路優惠票（單程 ¥2,310，12/24、12/30 各一張）',
+ '查 12/27 迪士尼往返巴士（東京站八重洲南口出發、回程往新宿 BUSTA）要不要預約',
+ '晴空塔、東京鐵塔要不要先買票（未查）',
  '入住時問飯店：12/30 退房後能不能寄放行李',
+ '準備 Suica／PASMO（山手線、地鐵、都電都能刷）',
  '出發前一週查天氣預報，決定迪士尼穿搭',
- '確認 Animate、駿河屋、JUMP SHOP 年末營業時間'
+ '確認 Animate、駿河屋、JUMP SHOP、太陽城年末營業時間'
 ];
 let saved={};
-try{saved=JSON.parse(localStorage.getItem('tokyo-todo-1224')||'{}')||{}}catch(e){saved={}}
+try{saved=JSON.parse(localStorage.getItem('tokyo-todo-otsuka')||'{}')||{}}catch(e){saved={}}
 $('#todolist').innerHTML=TODO.map((t,i)=>`<li><label><input type="checkbox" id="td${i}" data-i="${i}"${saved[i]?' checked':''}><span>${esc(t)}</span></label></li>`).join('');
 $('#todolist').addEventListener('change',e=>{
   const c=e.target.closest('input');if(!c)return;
   saved[c.dataset.i]=c.checked;
-  try{localStorage.setItem('tokyo-todo-1224',JSON.stringify(saved))}catch(err){}
+  try{localStorage.setItem('tokyo-todo-otsuka',JSON.stringify(saved))}catch(err){}
 });
 })();
 </script>
