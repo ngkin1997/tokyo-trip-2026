@@ -212,6 +212,13 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .emeal-hd h3{margin:0;font-size:1.1rem}
 .emeal-hd .sm{font-size:.85rem;color:var(--muted)}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.ephoto{margin:-14px -14px 0;position:relative;background:var(--surface-2);aspect-ratio:16/10;overflow:hidden;border-radius:13px 13px 0 0}
+.ephoto img{width:100%;height:100%;object-fit:cover;display:block}
+.ephoto .kind{position:absolute;left:8px;top:8px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff}
+.ephoto .kind.shop{background:var(--ok);color:#fff}
+.ecredit{font-size:.7rem;color:var(--muted);overflow-wrap:anywhere;margin-top:-2px}
+.ecredit a{color:inherit}
+.meal .thumb{float:right;width:72px;height:54px;object-fit:cover;border-radius:8px;margin:0 0 4px 10px;background:var(--surface-2)}
 .ecard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ecard.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .ecard .nm{font-weight:700;overflow-wrap:anywhere}
@@ -358,7 +365,7 @@ footer{margin-top:40px;padding-bottom:48px}
       </div>
       <div class="stay"><span>APA 山手大塚站前塔<small>6 晚・APA 官網訂・大塚站南口走 4 分</small></span><b>已訂 ✓</b></div>
       <div class="tot">
-        <div><small>還要買</small><b>迪士尼・SHIBUYA SKY</b></div>
+        <div><small>還要訂</small><b>SHIBUYA SKY・餐廳</b></div>
         <button class="cta primary" type="button" data-goto="book">去買票 →</button>
       </div>
     </aside>
@@ -368,7 +375,7 @@ footer{margin-top:40px;padding-bottom:48px}
 <div class="wrap">
   <div id="page-trip">
   <nav class="jump" aria-label="頁內導覽">
-    <a href="#dest">目的地</a><a href="#days">逐日行程＋地圖</a><a href="#wishes">旅程心願</a><a href="#transit">交通</a><a href="#food">餐廳與訂位</a><a href="#eat" data-eat="">選餐廳</a><a href="#figs">找公仔</a><a href="#weather">天氣</a><a href="#budget">預算</a><a href="#todo">行前待辦</a>
+    <a href="#dest">目的地</a><a href="#days">逐日行程＋地圖</a><a href="#wishes">旅程心願</a><a href="#transit">交通</a><a href="#food">餐廳與訂位</a><a href="#eat" data-eat="">選餐廳</a><a href="#figs">找公仔</a><a href="#weather">天氣</a><a href="#todo">行前待辦</a>
   </nav>
 
   <section id="dest">
@@ -478,30 +485,6 @@ footer{margin-top:40px;padding-bottom:48px}
     </div>
   </section>
 
-  <section id="budget">
-    <div class="eyebrow">預算</div>
-    <h2>2 人，12/24–12/30（不含已付機票、住宿）</h2>
-    <div class="two" style="margin-top:14px">
-      <div class="card">
-        <h3>錢花在哪</h3>
-        <div class="bar" id="budbar" role="img" aria-label="預算比例（中間值）"></div>
-        <div class="bl" id="budlist"></div>
-        <p class="note" style="margin-top:10px">長條用各項中間值畫。迪士尼是官網價，交通照 Google 地圖票價加總（匯率 0.21–0.23 估），SHIBUYA SKY 是第三方整理價。公仔、模型等周邊請另外抓預算。</p>
-      </div>
-      <div class="card">
-        <h3>航班（已訂）</h3>
-        <div class="tw" style="margin-top:10px;border:0"><table style="min-width:420px;font-size:.85rem">
-          <thead><tr><th>航班</th><th>日期</th><th>時間</th></tr></thead>
-          <tbody>
-            <tr><td><span class="pill acc">IT202</span></td><td>12/24（四）</td><td class="n">15:35 桃園 T1 → 19:35 成田 T2</td></tr>
-            <tr><td><span class="pill acc">IT203</span></td><td>12/30（三）</td><td class="n">18:25 成田 T2 → 21:50 桃園 T1</td></tr>
-          </tbody>
-        </table></div>
-        <p class="note" style="margin-top:8px">時刻來源：OAG（FlyTeam，2026-11-25 版），以訂位確認信為準。回程 18:25 起飛，12/30 下午 14:50 前要從飯店出發。</p>
-      </div>
-    </div>
-  </section>
-
   <section id="todo">
     <div class="eyebrow">行前待辦</div>
     <h2>出發前要做的事</h2>
@@ -512,10 +495,10 @@ footer{margin-top:40px;padding-bottom:48px}
   <div class="ctaband">
     <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="eyebrow" style="color:#c7d2fe">旅程規劃</div>
-    <h2>機票、飯店都訂好了，剩下這 3 張票</h2>
-    <p>迪士尼和 SHIBUYA SKY 的熱門時段會賣完，先搶；Skyliner 優惠票只能買 30 天內的日期，現在兩趟都能買。</p>
+    <h2>機票、飯店、迪士尼、Skyliner 都買好了</h2>
+    <p>剩下 SHIBUYA SKY 夕陽時段（熱門時段會賣完）和 2 家餐廳訂位。</p>
     <ol>
-      <li><b>1</b>迪士尼門票</li><li><b>2</b>SHIBUYA SKY</li><li><b>3</b>Skyliner</li>
+      <li><b>1</b>SHIBUYA SKY</li><li><b>2</b>ぽん多・今半訂位</li>
     </ol>
     <div class="cta-row">
       <button class="cta primary" type="button" data-goto="book">開始訂 →</button>
@@ -527,7 +510,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <div id="page-book" hidden>
   <section>
     <div class="eyebrow">要買的票</div>
-    <h2>機票、飯店已訂，剩下照順序買</h2>
+    <h2>機票、飯店、迪士尼、Skyliner 已買，剩下照順序訂</h2>
     <p class="lede">門票是官網 12/05 的資訊，之後會變，下單前以網站顯示為準。所有連結都在新分頁開啟。</p>
 
     <div class="bookgrid">
@@ -552,7 +535,7 @@ footer{margin-top:40px;padding-bottom:48px}
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">1</span><div><h3>迪士尼海洋門票 12/27（日）</h3><p class="note">¥11,900／人（浮動票價，官網 12/05）</p></div></div>
+        <div class="bk-hd"><span class="step">✓</span><div><h3>迪士尼海洋門票 12/27（日）（已買）</h3><p class="note">東京迪士尼海洋・¥11,900／人（官網 12/05）</p></div></div>
         <div class="links">
           <a class="btn" href="https://www.tokyodisneyresort.jp/tc/tdr/calendar.html" target="_blank" rel="noopener">官網營運時間表（每天票價、售票狀況）</a>
           <a class="btn ghost" href="https://www.tokyodisneyresort.jp/tc/ticket/index/202612/" target="_blank" rel="noopener">官網 12 月票券</a>
@@ -561,7 +544,7 @@ footer{margin-top:40px;padding-bottom:48px}
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">2</span><div><h3>SHIBUYA SKY 12/25 夕陽時段</h3><p class="note">要事先預約入場時段</p></div></div>
+        <div class="bk-hd"><span class="step">1</span><div><h3>SHIBUYA SKY 12/25 夕陽時段</h3><p class="note">要事先預約入場時段</p></div></div>
         <div class="links">
           <a class="btn" href="https://www.shibuya-scramble-square.com/sky/" target="_blank" rel="noopener">SHIBUYA SKY 官網</a>
         </div>
@@ -569,7 +552,7 @@ footer{margin-top:40px;padding-bottom:48px}
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">4</span><div><h3>餐廳訂位</h3><p class="note">2 家要先訂，其他現場排</p></div></div>
+        <div class="bk-hd"><span class="step">2</span><div><h3>餐廳訂位</h3><p class="note">2 家要先訂，其他現場排</p></div></div>
         <div class="links">
           <a class="btn ghost" href="tel:+81338312351">ぽん多本家 12/26 17:30（03-3831-2351）</a>
           <a class="btn" href="https://www.tablecheck.com/th/imahanhonten" target="_blank" rel="noopener">人形町今半 12/30 11:30</a>
@@ -578,7 +561,7 @@ footer{margin-top:40px;padding-bottom:48px}
       </article>
 
       <article class="card bk">
-        <div class="bk-hd"><span class="step">3</span><div><h3>Skyliner 外國人網路優惠票</h3><p class="note">單程 ¥2,310／人（現場 ¥2,580）・京成官網 11/29 試算</p></div></div>
+        <div class="bk-hd"><span class="step">✓</span><div><h3>Skyliner 外國人網路優惠票（已買）</h3><p class="note">12/24、12/30 兩趟・要用護照在車站兌換</p></div></div>
         <div class="flt">
           <div><b>12/24 20:43 成田 T2·3 → 21:20 日暮里</b><span class="note">轉 JR 山手線到大塚</span></div>
           <div><b>12/30 日暮里約 14:25 → 15:01 成田 T2·3</b><span class="note">從大塚搭山手線過來</span></div>
@@ -587,7 +570,7 @@ footer{margin-top:40px;padding-bottom:48px}
           <a class="btn" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/ticket/skyliner-ticket/index.php" target="_blank" rel="noopener">買優惠票</a>
           <a class="btn ghost" href="https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/" target="_blank" rel="noopener">京成 Skyliner 官網（繁中）</a>
         </div>
-        <ul class="bk-notes"><li>只能買 30 天內的日期，要用護照兌換；建議買兩張單程（來回票只能在成田兌換）。日暮里站內有京成和 JR 的轉乘閘門。</li></ul>
+        <ul class="bk-notes"><li>兌換地點與方式以購買確認信為準，要帶護照。日暮里站內有京成和 JR 的轉乘閘門。</li></ul>
       </article>
     </div>
   </section>
@@ -597,7 +580,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="eat">
     <div class="eyebrow">選餐廳</div>
     <h2>每一餐吃哪家</h2>
-    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。按「選這家」會記在你自己的瀏覽器，行程頁那一餐就會換成這家；要兩個人一起投票，到 <a href="https://claude.ai/artifact/K33gmBxHdBpjjpD3HvmzH1" target="_blank" rel="noopener">投票頁</a>（要登入 claude.ai）。代表菜依公開資料整理，以店家現場菜單為準；照片點「看照片」到 Tabelog 看。</p>
+    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。按「選這家」會記在你自己的瀏覽器，行程頁那一餐就會換成這家；要兩個人一起投票，到 <a href="https://claude.ai/artifact/K33gmBxHdBpjjpD3HvmzH1" target="_blank" rel="noopener">投票頁</a>（要登入 claude.ai）。代表菜依公開資料整理，以店家現場菜單為準；卡片照片來自 Wikimedia Commons（可自由使用的授權），左上角標明是「該店實拍」「同品牌其他分店」還是「示意照」；更多店內和餐點照片點「看照片」到 Tabelog 看。</p>
     <div class="daytabs" role="tablist" id="eattabs"></div>
     <div id="eatpanel"></div>
   </section>
@@ -677,6 +660,10 @@ const S={ // 與投票頁同一份資料（Tabelog 2026-12-08 查）
  houmitei:{n:"芳味亭",tb:"A1302/A130204/13229229",score:"3.65",price:"午 ¥2,000–2,999",tier:"mid",kind:"洋食",intro:"人形町的老洋食店，燉牛肉和洋食便當是招牌。",dish:"ビーフシチュー（燉牛肉）、洋食弁当"},
  tamahide:{n:"鳥料理 玉ひで",tb:"A1302/A130204/13003073",score:"3.49",price:"午 ¥2,000–2,999",tier:"mid",kind:"親子丼・1760 年創業",intro:"親子丼的發源店，午餐只賣親子丼、要排隊，13:30 前排到才收。",dish:"元祖親子丼"}
 };
+/* 照片：Wikimedia Commons 可自由使用的照片（2026-12-08 選）。k：shop＝該店實拍、chain＝同品牌其他分店、dish＝同類餐點示意（非該店） */
+const IMG={"kiraku":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Wantanmen.jpg/960px-Wantanmen.jpg","page":"https://commons.wikimedia.org/wiki/File:Wantanmen.jpg","lic":"CC BY-SA 3.0","by":"Hykw-a4","k":"dish"},"ponta":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tonkatsu_by_ayustety_in_Tokyo.jpg/960px-Tonkatsu_by_ayustety_in_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg","lic":"CC BY-SA 2.0","by":"ayustety from Tokyo, Japan","k":"dish"},"nakamuraya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%E6%96%B0%E5%AE%BF%E4%B8%AD%E6%9D%91%E5%B1%8B%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%89%E3%82%AB%E3%83%AA%E3%83%BC.jpg/960px-%E6%96%B0%E5%AE%BF%E4%B8%AD%E6%9D%91%E5%B1%8B%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%89%E3%82%AB%E3%83%AA%E3%83%BC.jpg","page":"https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%AE%BF%E4%B8%AD%E6%9D%91%E5%B1%8B%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%89%E3%82%AB%E3%83%AA%E3%83%BC.jpg","lic":"CC BY-SA 3.0","by":"ぱたごん","k":"shop"},"ichiran":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Ichiran_Ramen_normal_type.jpg/960px-Ichiran_Ramen_normal_type.jpg","page":"https://commons.wikimedia.org/wiki/File:Ichiran_Ramen_normal_type.jpg","lic":"CC BY-SA 3.0","by":"Nissy-KITAQ","k":"chain"},"matsuya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Kanda_Matsuya1.JPG/960px-Kanda_Matsuya1.JPG","page":"https://commons.wikimedia.org/wiki/File:Kanda_Matsuya1.JPG","lic":"CC BY-SA 4.0","by":"江戸村のとくぞう (Edomura no Tokuzo)","k":"shop"},"seiohtei":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Japanese_style_hamburg_steak_%284735910468%29.jpg/960px-Japanese_style_hamburg_steak_%284735910468%29.jpg","page":"https://commons.wikimedia.org/wiki/File:Japanese_style_hamburg_steak_(4735910468).jpg","lic":"CC BY-SA 2.0","by":"pelican from Tokyo, Japan","k":"dish"},"kubota":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Unaju_by_Kawatoyo_Honten.jpg/960px-Unaju_by_Kawatoyo_Honten.jpg","page":"https://commons.wikimedia.org/wiki/File:Unaju_by_Kawatoyo_Honten.jpg","lic":"CC BY-SA 4.0","by":"Miyuki Meinaka","k":"dish"},"araiya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Horumon_Kakarich%C5%8D.jpg/960px-Horumon_Kakarich%C5%8D.jpg","page":"https://commons.wikimedia.org/wiki/File:Horumon_Kakarich%C5%8D.jpg","lic":"CC BY-SA 4.0","by":"Tokumeigakarinoaoshima","k":"dish"},"midori":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sushi_at_Midori%2C_Shibuya.jpg/960px-Sushi_at_Midori%2C_Shibuya.jpg","page":"https://commons.wikimedia.org/wiki/File:Sushi_at_Midori,_Shibuya.jpg","lic":"CC0","by":"さえぼー","k":"shop"},"ushigoro":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"daikokuya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Tempura_Daikokuya1.JPG/960px-Tempura_Daikokuya1.JPG","page":"https://commons.wikimedia.org/wiki/File:Tempura_Daikokuya1.JPG","lic":"CC BY-SA 4.0","by":"江戸村のとくぞう (Edomura no Tokuzo)","k":"shop"},"namiki":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Namiki_Yabusoba1.JPG/960px-Namiki_Yabusoba1.JPG","page":"https://commons.wikimedia.org/wiki/File:Namiki_Yabusoba1.JPG","lic":"CC BY-SA 4.0","by":"江戸村のとくぞう (Edomura no Tokuzo)","k":"shop"},"rokurinsha":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Rokurinsha_Tokyo_Tsukemen.jpg/960px-Rokurinsha_Tokyo_Tsukemen.jpg","page":"https://commons.wikimedia.org/wiki/File:Rokurinsha_Tokyo_Tsukemen.jpg","lic":"CC BY-SA 4.0","by":"Totti","k":"shop"},"hanamaru":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Sushi_Nemuro_Hanamaru_Tokei_Dai_%28184517515%29.jpeg/960px-Sushi_Nemuro_Hanamaru_Tokei_Dai_%28184517515%29.jpeg","page":"https://commons.wikimedia.org/wiki/File:Sushi_Nemuro_Hanamaru_Tokei_Dai_(184517515).jpeg","lic":"CC BY 3.0","by":"Sorah Fukumori","k":"chain"},"taimeiken":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Omurice_by_Taimeiken.jpg/960px-Omurice_by_Taimeiken.jpg","page":"https://commons.wikimedia.org/wiki/File:Omurice_by_Taimeiken.jpg","lic":"CC BY 2.0","by":"Kanesue","k":"chain"},"unana":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Unagi1.jpg/960px-Unagi1.jpg","page":"https://commons.wikimedia.org/wiki/File:Unagi1.jpg","lic":"CC BY 2.0","by":"Naotake Murayama","k":"dish"},"hatsuogawa":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Unaju_of_%22Obana%22%2C_Unagi_restaurant_in_Minamisenju_-_Dec_22%2C_2013.jpg/960px-Unaju_of_%22Obana%22%2C_Unagi_restaurant_in_Minamisenju_-_Dec_22%2C_2013.jpg","page":"https://commons.wikimedia.org/wiki/File:Unaju_of_%22Obana%22,_Unagi_restaurant_in_Minamisenju_-_Dec_22,_2013.jpg","lic":"CC BY 2.0","by":"City Foodsters","k":"dish"},"yashima":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Unaju_at_Unagi-Naruse.jpg/960px-Unaju_at_Unagi-Naruse.jpg","page":"https://commons.wikimedia.org/wiki/File:Unaju_at_Unagi-Naruse.jpg","lic":"CC0","by":"妖精書士","k":"dish"},"hontosaya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"fujiyoshi":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Tatebara_beef_slices_grilling_at_a_yakiniku_restaurant_in_Shinjuku%2C_Tokyo.jpg/960px-Tatebara_beef_slices_grilling_at_a_yakiniku_restaurant_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tatebara_beef_slices_grilling_at_a_yakiniku_restaurant_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"konbini":{"img":"https://upload.wikimedia.org/wikipedia/commons/3/37/Onigiri_Bought_at_a_Convenience_Store.jpg","page":"https://commons.wikimedia.org/wiki/File:Onigiri_Bought_at_a_Convenience_Store.jpg","lic":"CC BY-SA 2.5","by":"user:Amagase","k":"dish"},"mcd":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/McD-Saus-Egg-McMuffin.jpg/960px-McD-Saus-Egg-McMuffin.jpg","page":"https://commons.wikimedia.org/wiki/File:McD-Saus-Egg-McMuffin.jpg","lic":"Public domain","by":"Evan-Amos","k":"dish"},"imahan":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Ningyocho_imahan_head_store_2014.jpg/960px-Ningyocho_imahan_head_store_2014.jpg","page":"https://commons.wikimedia.org/wiki/File:Ningyocho_imahan_head_store_2014.jpg","lic":"CC BY-SA 4.0","by":"Kentin","k":"shop"},"aoba":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Chuka_soba_aoba_nakano_head_store_2015.jpg/960px-Chuka_soba_aoba_nakano_head_store_2015.jpg","page":"https://commons.wikimedia.org/wiki/File:Chuka_soba_aoba_nakano_head_store_2015.jpg","lic":"CC BY-SA 4.0","by":"Kentin","k":"shop"},"mutekiya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%E7%84%A1%E6%95%B5%E5%AE%B6%E6%8B%89%E9%BA%B5_%2816202542752%29.jpg/960px-%E7%84%A1%E6%95%B5%E5%AE%B6%E6%8B%89%E9%BA%B5_%2816202542752%29.jpg","page":"https://commons.wikimedia.org/wiki/File:%E7%84%A1%E6%95%B5%E5%AE%B6%E6%8B%89%E9%BA%B5_(16202542752).jpg","lic":"CC BY-SA 2.0","by":"Wei-Te Wong from Taipei City, Taiwan, Republic of China","k":"chain"},"tachizushi":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tachigui-Sakurazushi_Ikebukuro_Tokyo_15.jpg/960px-Tachigui-Sakurazushi_Ikebukuro_Tokyo_15.jpg","page":"https://commons.wikimedia.org/wiki/File:Tachigui-Sakurazushi_Ikebukuro_Tokyo_15.jpg","lic":"CC BY 4.0","by":"RuinDig/Yuki Uchida","k":"dish"},"houmitei":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Houmitei---Tokyo---2025-12-12.jpg/960px-Houmitei---Tokyo---2025-12-12.jpg","page":"https://commons.wikimedia.org/wiki/File:Houmitei---Tokyo---2025-12-12.jpg","lic":"CC BY 4.0","by":"RuinDig/Yuki Uchida","k":"shop"},"mikata":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Sankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Sankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"kogumaya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tomosankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Tomosankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tomosankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"sanpoen":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Tatebara_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Tatebara_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tatebara_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"tamahide":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tamahide_ningyocho_tokyo_2014.jpg/960px-Tamahide_ningyocho_tokyo_2014.jpg","page":"https://commons.wikimedia.org/wiki/File:Tamahide_ningyocho_tokyo_2014.jpg","lic":"CC BY-SA 4.0","by":"Kentin","k":"shop"}};
+const IMGK={shop:'該店實拍',chain:'同品牌其他分店',dish:'示意照，非該店'};
+const imgOf=k=>IMG[k]||IMG[k.replace(/_.*$/,'')]||null;
 const MEALS={
  2:[{id:'d2l',label:'午餐',where:'新宿（京王百貨店我英快閃店附近）',opts:['ichiran_shinjuku','nakamuraya','seiohtei','ushigoro']},
     {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','midori','araiya'],def:'kiraku'}],
@@ -832,7 +819,7 @@ function renderDay(){
     <div class="hd"><span class="d">Day ${d.n}　${d.date}</span><span class="w">週${d.wd}・${esc(d.title)}</span></div>
     <div class="badge-row" style="margin-top:0">${d.tags.map(t=>`<span class="pill acc">${esc(t)}</span>`).join('')}</div>
     <ul class="tl">${d.items.map(i=>`<li><span class="t">${esc(i.t)}</span><span>${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}</span></li>`).join('')}</ul>
-    ${MEALS[d.n]?`<div class="meals">${MEALS[d.n].map(m=>{const k=pickOf(m),s=k&&S[k],r=k&&RKEY[k]&&R[RKEY[k]];return `<div class="meal"><div class="r1"><span class="lbl">${esc(m.label)}</span>${s?`<a class="nm" href="#eat" data-eat="${m.id}">${esc(s.n)}</a><span class="etag sc">${s.score==='—'?'無 Tabelog':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span>${r?rbadge(r.res):''}`:`<a class="nm" href="#eat" data-eat="${m.id}">還沒選，去選一家</a>`}</div>${s?`<span class="sm">${esc(s.kind)}・${esc(s.dish)}・${esc(s.price)}</span>`:''}<span class="alt">其他可選：${m.opts.filter(x=>x!==k).map(x=>esc(S[x].n)).join('、')}　<button type="button" data-eat="${m.id}">換一家 →</button></span></div>`}).join('')}</div>`:''}
+    ${MEALS[d.n]?`<div class="meals">${MEALS[d.n].map(m=>{const k=pickOf(m),s=k&&S[k],r=k&&RKEY[k]&&R[RKEY[k]];const im=k&&imgOf(k);return `<div class="meal">${im?`<img class="thumb" src="${im.img}" alt="" loading="lazy" decoding="async">`:''}<div class="r1"><span class="lbl">${esc(m.label)}</span>${s?`<a class="nm" href="#eat" data-eat="${m.id}">${esc(s.n)}</a><span class="etag sc">${s.score==='—'?'無 Tabelog':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span>${r?rbadge(r.res):''}`:`<a class="nm" href="#eat" data-eat="${m.id}">還沒選，去選一家</a>`}</div>${s?`<span class="sm">${esc(s.kind)}・${esc(s.dish)}・${esc(s.price)}</span>`:''}<span class="alt">其他可選：${m.opts.filter(x=>x!==k).map(x=>esc(S[x].n)).join('、')}　<button type="button" data-eat="${m.id}">換一家 →</button></span></div>`}).join('')}</div>`:''}
     ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
    </div></article>
   <div class="sum"><div><b>${L.length} 段</b><span>移動</span></div><div><b>${fmtKm(total)}</b><span>直線距離合計</span></div><div><b>¥${fare.toLocaleString()}${unk?'+':''}</b><span>交通費／人${unk?'（含未查）':''}</span></div></div>
@@ -881,7 +868,8 @@ function renderEat(){
   $('#eatpanel').innerHTML=ms.map(m=>{const cur=pickOf(m);return `<div class="emeal"><div class="emeal-hd" id="eat-${m.id}"><h3>${esc(m.label)}</h3><span class="sm">${esc(m.where)}</span>${cur?`<span class="sm">目前：<b>${esc(S[cur].n)}</b></span>`:''}</div><div class="egrid">${m.opts.map(k=>{const s=S[k],on=k===cur;
     const links=[];if(s.tb){links.push(`<a href="${TB(s.tb)}" target="_blank" rel="noopener">Tabelog</a>`,`<a href="${TB(s.tb)}dtlphotolst/" target="_blank" rel="noopener">看照片</a>`)}
     if(s.link)links.push(`<a href="${s.link}" target="_blank" rel="noopener">官方店鋪頁</a>`);links.push(`<a href="${gmap(s.map||s.n)}" target="_blank" rel="noopener">Google 地圖</a>`);
-    return `<article class="ecard${on?' on':''}"><div class="nm">${esc(s.n)}</div><div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span></div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b></p><div class="elinks">${links.join('')}</div><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}">${on?'已選這家':'選這家'}</button></article>`}).join('')}</div></div>`}).join('');
+    const im=imgOf(k);
+    return `<article class="ecard${on?' on':''}">${im?`<div class="ephoto"><img src="${im.img}" alt="${esc(s.n)}：${esc(IMGK[im.k])}" loading="lazy" decoding="async"><span class="kind ${im.k}">${IMGK[im.k]}</span></div><div class="ecredit">照片：${esc(im.by)}・<a href="${im.page}" target="_blank" rel="noopener">${esc(im.lic)}</a>（Wikimedia Commons）</div>`:''}<div class="nm">${esc(s.n)}</div><div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span></div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b></p><div class="elinks">${links.join('')}</div><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}">${on?'已選這家':'選這家'}</button></article>`}).join('')}</div></div>`}).join('');
 }
 function goEat(mealId){
   if(mealId){const n=+String(mealId).replace(/^d(\d).*/,'$1');if(MEALS[n]||EATNOTE[n])eatD=n}
@@ -948,22 +936,9 @@ $('#foodbody').innerHTML=order.map(k=>{const r=R[k];return `<tr>
  <td>${esc(r.hours)}</td>
  <td><div class="stack">${rbadge(r.res)}<span class="note">${esc(r.resTxt)}</span>${r.book?`<a href="${r.book}" target="_blank" rel="noopener">預約連結</a>`:''}${r.tabelog?`<a href="${r.tabelog}" target="_blank" rel="noopener">Tabelog</a>`:''}</div></td></tr>`}).join('');
 
-/* ---------- budget（2 人，NT$，不含已付機票、住宿） ---------- */
-const B=[
- ['迪士尼海洋門票 2 張（¥11,900×2）',5250,'5,000–5,500','var(--hot)'],
- ['交通（機場往返、市內、迪士尼巴士，約 ¥23,000）',5050,'4,800–5,300','var(--l-jr)'],
- ['SHIBUYA SKY 2 張',1350,'約 1,100–1,600','var(--accent)'],
- ['餐費（含今半約 ¥6,000／人）與購物（7 天）',28000,'21,000–35,000','var(--warm)']
-];
-const sum=B.reduce((a,b)=>a+b[1],0);
-$('#budbar').innerHTML=B.map(b=>`<i style="width:${(b[1]/sum*100).toFixed(1)}%;background:${b[3]}" title="${b[0]}"></i>`).join('');
-$('#budlist').innerHTML=B.map(b=>`<div><span class="k"><i style="background:${b[3]}"></i>${b[0]}</span><span class="v">NT$${b[2]}</span></div>`).join('')+`<div class="total"><span class="k">合計（不含機票、住宿）</span><span class="v">約 NT$31,900–47,400</span></div>`;
-
 /* ---------- checklist ---------- */
 const TODO=[
- '買迪士尼海洋 12/27 門票（¥11,900／人），官網確認有票',
  '預約 SHIBUYA SKY 12/25 夕陽時段（約 16:00 入場）',
- '買 Skyliner 外國人網路優惠票（單程 ¥2,310，12/24、12/30 各一張）',
  '查 12/27 迪士尼往返巴士（東京站八重洲南口出發、回程往新宿 BUSTA）要不要預約',
  '訂位：ぽん多本家 12/26 17:30（電話 03-3831-2351）',
  '訂位：人形町今半 12/30 11:30（TableCheck 或電話）',
@@ -973,12 +948,12 @@ const TODO=[
  '確認年末營業時間：Animate、駿河屋、JUMP SHOP、太陽城、中野百老匯'
 ];
 let saved={};
-try{saved=JSON.parse(localStorage.getItem('tokyo-todo-otsuka')||'{}')||{}}catch(e){saved={}}
+try{saved=JSON.parse(localStorage.getItem('tokyo-todo-otsuka2')||'{}')||{}}catch(e){saved={}}
 $('#todolist').innerHTML=TODO.map((t,i)=>`<li><label><input type="checkbox" id="td${i}" data-i="${i}"${saved[i]?' checked':''}><span>${esc(t)}</span></label></li>`).join('');
 $('#todolist').addEventListener('change',e=>{
   const c=e.target.closest('input');if(!c)return;
   saved[c.dataset.i]=c.checked;
-  try{localStorage.setItem('tokyo-todo-otsuka',JSON.stringify(saved))}catch(err){}
+  try{localStorage.setItem('tokyo-todo-otsuka2',JSON.stringify(saved))}catch(err){}
 });
 })();
 </script>
