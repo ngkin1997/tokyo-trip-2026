@@ -954,7 +954,7 @@ $('#destgrid').addEventListener('click',e=>{const c=e.target.closest('.dcard');i
 let eatD=2;
 const TB=p=>'https://tabelog.com/tokyo/'+p+'/';
 /* ---------- 投票（Google 試算表 Apps Script；每人每餐一票，用名字識別，不用登入） ---------- */
-const VOTE_URL=''; // 部署 vote-apps-script.gs 後的「網頁應用程式網址」
+const VOTE_URL='https://script.google.com/macros/s/AKfycbxumrosBJBeFy0ugHaHY93ZRrAfaj7Dbf_NCX9CkSaWkJ94V5nWyPpum6CPfe9N4QkFWQ/exec'; // 部署 vote-apps-script.gs 後的「網頁應用程式網址」
 let gv=[],vBusy=false,vName='';
 try{vName=localStorage.getItem('tokyo-vote-name')||''}catch(e){}
 const setV=t=>{$('#votestatus').textContent=t};
