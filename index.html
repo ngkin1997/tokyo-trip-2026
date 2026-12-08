@@ -219,6 +219,17 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .nitem .ndel.arm{border-color:var(--hot);color:var(--hot);font-weight:700}
 .notes-empty{color:var(--muted);font-size:.9rem}
 
+/* Threads・出發前必看 */
+.tstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.tstats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tstats b{font-family:var(--font-display);font-size:1.6rem;line-height:1.1}
+.tstats span{font-size:.8rem;color:var(--muted)}
+.tips{margin:8px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:.9rem}
+.tips a{font-size:.8rem}
+.steps{margin:10px 0 12px;padding-left:1.3em;display:grid;gap:8px}
+.info-card{margin-top:16px}
+.info-card h4{margin:12px 0 0;font-size:.95rem}
+
 /* 選餐廳 */
 .votebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px}
 .votebar .vlabel{font-weight:700}
@@ -265,6 +276,9 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .etag.cheap{background:var(--ok-soft);color:var(--ok)}
 .etag.res-must{background:var(--hot);color:#fff;font-weight:700}
 .etag.res-rec{background:var(--hot-soft);color:var(--hot);font-weight:700}
+.etag.thr{background:#000;color:#fff;font-weight:700;text-decoration:none}
+:root[data-theme="dark"] .etag.thr{background:#fff;color:#000}
+.etag.res-unk{background:var(--surface-2);color:var(--muted)}
 .etag.res-can{background:var(--accent-soft);color:var(--accent)}
 .etag.pricey{background:var(--hot-soft);color:var(--hot);font-weight:700}
 .elinks{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem}
@@ -369,6 +383,8 @@ footer{margin-top:40px;padding-bottom:48px}
       <button class="pg" role="tab" data-page="book" aria-selected="false">要買的票</button>
       <button class="pg" role="tab" data-page="eat" aria-selected="false">選餐廳</button>
       <button class="pg" role="tab" data-page="food" aria-selected="false">老店・訂位</button>
+      <button class="pg" role="tab" data-page="threads" aria-selected="false">Threads 分享</button>
+      <button class="pg" role="tab" data-page="info" aria-selected="false">出發前必看</button>
       <button class="pg" role="tab" data-page="notes" aria-selected="false">記事本</button>
     </div>
   </div>
@@ -631,6 +647,157 @@ footer{margin-top:40px;padding-bottom:48px}
   </section>
   </div><!-- /page-food -->
 
+  <div id="page-threads" hidden>
+  <section id="threads">
+    <div class="eyebrow">Threads 分享</div>
+    <h2>近半年 Threads 上的東京美食，最多人推哪家</h2>
+    <p class="lede">2026-12-08 用 Threads 進階搜尋「過去 6 個月」（2026-06-11～12-08）整理。只讀公開貼文，這頁只放我的摘要和原文連結，不轉貼全文或照片。數字是抽樣，不代表全部 Threads。</p>
+    <div class="tstats">
+      <div><b>15</b><span>搜尋關鍵字</span></div>
+      <div><b>494</b><span>篇原始貼文（437 個帳號）</span></div>
+      <div><b>853</b><span>則問答串回覆（10 個「東京必吃」問答串）</span></div>
+      <div><b>35＋2</b><span>篇自動標記廣告＋2 個排除帳號</span></div>
+      <div><b>201</b><span>則有提到店名的有效內容（173 個帳號）</span></div>
+      <div><b>16</b><span>家店人工核對好評／負評</span></div>
+    </div>
+    <h3 style="margin-top:22px">最多人說好吃的店（人工逐則核對）</h3>
+    <p class="note">「好評帳號」＝親身吃過或在問答串裡點名推薦的不同帳號，同一人只算一次；問句、反串、純清單不算。「在行程上？」✓ 的店已加進「選餐廳」頁，卡片上有黑色「Threads 好評 N 人」標籤。</p>
+    <div class="tw"><table style="min-width:860px">
+      <thead><tr><th>#</th><th>店家</th><th>好評帳號</th><th>負評／兩極</th><th>在行程上？</th><th>大家怎麼說・原文</th></tr></thead>
+      <tbody>
+<tr><td class="n">1</td><td class="rest-name">房家（上野，燒肉）</td><td class="n"><b>14</b></td><td>1 篇說評價兩極</td><td>✓ 12/26 晚</td><td><div class="stack"><span>上野一頭牛燒肉，網友說「好吃方便 CP 值高」「連吃三天」；也有人說上野店不如日暮里店。</span><span class="note"><a href="https://www.threads.com/@miraloveskz/post/DfPD_ZdmfrB" target="_blank" rel="noopener">回覆1</a>・<a href="https://www.threads.com/@ben690510/post/Da7_lFPCeKJ" target="_blank" rel="noopener">回覆2</a>・<a href="https://www.threads.com/@haha_april9/post/DetaBmqEhwT" target="_blank" rel="noopener">兩極</a></span></div></td></tr>
+<tr><td class="n">2</td><td class="rest-name">丸七（炸豬排）</td><td class="n"><b>10</b></td><td>2 篇說要排很久</td><td>✓ 12/29 午（池袋店）</td><td><div class="stack"><span>超厚炸豬排、燒豬排丼；池袋、門前仲町店比銀座店好排，開店時間去比較不用等。</span><span class="note"><a href="https://www.threads.com/@syuan_0.0/post/DetKnXCk-RS" target="_blank" rel="noopener">5 星心得</a>・<a href="https://www.threads.com/@_hahababa_/post/DfSAUekGoK5" target="_blank" rel="noopener">4.5/5</a>・<a href="https://www.threads.com/@wooyunxie/post/DewR1iSj-DI" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">3</td><td class="rest-name">HARBS（水果千層）</td><td class="n"><b>10</b></td><td>2 篇說吃一次就好／比不上別家</td><td>—（甜點，不排正餐）</td><td><div class="stack"><span>最常被點名的甜點；外帶比較快。</span><span class="note"><a href="https://www.threads.com/@1998_shih/post/DfP1PDmgYAI" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@ice_river0304/post/DaZmwghFBeF" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@_gunlinyan/post/DaWD6gDEzvD" target="_blank" rel="noopener">持平</a></span></div></td></tr>
+<tr><td class="n">4</td><td class="rest-name">山家（炸豬排）</td><td class="n"><b>9</b></td><td>—</td><td>✓ 12/26 晚（御徒町店）</td><td><div class="stack"><span>上野、御徒町都有店，「便宜又好吃」「每次去東京都吃」。</span><span class="note"><a href="https://www.threads.com/@liu02__/post/Dew-buQmeoj" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@jiun1215_/post/DfPT0GbmYGA" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@sii.z_/post/Dewv9zNH1vV" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">5</td><td class="rest-name">敘敘苑（燒肉）</td><td class="n"><b>6</b></td><td>—</td><td>✓ 12/28 午（晴空塔 30F）</td><td><div class="stack"><span>網友建議中午吃比較便宜；晴空塔 30 樓要先訂。</span><span class="note"><a href="https://www.threads.com/@anhui.weng/post/DaXaV8qm4Kx" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@bbhaha54/post/DcXeebKmORR" target="_blank" rel="noopener">遊記</a></span></div></td></tr>
+<tr><td class="n">6</td><td class="rest-name">極味屋（漢堡排）</td><td class="n"><b>6</b></td><td>—</td><td>✓ 12/28 晚（東京站）</td><td><div class="stack"><span>澀谷 PARCO、東京站都有；東京站用 LINE 抽號碼、傍晚人較少。</span><span class="note"><a href="https://www.threads.com/@eyra3123/post/Dgr64ZOmFwR" target="_blank" rel="noopener">心得</a>・<a href="https://www.threads.com/@syuan_0.0/post/DetKnXCk-RS" target="_blank" rel="noopener">5 星</a>・<a href="https://www.threads.com/@max_healthy241/post/Dfwf-ljGCYL" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">7</td><td class="rest-name">蕃 YORONIKU（惠比壽，燒肉）</td><td class="n"><b>6</b></td><td>—</td><td>✗ 不在行程上</td><td><div class="stack"><span>高級燒肉，3 人以上比較好訂。</span><span class="note"><a href="https://www.threads.com/@orangeskin.fun/post/DgeKZvHEZ0h" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@mike61926/post/Da9-bJSEYzL" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">8</td><td class="rest-name">銀座篝（雞白湯拉麵）</td><td class="n"><b>6</b></td><td>2 篇說不值得／變普通</td><td>✗（池袋、銀座有店）</td><td><div class="stack"><span>「雞白湯真的頂」，但也有人說貴、名過其實。</span><span class="note"><a href="https://www.threads.com/@852runner/post/Dczvh4eEwYB" target="_blank" rel="noopener">池袋店</a>・<a href="https://www.threads.com/@larry___hsiao/post/DcRb7WpD4ml" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@lyf71524/post/DcTRyfTI_OL" target="_blank" rel="noopener">負評</a></span></div></td></tr>
+<tr><td class="n">9</td><td class="rest-name">一蘭（拉麵）</td><td class="n"><b>5</b></td><td>3 篇說是觀光客店</td><td>✓ 每天附近都有</td><td><div class="stack"><span>支持的人說「一蘭是神」，反對的人說不值得特地去；兩極。</span><span class="note"><a href="https://www.threads.com/@huangtoshi/post/DcRFD_Yk0Ha" target="_blank" rel="noopener">好評</a>・<a href="https://www.threads.com/@zvcc.tw/post/DaU-d5vH8Wl" target="_blank" rel="noopener">負評</a>・<a href="https://www.threads.com/@kc_chow/post/DcQy5r5lBT6" target="_blank" rel="noopener">負評</a></span></div></td></tr>
+<tr><td class="n">10</td><td class="rest-name">六歌仙（新宿，和牛吃到飽）</td><td class="n"><b>4</b></td><td>—</td><td>✗</td><td><div class="stack"><span>上菜快、服務好，午餐 CP 值高。</span><span class="note"><a href="https://www.threads.com/@cauda631/post/Da_7zRcFCF9" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@jeff_liu_0801/post/DfxHvukE0_y" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">11</td><td class="rest-name">AFURI（柚子鹽拉麵）</td><td class="n"><b>4</b></td><td>—</td><td>✗（新宿「辛紅」不用等）</td><td><div class="stack"><span>新宿的「辛紅」通常不用排。</span><span class="note"><a href="https://www.threads.com/@chenweil_/post/DcViyo2nQBH" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@s.umyy__/post/Dc0f-YcFF9b" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">12</td><td class="rest-name">無敵家（池袋，拉麵）</td><td class="n"><b>4</b></td><td>—</td><td>✓ 12/29 午</td><td><div class="stack"><span>池袋排隊名店，營業到凌晨。</span><span class="note"><a href="https://www.threads.com/@edggi0310/post/DcQtyTKE9f7" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@imayday907/post/Dcyvx4Aif8l" target="_blank" rel="noopener">回覆</a></span></div></td></tr>
+<tr><td class="n">13</td><td class="rest-name">檍（炸豬排）</td><td class="n"><b>4</b></td><td>—</td><td>✗</td><td><div class="stack"><span>「免預約、不會排太久」。</span><span class="note"><a href="https://www.threads.com/@huangjui.lin/post/Dgr0z9hkXba" target="_blank" rel="noopener">心得</a></span></div></td></tr>
+<tr><td class="n">14</td><td class="rest-name">六厘舎（沾麵）</td><td class="n"><b>3</b></td><td>1 篇說偏鹹</td><td>✓ 12/28 晚</td><td><div class="stack"><span>東京站、上野、晴空塔都有分店。</span><span class="note"><a href="https://www.threads.com/@ccl__.07/post/DfPWHH4CZH8" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@iu330811/post/DaUoKNDk9wu" target="_blank" rel="noopener">回覆</a>・<a href="https://www.threads.com/@_hahababa_/post/DfSAUekGoK5" target="_blank" rel="noopener">3/5</a></span></div></td></tr>
+<tr><td class="n">15</td><td class="rest-name">人形町今半／淺草今半／米久（壽喜燒）</td><td class="n"><b>5</b></td><td>1 篇說太貴</td><td>✓ 12/30 午（人形町今半）</td><td><div class="stack"><span>淺草今半一人約 NT$3,700；想便宜可改米久本店（¥3,480，只收現金）。</span><span class="note"><a href="https://www.threads.com/@c0nniewon9/post/DaXFSrrlnO9" target="_blank" rel="noopener">人形町今半</a>・<a href="https://www.threads.com/@fattbabe/post/DcL1XCGGX9C" target="_blank" rel="noopener">淺草今半</a>・<a href="https://www.threads.com/@jeanlee1007/post/DegYoOIE-Ds" target="_blank" rel="noopener">米久</a></span></div></td></tr>
+<tr><td class="n">16</td><td class="rest-name">鴨to蔥（上野，拉麵）</td><td class="n"><b>3</b></td><td>8 篇負評（最兩極）</td><td>✗</td><td><div class="stack"><span>推的人說「一定要去」，但更多人說名過其實、像台灣鴨肉麵；日本人多點沾麵。</span><span class="note"><a href="https://www.threads.com/@dino.wang.75/post/DcU7isdiWv5" target="_blank" rel="noopener">好評</a>・<a href="https://www.threads.com/@jim19950713/post/DaVv_RzE2HO" target="_blank" rel="noopener">負評</a>・<a href="https://www.threads.com/@xx_nej_xx/post/DcQwfoxFKjz" target="_blank" rel="noopener">負評</a></span></div></td></tr>
+      </tbody>
+    </table></div>
+    <div class="two" style="margin-top:18px">
+      <div class="card">
+        <h3>大家常給的建議（12 條）</h3>
+        <ol class="tips">
+          <li>熱門燒肉 YORONIKU 兩人很難訂，3 人以上比較好訂。<a href="https://www.threads.com/@orangeskin.fun/post/DgeKZvHEZ0h" target="_blank" rel="noopener">原文</a></li>
+          <li>丸七開店時間去不用排太久；池袋、門前仲町店比銀座店好排。<a href="https://www.threads.com/@wooyunxie/post/DewR1iSj-DI" target="_blank" rel="noopener">原文</a></li>
+          <li>敘敘苑中午吃比較便宜。<a href="https://www.threads.com/@anhui.weng/post/DaXaV8qm4Kx" target="_blank" rel="noopener">原文</a></li>
+          <li>房家評價兩極，有人推日暮里店勝過上野店。<a href="https://www.threads.com/@haha_april9/post/DetaBmqEhwT" target="_blank" rel="noopener">原文</a></li>
+          <li>牛舌檸檬秋葉原新店不用排。<a href="https://www.threads.com/@yoyoeatfood/post/DcYZu6Jj06K" target="_blank" rel="noopener">原文</a></li>
+          <li>極味屋東京站用 LINE 抽號碼，傍晚人比較少。<a href="https://www.threads.com/@max_healthy241/post/Dfwf-ljGCYL" target="_blank" rel="noopener">原文</a></li>
+          <li>淺草今半一人約 NT$3,700；想便宜改米久本店，只收現金。<a href="https://www.threads.com/@jeanlee1007/post/DegYoOIE-Ds" target="_blank" rel="noopener">原文</a></li>
+          <li>鴨to蔥爭議大，日本客人多點沾麵。<a href="https://www.threads.com/@guineensisaelaeis/post/DcVBGRggaig" target="_blank" rel="noopener">原文</a></li>
+          <li>迪士尼一進園就先用 App 行動點餐，熱門餐廳沒點到會吃不到。<a href="https://www.threads.com/@tingjunglai/post/Da6q1JDEw5e" target="_blank" rel="noopener">原文</a></li>
+          <li>迪士尼的表演餐廳要在一個月前預約。<a href="https://www.threads.com/@tdrvip66/post/De08IgDkr3h" target="_blank" rel="noopener">原文</a></li>
+          <li>迪士尼海洋網友最推現烤窯烤披薩。<a href="https://www.threads.com/@immichelle12/post/DZepIrDkqu7" target="_blank" rel="noopener">原文</a></li>
+          <li>退稅新制：托運行李前先去海關機台刷護照（見「出發前必看」）。<a href="https://www.threads.com/@shih_ju1211/post/DgAT-rmDzrI" target="_blank" rel="noopener">原文</a></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>怎麼排除廣告、怎麼挑帳號</h3>
+        <ul class="tips">
+          <li><b>自動排除</b>：內文有「合作、業配、邀約、贊助、折扣碼、優惠碼、團購、導購、私訊、下單、點連結、分潤、抽獎」等字，共 35 篇。自動判斷會誤判，實用類（退稅）約 6 篇真實經驗被誤標，人工救回。</li>
+          <li><b>人工排除帳號</b>：@fattsai（貼文標「AI 內容」的整理清單）、@roolez553（10 篇裡 5 篇導去留言區連結）。</li>
+          <li><b>帳號查核</b>：引用到的貼文作者打開主頁看最近貼文：@mani_tokyo_go 10/10、@qwe55665566 6/6、@_hahababa_ 5/7 篇是旅遊，列為旅遊攻略帳號；其他列一般分享。</li>
+          <li><b>只算東京</b>：大阪、京都、名古屋、韓國等其他地方的貼文不算。</li>
+          <li><b>不算</b>：發問句（例如「丸七要排很久嗎？」）、反串、AI 生成清單。</li>
+        </ul>
+        <p class="note" style="margin-top:8px">搜尋關鍵字：東京自由行、東京美食、東京必吃、東京 燒肉、東京 鰻魚飯、東京 壽司、東京 拉麵、秋葉原 美食、池袋 美食、淺草 美食、迪士尼海洋 餐廳、日本 退稅 新制、日本 退稅 2026、Visit Japan Web、日本 eSIM。</p>
+      </div>
+    </div>
+  </section>
+  </div><!-- /page-threads -->
+
+  <div id="page-info" hidden>
+  <section id="info">
+    <div class="eyebrow">出發前必看</div>
+    <h2>退稅、入境、網路</h2>
+    <p class="lede">官方規定用觀光廳、日本海關、成田機場、數位廳官網核對（2026-12-08）；實際經驗來自 Threads 近半年的貼文，連結在每段下面。</p>
+
+    <article class="card info-card" id="taxrefund">
+      <h3>1. 退稅：2026-11-01 起是「先付稅、出境退」新制</h3>
+      <p class="note">你們 12/24–12/30 的旅程完全適用新制。網路上 11 月以前的退稅教學（結帳直接免稅、免稅袋不能拆）<b>已經過時</b>。</p>
+      <ol class="steps">
+        <li><b>買的時候</b>：同一家店同一天<b>未稅滿 ¥5,000</b> 才能退。結帳出示護照，或出示 Visit Japan Web 的「免稅 QR」，先付<b>含稅價</b>。（觀光廳）</li>
+        <li><b>收好收據</b>：店家會給有 QR 的單據，是各退稅公司的登錄頁。只想<b>退現金</b>的話，多數網友說可以不註冊，直接到機場刷護照。</li>
+        <li><b>不要拆來用</b>：消耗品（藥妝、食品）不用特殊包裝了，但在日本吃掉、用掉就不能退；同一張收據少一件，整張可能都不能退。購買後 90 天內要帶出日本。</li>
+        <li><b>12/30 成田 T2：托運行李前</b>，到第 2 航廈 3F（安檢前，05:30–23:00）的海關機台刷護照；或在 Visit Japan Web 連機場退稅專用 Wi-Fi 按確認。<b>綠燈</b>＝完成；<b>紅燈</b>＝要給海關看商品。<b>托運之後就不能辦</b>。（成田機場、觀光廳）</li>
+        <li><b>拿錢</b>：要現金的話，T2 有退日圓現金的機台：安檢前 3F（06:00–24:00），安檢後本館 3F 兩處、衛星樓 3F（都是 24 小時，CASH JAPAN）。要退信用卡就到店家指定的退稅公司網站登錄。（成田機場）</li>
+      </ol>
+      <div class="two">
+        <div>
+          <h4>Threads 上實際退過的人說</h4>
+          <ul class="tips">
+            <li>成田 T2：A 櫃台旁有一排確認機台，刷護照 2–3 秒綠燈；過安檢後往 61、71 號登機門的路上有 Cash Japan 機台。<a href="https://www.threads.com/@kai__816/post/Dgq0oaZiLZN" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@shih_ju1211/post/DgAT-rmDzrI" target="_blank" rel="noopener">原文</a></li>
+            <li><b>JPrefund</b>（阿卡將本舖、3COINS 等）的單，有人在 Cash Japan 機台領不到現金，要另外登錄退信用卡。<a href="https://www.threads.com/@h_o4fm3_h/post/Df6zbF7k9OB" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@beurlife.tw/post/Dgmzc_CgcZh" target="_blank" rel="noopener">原文</a></li>
+            <li>手續費各家不同：網友整理 Bic Camera、唐吉訶德、多慶屋是 0%，Yodobashi 0%，松本清 0.33%，GU 1%；機場領現金另有手續費，有人實際拿回約 75%。<a href="https://www.threads.com/@chiwawa_has_money/post/DfMuim1E72N" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@rui.note/post/DfmPkevkvhn" target="_blank" rel="noopener">原文</a></li>
+            <li>要退信用卡的話，退稅網站常用<b>台灣手機簡訊</b>驗證：出國前先開「漫遊收簡訊」。<a href="https://www.threads.com/@juma_buy/post/Df9qUnoCIju" target="_blank" rel="noopener">原文</a></li>
+            <li>用 Visit Japan Web 在機場線上確認，一定要先連機場的退稅專用 Wi-Fi，不然會失敗。<a href="https://www.threads.com/@guineapig.00/post/DgnAOJXEQ7z" target="_blank" rel="noopener">原文</a></li>
+            <li>有人店家辦完退稅，消費卻沒出現在 Visit Japan Web，最後沒退到；結帳後到 VJW「退稅」頁確認有登錄。<a href="https://www.threads.com/@dr_chang_chien/post/Df7XkNDH1sR" target="_blank" rel="noopener">原文</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>你們這趟怎麼做</h4>
+          <ul class="tips">
+            <li>12/30 14:06 從大塚出發、15:01 到成田 T2，飛機 18:25：先去 3F 海關機台刷護照 → 再到虎航櫃台托運 → 過安檢後領現金。時間很充裕。</li>
+            <li>要退稅的東西（Bic Camera、唐吉訶德、藥妝）都集中在同一個行李箱，或放手提行李，紅燈時方便拿給海關看。</li>
+            <li>要退的戰利品不要先拆來吃或用。</li>
+          </ul>
+          <p class="note">官方：<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">觀光廳 旅客專頁</a>・<a href="https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm" target="_blank" rel="noopener">日本海關</a>・<a href="https://www.narita-airport.jp/ja/service/exchange/taxrefund/" target="_blank" rel="noopener">成田機場 退稅頁</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card info-card" id="vjw">
+      <h3>2. 入境：台灣護照免簽證，要填的是 Visit Japan Web</h3>
+      <p class="note">台灣護照短期觀光（90 天內）免簽證，<b>不用辦 Visa</b>。要事先填的是數位廳的 <b>Visit Japan Web（VJW）</b>：入境審查＋海關申報的 QR code，也是購物免稅、機場退稅用的。</p>
+      <ol class="steps">
+        <li>到 <a href="https://services.digital.go.jp/en/visit-japan-web/" target="_blank" rel="noopener">Visit Japan Web 官網</a> 用 email 建帳號（兩個人各自建，或在同一帳號加同行家人）。</li>
+        <li>「本人資料」：用手機掃護照，自動帶入姓名、護照號碼。</li>
+        <li>「入境・回國預定」：抵達日 <b>2026-12-24</b>、航空公司 <b>台灣虎航</b>、航班 <b>IT202</b>；住宿填 <b>APA 山手大塚站前塔</b>，地址 東京都豊島区南大塚3-31-10，電話照訂房確認信。</li>
+        <li>填「外國人入境記錄」和「海關申報」，最後會出現 QR code，截圖存好。</li>
+        <li>建議出發前 1–3 天填好；到成田出示 QR 給入境審查和海關。</li>
+      </ol>
+      <h4>Threads 上大家遇到的事</h4>
+      <ul class="tips">
+        <li>VJW 帳號太久沒用可能被刪，要重新註冊。<a href="https://www.threads.com/@satty9753/post/DcpHm9jkq4a" target="_blank" rel="noopener">原文</a></li>
+        <li>網友轉述新聞：成田第 1、2 航廈 9 月起啟用「共同自助通關機」，入境和海關一起處理。<a href="https://www.threads.com/@amyamy_travel/post/DdtZQVDmSCO" target="_blank" rel="noopener">原文</a></li>
+        <li>就算填了 QR，入境時還是可能要掃很多次護照、按指紋、拍照，別緊張。<a href="https://www.threads.com/@seiko_cheng/post/DeJDpLyk7wB" target="_blank" rel="noopener">原文</a></li>
+        <li>有人填完後收到疑似詐騙信，不要點來路不明的連結。<a href="https://www.threads.com/@ryan_garcia_wang/post/DfWGp9kmZNa" target="_blank" rel="noopener">原文</a></li>
+      </ul>
+    </article>
+
+    <article class="card info-card" id="esim">
+      <h3>3. eSIM：推薦買「日本原生 KDDI（au）」吃到飽，備選 docomo</h3>
+      <p class="note">Threads 上真的用過的人，評價最穩的是<b>日本原生網路</b>（直接用 au／docomo／SoftBank 的線路，不經過第三國）。這次只在東京市區，三家都夠用。</p>
+      <div class="tw"><table style="min-width:640px">
+        <thead><tr><th>選項</th><th>Threads 上的實際經驗</th><th>建議</th></tr></thead>
+        <tbody>
+          <tr><td class="rest-name">日本原生 KDDI（au）吃到飽</td><td>有人十天從關西到千葉都順；朋友推薦、KKday 評價好，但郊區、山區偶爾慢。<a href="https://www.threads.com/@samyang36/post/DfCyCaymJzT" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@s__1.5.1/post/Dgpr8wkGHQj" target="_blank" rel="noopener">原文</a></td><td><b>推薦</b></td></tr>
+          <tr><td class="rest-name">日本原生 docomo</td><td>自稱有電信產業經驗的網友說 docomo 是日本最大、市區郊區訊號最好。<a href="https://www.threads.com/@z.y.c__0603/post/DZwcO7Gkpra" target="_blank" rel="noopener">原文</a></td><td>備選</td></tr>
+          <tr><td class="rest-name">SoftBank</td><td>有人東京、沖繩都順；也有人在關西測速 100M 但傳訊息卡 5–10 秒。<a href="https://www.threads.com/@foryu0529/post/Dgot5Fwj5Lq" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@yoger0722/post/DfNcXK0EmAc" target="_blank" rel="noopener">原文</a></td><td>可以，但評價兩極</td></tr>
+          <tr><td class="rest-name">非原生／來路不明的便宜卡</td><td>有人在旅遊平台買的日本 eSIM 跳出「中國移動」，資料繞道中國（1,200 多讚）；也有人用 Saily 在東京很多地方收訊不好。<a href="https://www.threads.com/@y.hug_/post/DgKg-NiGuoi" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@dailycoziness/post/DZ2EUMbG6DR" target="_blank" rel="noopener">原文</a></td><td><b>避開</b></td></tr>
+        </tbody>
+      </table></div>
+      <h4 style="margin-top:12px">買之前確認</h4>
+      <ul class="tips">
+        <li>手機支援 eSIM、沒有鎖電信；商品頁要寫「<b>日本原生</b>」和電信商名稱（KDDI／au、docomo），寫「不繞第三地」更好。</li>
+        <li>7 天（12/24–12/30）吃到飽；在台灣先安裝好，落地再開。</li>
+        <li><b>台灣門號別關</b>：退稅網站、銀行都會傳台灣簡訊驗證碼，出國前開「漫遊收簡訊」。<a href="https://www.threads.com/@juma_buy/post/Df9qUnoCIju" target="_blank" rel="noopener">原文</a></li>
+        <li>價格各平台不同，這次沒有比價（未查）；Threads 上很多 eSIM 推薦文是導購或開團（例如附比價連結、「我這邊有開團」），已排除。</li>
+      </ul>
+    </article>
+  </section>
+  </div><!-- /page-info -->
+
   <div id="page-eat" hidden>
   <section id="eat">
     <div class="eyebrow">選餐廳</div>
@@ -764,6 +931,21 @@ const S={ // 與投票頁同一份資料（Tabelog 2026-12-08 查）
  conv_famima_b:{n:"ファミリーマート 大塚空蝉橋店",tb:"",score:"—",price:"約 ¥400–800",tier:"cheap",kind:"全家・24 小時",intro:"離飯店最近的便利商店，走 1 分（86 m）。退房前買早餐最方便。",dish:"飯糰、三明治、熱咖啡",map:"ファミリーマート 大塚空蝉橋店"},
  conv_seven_b:{n:"セブン-イレブン 東池袋２丁目北店",tb:"",score:"—",price:"約 ¥400–800",tier:"cheap",kind:"7-Eleven・24 小時",intro:"離飯店最近的 7-Eleven，走 2 分（140 m）。",dish:"飯糰、三明治、7-Eleven 咖啡",map:"セブン-イレブン 東池袋２丁目北店"},
  conv_lawson_b:{n:"ローソン 南大塚三丁目店",tb:"",score:"—",price:"約 ¥400–800",tier:"cheap",kind:"Lawson・24 小時",intro:"離飯店最近的 Lawson，走 2 分（130 m）。",dish:"飯糰、麵包、炸雞（からあげクン）",map:"ローソン 南大塚三丁目店"}
+,
+ /* 2026-12-08 每天一家燒鳥（Tabelog 店家頁核對分數、預算、營業時間） */
+ tori_otsuka:{n:"鳥晶 大塚駅前店",tb:"A1323/A132302/13184044",score:"3.35",price:"晚 ¥4,000–4,999",tier:"mid",kind:"燒鳥・開到 02:00",intro:"飯店旁大塚站南口（南大塚3-53-10，Lawson 大塚駅南口隔壁），從飯店走約 4 分。週一〜四・六 17:30–02:00、週五 17:00–02:00、週日 17:00–24:00（L.O. 23:00），無休但年末年始休（日期未查）。12/24 晚上到、12/27 迪士尼回來都還吃得到。",dish:"焼き鳥（燒鳥串）、鳥料理"},
+ morimoto:{n:"渋谷 森本",tb:"A1303/A130301/13001787",score:"3.58",price:"晚 ¥4,000–4,999",tier:"mid",kind:"燒鳥",intro:"Tabelog 澀谷平價燒鳥第 2 名，澀谷站走 3 分（道玄坂2-7-4）。週一〜六 16:00–22:00，週日和第 1・3 週六休（12/25 週五有開），不收訂位。",dish:"焼き鳥（燒鳥串）"},
+ bunraku:{n:"やきとり 上野文楽",tb:"A1311/A131101/13026650",score:"3.49",price:"¥1,000–1,999",tier:"cheap",kind:"燒鳥",intro:"京成上野站旁 JR 高架下的老燒鳥，CP 值高。週六 12:00–22:00，無休（年末年始休），不收訂位。",dish:"焼き鳥（燒鳥串）"},
+ itowashi:{n:"伊藤和四五郎商店",tb:"A1302/A130201/13249437",score:"3.49",price:"¥1,000–1,999",tier:"cheap",kind:"燒鳥・親子丼",intro:"東京站 Gransta 東京 B1（改札內），回程搭山手線前順路吃。週一 10:00–22:00，不收訂位。",dish:"焼き鳥、親子丼"},
+ yakuya:{n:"八九屋",tb:"A1319/A131902/13047117",score:"3.53",price:"晚 ¥3,000–3,999",tier:"cheap",kind:"燒鳥・もつ焼き",intro:"Tabelog 中野燒鳥第 1 名，中野站走 2 分（中野5-32-17）。週二 17:00–23:00（L.O. 22:00），週日休，可訂位；年末營業未確認。",dish:"もつ焼き（內臟串燒）、焼き鳥"},
+ ogawa:{n:"おが和",tb:"A1302/A130204/13063782",score:"3.69",price:"午 ¥1,000–1,999",tier:"cheap",kind:"燒鳥・午餐丼飯",intro:"人形町站走 2 分（人形町3-11-2）的燒鳥名店，中午也有開。平日 11:25–13:30、17:30–21:30，週六日休；12/30 年末營業未確認。",dish:"燒鳥、午間丼飯（以現場菜單為準）"},
+ /* 2026-12-08 Threads 好評、剛好在行程附近（Tabelog 店家頁核對） */
+ bouya:{n:"焼肉 房家ホルモン館 上野六丁目店",tb:"A1311/A131101/13186440",score:"3.20",price:"晚 ¥3,000–3,999／午 ¥1,000–1,999",tier:"mid",kind:"燒肉・一頭買和牛",intro:"Threads 上被最多人推薦的燒肉（14 個帳號），上野6-6-6。不過 Tabelog 只有 3.20，也有人說評價兩極。週六 12:00–23:00，可訂位。",dish:"和牛燒肉、牛舌、內臟"},
+ yamabe:{n:"とんかつ山家 御徒町店",tb:"A1311/A131101/13138428",score:"3.53",price:"～¥999",tier:"cheap",kind:"炸豬排",intro:"Threads 9 個帳號推薦，便宜又好吃的炸豬排，上野6-2-6（仲御徒町站旁），只有 L 型吧台、不收訂位。營業時間未查，出發前看 Tabelog。",dish:"ロースかつ定食（里肌豬排定食）"},
+ marushichi:{n:"とんかつ丸七 池袋店",tb:"A1305/A130501/13287618",score:"3.48",price:"午 ¥1,000–1,999",tier:"cheap",kind:"超厚炸豬排・燒豬排丼",intro:"Threads 上被最多人推薦的炸豬排（10 個帳號），池袋站西口 Esola 池袋 6F。11:00–20:00（賣完為止），不收訂位；網友說池袋店比銀座店好排。",dish:"焼きカツ丼（燒豬排丼）、厚切豬排"},
+ kiwamiya:{n:"極味や 東京駅店",tb:"A1302/A130201/13279782",score:"3.46",price:"¥1,000–1,999",tier:"cheap",kind:"漢堡排（自己在石板上煎）",intro:"Threads 6 個帳號推薦，東京站 Gransta 八重北 1F。不收訂位，常排 1 小時左右，網友建議傍晚早點去。",dish:"ハンバーグ（漢堡排）"},
+ lemon_akiba:{n:"牛たんの檸檬 秋葉原店",tb:"A1310/A131001/13324708",score:"3.09",price:"¥4,000–4,999",tier:"mid",kind:"厚切牛舌",intro:"Threads 上網友說秋葉原店不用排隊。秋葉原站走 3 分（神田佐久間町3-38）。週二〜日 11:30–15:00、17:00–21:30，週一休，可訂位。",dish:"厚切牛舌套餐"},
+ jojoen_sky:{n:"叙々苑 東京スカイツリータウン・ソラマチ店",tb:"A1312/A131203/13141275",score:"3.18",price:"午 ¥4,000–4,999／晚 ¥10,000–14,999",tier:"pricey",kind:"燒肉・30 樓景觀",intro:"Threads 6 個帳號推薦敘敘苑，網友建議中午吃比較便宜。晴空塔 Solamachi 30F，平日午餐 10:30–16:00（L.O.），可訂位。",dish:"和牛燒肉午餐套餐"}
 
 };
 /* 照片：Wikimedia Commons 可自由使用的照片（2026-12-08 選）。k：shop＝該店實拍、chain＝同品牌其他分店、dish＝同類餐點示意（非該店） */
@@ -781,31 +963,42 @@ Object.assign(IMG,{"kamatake":{"img":"https://thumb.wikimedia.org/wikipedia/comm
 {const asDish=s=>IMG[s]&&Object.assign({},IMG[s],{k:'dish'});
  Object.assign(IMG,{fuunji:asDish('rokurinsha'),kenick:asDish('tds_casbah'),honda:asDish('kiraku'),marugo:asDish('ponta'),ethiopia:asDish('nakamuraya'),uoshin:asDish('midori'),shimizuya:asDish('ponta'),maguromart:asDish('hanamaru'),katsuyoshi:asDish('ponta'),
   conv_famima_b:IMG.conv_famima,conv_seven_b:IMG.conv_seven,conv_lawson_b:IMG.conv_lawson3});}
+/* 燒鳥、牛舌照片；其他新店沿用同類餐點示意照 */
+Object.assign(IMG,{"yakitori":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cooking_yakitori.jpg/960px-Cooking_yakitori.jpg","page":"https://commons.wikimedia.org/wiki/File:Cooking_yakitori.jpg","lic":"CC BY-SA 3.0","by":"竹麦魚(Searobin)","k":"dish"},"gyutan":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Gyutan_teishoku.JPG/960px-Gyutan_teishoku.JPG","page":"https://commons.wikimedia.org/wiki/File:Gyutan_teishoku.JPG","lic":"Public domain","by":"Captain76","k":"dish"}});
+{const asDish=s=>IMG[s]&&Object.assign({},IMG[s],{k:'dish'});
+ Object.assign(IMG,{tori_otsuka:IMG.yakitori,morimoto:IMG.yakitori,bunraku:IMG.yakitori,itowashi:IMG.yakitori,yakuya:IMG.yakitori,ogawa:IMG.yakitori,
+  bouya:asDish('fujiyoshi'),jojoen_sky:asDish('ushigoro'),yamabe:asDish('ponta'),marushichi:asDish('ponta'),kiwamiya:asDish('seiohtei'),lemon_akiba:IMG.gyutan});}
 const imgOf=k=>IMG[k]||IMG[k.replace(/_.*$/,'')]||null;
 /* 日文店名、菜名的中文（非官方譯名） */
 const ZH={"ichiran_shinjuku":{"n":"一蘭拉麵 新宿中央東口店","d":"天然豚骨拉麵"},"nakamuraya":{"n":"新宿中村屋 Manna（咖哩餐廳）","d":"純印度式咖哩"},"seiohtei":{"n":"seiohtei 洋食 新宿店"},"ushigoro":{"n":"燒肉 USHIGORO 新宿三丁目店"},"kiraku":{"n":"中華麵店 喜樂","d":"豆芽餛飩麵（炸蔥醬油湯頭）"},"midori":{"n":"梅丘壽司之美登利 澀谷店"},"araiya":{"n":"燒肉內臟 新井屋 澀谷","d":"和牛燒肉、牛舌、牛內臟"},"matsuya":{"n":"神田松屋 本店（蕎麥麵）","d":"天婦羅蕎麥麵、鴨肉蔥蕎麥麵"},"kubota":{"n":"鰻魚 久保田","d":"鰻重（鰻魚飯）"},"ponta":{"n":"本家 Ponta（炸豬排）","d":"炸豬排"},"taimeiken":{"n":"洋食屋 三代目 泰明軒（上野）","d":"蛋包飯"},"fujiyoshi":{"n":"燒肉 富士吉"},"yashima":{"n":"八島（鰻魚）","d":"鰻重（鰻魚飯）"},"ichiran_ueno":{"n":"一蘭拉麵 atré 上野山下口店","d":"天然豚骨拉麵"},"namiki":{"n":"並木藪蕎麥","d":"天婦羅竹籠蕎麥涼麵、竹籠蕎麥涼麵"},"unana":{"n":"淺草 Unana（鰻魚）","d":"鰻魚丼"},"hatsuogawa":{"n":"初小川（鰻魚）","d":"鰻重（鰻魚飯）"},"daikokuya":{"n":"大黑家天麩羅 本店","d":"炸蝦天丼"},"hontosaya":{"n":"本 Tosaya（燒肉）","d":"燒肉、牛內臟"},"ichiran_asakusa":{"n":"一蘭拉麵 淺草店","d":"天然豚骨拉麵"},"rokurinsha":{"n":"六厘舍（東京拉麵街）","d":"沾麵（濃厚魚介豚骨）"},"hanamaru_oazo":{"n":"立食壽司 根室花丸 丸之內 OAZO 店"},"hanamaru_kitte":{"n":"根室花丸 KITTE 丸之內店"},"mikata":{"n":"純但馬牛 美方"},"mutekiya":{"n":"無敵家（拉麵）","d":"本丸麵（招牌豚骨拉麵）"},"ichiran_ikebukuro":{"n":"一蘭拉麵 池袋店","d":"天然豚骨拉麵"},"kogumaya":{"n":"大眾燒肉 Kogumaya 池袋西口本店"},"aoba":{"n":"中華蕎麥麵 青葉 中野本店","d":"中華拉麵、特製沾麵"},"tachizushi":{"n":"立食壽司橫丁 中野太陽商店街"},"sanpoen":{"n":"燒肉 三寶苑 中野店"},"ichiran_nakano":{"n":"一蘭拉麵 中野店","d":"天然豚骨拉麵"},"mcd":{"d":"豬肉滿福堡加蛋"},"imahan":{"n":"人形町今半 本店（壽喜燒）","d":"黑毛和牛壽喜燒"},"houmitei":{"n":"芳味亭（洋食）","d":"燉牛肉、洋食便當"},"tamahide":{"n":"雞料理 玉秀（親子丼）"},"conv_lawson3":{"n":"Lawson 南大塚三丁目店","d":"便當、飯糰、炸雞塊（唐揚君）"},"conv_seven":{"n":"7-Eleven 東池袋2丁目北店"},"conv_famima":{"n":"全家 大塚空蟬橋店","d":"全家炸雞、便當、飯糰"},"super_delid":{"n":"Delid 超市 atré vie 大塚店"},"super_shimadaya":{"n":"島田屋超市 大塚店"},"super_maruetsu":{"n":"Maruetsu Petit 超市 東池袋三丁目店"},"super_seiyu":{"n":"太陽城西友超市（24 小時）"},"tds_casbah":{"n":"卡斯巴美食區（咖哩）","d":"特製雙拼咖哩飯配烤餅 ¥1,550"},"tds_zambini":{"n":"贊比尼兄弟義大利餐廳","d":"肉丸義大利麵 ¥1,200、特製套餐 ¥2,050"},"tds_capecod":{"n":"鱈魚岬美食大賽（漢堡）","d":"頭獎套餐（漢堡套餐）¥1,490"},"tds_nydeli":{"n":"紐約熟食店","d":"特製套餐 ¥1,530（12/25 前限定）"},"tds_yucatan":{"n":"猶加敦營地燒烤","d":"特製套餐 ¥1,780"},"tds_arendelle":{"n":"艾倫戴爾皇家宴會廳（冰雪奇緣）","d":"莓果鮮奶油鬆餅 ¥1,580"},"tds_volcania":{"n":"火山餐廳（中華）","d":"火山套餐 ¥2,380、鮮蝦餛飩麵 ¥1,480"},"tds_magellans":{"n":"麥哲倫餐廳","d":"「麥哲倫」套餐 ¥8,000、特製套餐 ¥13,000"},"tds_columbia":{"n":"S.S. 哥倫比亞號餐廳"}};
 Object.assign(ZH,{"fuunji":{"n":"風雲兒 新宿本店（沾麵）","d":"沾麵"},"ichiran_shibuya":{"n":"一蘭拉麵 澀谷店","d":"天然豚骨拉麵"},"kenick":{"n":"Kenick 咖哩","d":"香料咖哩"},"honda":{"n":"麵處 本田 秋葉原本店","d":"醬油拉麵、沾麵"},"marugo":{"n":"丸五（炸豬排）","d":"特級里肌豬排定食"},"ethiopia":{"n":"衣索比亞咖哩廚房 atré 秋葉原店","d":"雞肉咖哩"},"kamatake":{"n":"難波千日前 釜竹烏龍麵 八重洲北口店","d":"竹輪半熟蛋天婦羅烏龍麵（冷拌）"},"uoshin":{"n":"魚真（壽司・海鮮）","d":"午間握壽司、海鮮丼"},"shimizuya":{"n":"清水屋（炸豬排）","d":"里肌豬排定食、豬排丼"},"maguromart":{"n":"鮪魚市場 Maguro Mart","d":"鮪魚生魚片拼盤"},"katsuyoshi":{"n":"勝好（炸豬排）","d":"里肌豬排定食"},"tanya":{"n":"谷屋（讚岐烏龍麵）","d":"肉拌烏龍麵、竹輪天婦羅拌烏龍麵"},"conv_famima_b":{"n":"全家 大塚空蟬橋店"},"conv_seven_b":{"n":"7-Eleven 東池袋2丁目北店"},"conv_lawson_b":{"n":"Lawson 南大塚三丁目店","d":"飯糰、麵包、炸雞塊（唐揚君）"}});
+Object.assign(ZH,{"tori_otsuka":{"n":"鳥晶 大塚站前店（燒鳥）","d":"燒鳥串、雞肉料理"},"morimoto":{"n":"澀谷 森本（燒鳥）","d":"燒鳥串"},"bunraku":{"n":"燒鳥 上野文樂","d":"燒鳥串"},"itowashi":{"n":"伊藤和四五郎商店（燒鳥・親子丼）","d":"燒鳥、親子丼"},"yakuya":{"n":"八九屋（燒鳥・內臟串）","d":"內臟串燒、燒鳥"},"ogawa":{"n":"おが和（燒鳥）"},"bouya":{"n":"燒肉 房家 內臟館 上野六丁目店","d":"和牛燒肉、牛舌、內臟"},"yamabe":{"n":"炸豬排 山家 御徒町店","d":"里肌豬排定食"},"marushichi":{"n":"炸豬排 丸七 池袋店","d":"燒豬排丼、厚切豬排"},"kiwamiya":{"n":"極味屋 東京站店（漢堡排）","d":"漢堡排"},"lemon_akiba":{"n":"牛舌的檸檬 秋葉原店","d":"厚切牛舌套餐"},"jojoen_sky":{"n":"敘敘苑 晴空塔 Solamachi 店","d":"和牛燒肉午餐套餐"}});
 const zhN=k=>(ZH[k]&&ZH[k].n)||'',zhD=k=>(ZH[k]&&ZH[k].d)||'';
 /* 要不要訂位：Tabelog「予約可否」2026-12-08；迪士尼依官網 Priority Seating；其他（便利商店、超市、園內櫃檯）不用訂 */
+const RESV_ADD={tori_otsuka:'can',morimoto:'no',bunraku:'no',itowashi:'no',yakuya:'can',ogawa:'unk',bouya:'rec',yamabe:'no',marushichi:'no',kiwamiya:'no',lemon_akiba:'can',jojoen_sky:'rec'};
 const RESV={"imahan":"must","tds_magellans":"must","tds_columbia":"must","ponta":"rec","araiya":"rec","ushigoro":"rec","fujiyoshi":"rec","hontosaya":"rec","sanpoen":"rec","maguromart":"rec","hatsuogawa":"rec","yashima":"rec","honda":"rec","kubota":"can","katsuyoshi":"can","uoshin":"can","midori":"can","kogumaya":"can","tamahide":"can","houmitei":"can","seiohtei":"can","ichiran_shinjuku":"no","nakamuraya":"no","kiraku":"no","ichiran_shibuya":"no","kenick":"no","matsuya":"no","marugo":"no","ethiopia":"no","taimeiken":"no","ichiran_ueno":"no","namiki":"no","unana":"no","daikokuya":"no","ichiran_asakusa":"no","rokurinsha":"no","kamatake":"no","hanamaru_oazo":"no","hanamaru_kitte":"no","mikata":"no","mutekiya":"no","ichiran_ikebukuro":"no","shimizuya":"no","aoba":"no","tachizushi":"no","ichiran_nakano":"no","fuunji":"no","tanya":"no"};
 const RESNOTE={"imahan":"TableCheck 或 03-3666-7006","ponta":"電話 03-3831-2351，2 人以上才收","tds_magellans":"官網 Priority Seating","tds_columbia":"官網 Priority Seating","maguromart":"訂位日 30 天前中午開放","hatsuogawa":"Tabelog 寫 10 天前開放","honda":"TableCheck","tamahide":"網路只開部分座位"};
 const RESL={must:['要先訂位','must'],rec:['建議先訂位','rec'],can:['可訂位','can'],no:['不收訂位・現場排','no'],none:['不用訂','none']};
+Object.assign(RESV,RESV_ADD);RESL.unk=['訂位未查','unk'];
 const resOf=k=>RESV[k]||'none';
+/* Threads 好評帳號數（2026-12-08 人工核對，見「Threads 分享」頁） */
+const THR={bouya:14,marushichi:10,yamabe:9,jojoen_sky:6,kiwamiya:6,mutekiya:4,rokurinsha:3,imahan:3,lemon_akiba:2,ichiran_shinjuku:5,ichiran_shibuya:5,ichiran_ueno:5,ichiran_asakusa:5,ichiran_ikebukuro:5,ichiran_nakano:5,marugo:3};
+const thrTag=k=>THR[k]?`<a class="etag thr" href="#threads" data-goto="threads">Threads 好評 ${THR[k]} 人</a>`:'';
 const resTag=k=>{const r=RESL[resOf(k)];return `<span class="etag res-${r[1]}">${r[0]}${RESNOTE[k]?'：'+esc(RESNOTE[k]):''}</span>`};
 const MEALS={
- 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['conv_famima','conv_seven','conv_lawson3','super_delid','super_shimadaya','super_maruetsu','super_seiyu'],def:'conv_famima'}],
+ 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['conv_famima','conv_seven','conv_lawson3','super_delid','super_shimadaya','super_maruetsu','super_seiyu','tori_otsuka'],def:'conv_famima'}],
  2:[{id:'d2l',label:'午餐',where:'新宿（京王百貨店我英快閃店附近）',opts:['ichiran_shinjuku','fuunji','nakamuraya','seiohtei','ushigoro']},
-    {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','ichiran_shibuya','kenick','midori','araiya'],def:'kiraku'}],
- 3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','honda','marugo','ethiopia','kubota'],def:'matsuya'},
-    {id:'d3d',label:'晚餐',where:'上野・御徒町（阿美橫町逛完）',opts:['taimeiken','ichiran_ueno','yashima','fujiyoshi','ponta'],def:'ponta'}],
+    {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','ichiran_shibuya','kenick','midori','araiya','morimoto'],def:'kiraku'}],
+ 3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','honda','marugo','ethiopia','kubota','lemon_akiba'],def:'matsuya'},
+    {id:'d3d',label:'晚餐',where:'上野・御徒町（阿美橫町逛完）',opts:['taimeiken','ichiran_ueno','yashima','fujiyoshi','ponta','bouya','yamabe','bunraku'],def:'ponta'}],
  4:[{id:'d4l',label:'午餐',where:'東京迪士尼海洋園內（可用 App 行動點餐）',opts:['tds_casbah','tds_zambini','tds_capecod','tds_nydeli','tds_yucatan','tds_arendelle']},
-    {id:'d4d',label:'晚餐',where:'東京迪士尼海洋園內（21:10 搭巴士離開前）',opts:['tds_volcania','tds_casbah','tds_zambini','tds_magellans','tds_columbia']}],
- 5:[{id:'d5l',label:'午餐',where:'淺草（淺草寺逛完）',opts:['namiki','unana','daikokuya','hatsuogawa','ichiran_asakusa','hontosaya'],def:'namiki'},
-    {id:'d5d',label:'晚餐',where:'東京車站（動漫人物街逛完）',opts:['rokurinsha','kamatake','hanamaru_oazo','hanamaru_kitte','mikata'],def:'rokurinsha'}],
- 6:[{id:'d6l',label:'午餐',where:'池袋',opts:['mutekiya','ichiran_ikebukuro','uoshin','shimizuya','kogumaya'],def:'mutekiya'},
-    {id:'d6d',label:'晚餐',where:'中野（中野百老匯逛完）',opts:['aoba','tachizushi','ichiran_nakano','maguromart','sanpoen'],def:'aoba'}],
+    {id:'d4d',label:'晚餐',where:'東京迪士尼海洋園內（21:10 搭巴士離開前）；或 22:17 回飯店後吃宵夜',opts:['tds_volcania','tds_casbah','tds_zambini','tds_magellans','tds_columbia','tori_otsuka']}],
+ 5:[{id:'d5l',label:'午餐',where:'淺草（淺草寺逛完）',opts:['namiki','unana','daikokuya','hatsuogawa','ichiran_asakusa','hontosaya','jojoen_sky'],def:'namiki'},
+    {id:'d5d',label:'晚餐',where:'東京車站（動漫人物街逛完）',opts:['rokurinsha','kamatake','hanamaru_oazo','hanamaru_kitte','mikata','kiwamiya','itowashi'],def:'rokurinsha'}],
+ 6:[{id:'d6l',label:'午餐',where:'池袋',opts:['mutekiya','ichiran_ikebukuro','uoshin','shimizuya','kogumaya','marushichi'],def:'mutekiya'},
+    {id:'d6d',label:'晚餐',where:'中野（中野百老匯逛完）',opts:['aoba','tachizushi','ichiran_nakano','maguromart','sanpoen','yakuya'],def:'aoba'}],
  7:[{id:'d7b',label:'早餐',where:'飯店旁大塚站',opts:['conv_famima_b','conv_seven_b','conv_lawson_b','mcd','super_delid']},
-    {id:'d7l',label:'午餐',where:'人形町（14:06 前回飯店拿行李）',opts:['imahan','katsuyoshi','houmitei','tamahide','tanya'],def:'imahan'}]
+    {id:'d7l',label:'午餐',where:'人形町（14:06 前回飯店拿行李）',opts:['imahan','katsuyoshi','houmitei','tamahide','tanya','ogawa'],def:'imahan'}]
 };
 const EATNOTE={};
 const TIER={cheap:['平價','cheap'],mid:['中價',''],pricey:['價位較高','pricey']};
@@ -1019,7 +1212,7 @@ function renderEat(){
     if(s.link)links.push(`<a href="${s.link}" target="_blank" rel="noopener">官方店鋪頁</a>`);links.push(`<a href="${gmap(s.map||s.n)}" target="_blank" rel="noopener">Google 地圖</a>`);
     const im=imgOf(k);
     const vc=votesOf(m.id,k).length,vmax=Math.max(0,...m.opts.map(x=>votesOf(m.id,x).length));
-    return `<article class="ecard${on?' on':''}${vc&&vc===vmax?' top':''}">${im?`<div class="ephoto${im.k==='logo'?' logo':''}"><img src="${im.img}" alt="${esc(s.n)}：${esc(IMGK[im.k])}" loading="lazy" decoding="async"><span class="kind ${im.k}">${IMGK[im.k]}</span></div><div class="ecredit">照片：${esc(im.by)}・<a href="${im.page}" target="_blank" rel="noopener">${esc(im.lic)}</a>（Wikimedia Commons）</div>`:''}<div class="nm">${esc(s.n)}</div>${zhN(k)?`<div class="zh">${esc(zhN(k))}</div>`:''}<div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span>${resTag(k)}</div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b>${zhD(k)?`<span class="zh">中文：${esc(zhD(k))}</span>`:''}</p><div class="elinks">${links.join('')}</div>${(()=>{const vs=votesOf(m.id,k),mine=!!vName&&vs.some(v=>v.name===vName);return `<div class="ebtns"><button type="button" class="evote" data-meal="${m.id}" data-shop="${k}" aria-pressed="${mine}"${vBusy?' disabled':''}>${mine?'✓ 已投（再按取消）':'投這家'}・${vs.length} 票</button><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}">${on?'✓ 在我的行程':'排進我的行程'}</button></div>${vs.length?`<div class="voters">投票：${vs.map(v=>esc(v.name)).join('、')}</div>`:''}`})()}</article>`}).join('')}</div></div>`}).join('');
+    return `<article class="ecard${on?' on':''}${vc&&vc===vmax?' top':''}">${im?`<div class="ephoto${im.k==='logo'?' logo':''}"><img src="${im.img}" alt="${esc(s.n)}：${esc(IMGK[im.k])}" loading="lazy" decoding="async"><span class="kind ${im.k}">${IMGK[im.k]}</span></div><div class="ecredit">照片：${esc(im.by)}・<a href="${im.page}" target="_blank" rel="noopener">${esc(im.lic)}</a>（Wikimedia Commons）</div>`:''}<div class="nm">${esc(s.n)}</div>${zhN(k)?`<div class="zh">${esc(zhN(k))}</div>`:''}<div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span>${resTag(k)}${thrTag(k)}</div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b>${zhD(k)?`<span class="zh">中文：${esc(zhD(k))}</span>`:''}</p><div class="elinks">${links.join('')}</div>${(()=>{const vs=votesOf(m.id,k),mine=!!vName&&vs.some(v=>v.name===vName);return `<div class="ebtns"><button type="button" class="evote" data-meal="${m.id}" data-shop="${k}" aria-pressed="${mine}"${vBusy?' disabled':''}>${mine?'✓ 已投（再按取消）':'投這家'}・${vs.length} 票</button><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}">${on?'✓ 在我的行程':'排進我的行程'}</button></div>${vs.length?`<div class="voters">投票：${vs.map(v=>esc(v.name)).join('、')}</div>`:''}`})()}</article>`}).join('')}</div></div>`}).join('');
 }
 function goEat(mealId){
   if(mealId){const n=+String(mealId).replace(/^d(\d).*/,'$1');if(MEALS[n]||EATNOTE[n])eatD=n}
@@ -1076,7 +1269,7 @@ renderNotes();
 
 /* ---------- page switch（#book 直接開訂房頁、#eat 開選餐廳、#notes 開記事本） ---------- */
 function showPage(p,scroll){
-  ['trip','book','eat','notes','food'].forEach(x=>{$('#page-'+x).hidden=p!==x});
+  ['trip','book','eat','notes','food','threads','info'].forEach(x=>{$('#page-'+x).hidden=p!==x});
   document.querySelectorAll('.pg').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===p)));
   if(p==='eat'){renderEat();loadVotes()}
   if(scroll)(p==='trip'?$('#top'):$('#page-'+p)).scrollIntoView({behavior:'smooth'});
@@ -1089,7 +1282,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(a&&$('#page-trip').hidden&&a.getAttribute('href')!=='#top'){showPage('trip');history.replaceState(null,'','#')}
 });
-showPage(location.hash==='#book'?'book':location.hash==='#eat'?'eat':location.hash==='#notes'?'notes':location.hash==='#food'?'food':'trip');
+showPage(location.hash==='#book'?'book':location.hash==='#eat'?'eat':location.hash==='#notes'?'notes':location.hash==='#food'?'food':location.hash==='#threads'?'threads':location.hash==='#info'?'info':'trip');
 
 /* ---------- transit ---------- */
 const T=[
@@ -1136,6 +1329,8 @@ const TODO=[
  '訂位：人形町今半 12/30 11:30（TableCheck 或電話）',
  '入住時問飯店：12/30 退房後能不能寄放行李',
  '準備 Suica／PASMO（山手線、地鐵、都電都能刷）',
+ '出發前 1–3 天填 Visit Japan Web（兩個人都要），QR code 截圖',
+ '買日本原生 KDDI／docomo eSIM（7 天吃到飽），在台灣先裝好；台灣門號開漫遊收簡訊',
  '出發前一週查天氣預報，決定迪士尼穿搭',
  '確認年末營業時間：Animate、駿河屋、JUMP SHOP、太陽城、中野百老匯'
 ];
