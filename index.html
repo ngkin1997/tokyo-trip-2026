@@ -49,7 +49,9 @@ section{padding-top:72px;scroll-margin-top:72px}
 .topbar .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-block:6px}
 .brand{font-family:var(--font-display);font-weight:900;font-size:1.05rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;margin-right:auto}
 .brand i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 200deg,var(--au-magenta),var(--au-orange),var(--au-cyan),var(--au-violet),var(--au-magenta));display:inline-block}
-.pages{display:flex;gap:6px}
+.pages{display:flex;gap:6px;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pages::-webkit-scrollbar{display:none}
+.pages .pg{flex:none;white-space:nowrap}
 .pg{font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .pg[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 /* plan switch: A = 原方案（MYSTAYS），B = 新方案（APA 淺草田原町站前） */
