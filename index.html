@@ -206,6 +206,30 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .meal .sm{font-size:.82rem;color:var(--muted)}
 .note{font-size:.85rem;color:var(--muted)}
 
+/* 選餐廳 */
+.emeal{margin-top:22px}
+.emeal-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px;scroll-margin-top:90px}
+.emeal-hd h3{margin:0;font-size:1.1rem}
+.emeal-hd .sm{font-size:.85rem;color:var(--muted)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.ecard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ecard.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.ecard .nm{font-weight:700;overflow-wrap:anywhere}
+.ecard p{margin:0;font-size:.88rem}
+.ecard .sm{font-size:.84rem;color:var(--muted)}
+.ecard .sm b{color:var(--ink);font-weight:500}
+.etags{display:flex;flex-wrap:wrap;gap:6px}
+.etag{font-size:.74rem;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.etag.sc{background:var(--accent-soft);color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.etag.cheap{background:var(--ok-soft);color:var(--ok)}
+.etag.pricey{background:var(--hot-soft);color:var(--hot);font-weight:700}
+.elinks{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem}
+.epick{margin-top:auto;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:6px 14px;align-self:flex-start}
+.epick[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.meal .lbl{font-size:.78rem;font-weight:700;color:var(--accent);margin-right:2px}
+.meal .alt{font-size:.8rem;color:var(--muted)}
+.meal .alt button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
@@ -299,6 +323,7 @@ footer{margin-top:40px;padding-bottom:48px}
     <div class="pages" role="tablist" aria-label="切換頁面">
       <button class="pg" role="tab" data-page="trip" aria-selected="true">行程</button>
       <button class="pg" role="tab" data-page="book" aria-selected="false">要買的票</button>
+      <button class="pg" role="tab" data-page="eat" aria-selected="false">選餐廳</button>
     </div>
   </div>
 </header>
@@ -343,7 +368,7 @@ footer{margin-top:40px;padding-bottom:48px}
 <div class="wrap">
   <div id="page-trip">
   <nav class="jump" aria-label="頁內導覽">
-    <a href="#dest">目的地</a><a href="#days">逐日行程＋地圖</a><a href="#wishes">旅程心願</a><a href="#transit">交通</a><a href="#food">餐廳與訂位</a><a href="#weather">天氣</a><a href="#budget">預算</a><a href="#todo">行前待辦</a>
+    <a href="#dest">目的地</a><a href="#days">逐日行程＋地圖</a><a href="#wishes">旅程心願</a><a href="#transit">交通</a><a href="#food">餐廳與訂位</a><a href="#eat" data-eat="">選餐廳</a><a href="#weather">天氣</a><a href="#budget">預算</a><a href="#todo">行前待辦</a>
   </nav>
 
   <section id="dest">
@@ -399,6 +424,7 @@ footer{margin-top:40px;padding-bottom:48px}
     <div class="eyebrow">餐廳與訂位</div>
     <h2>百年老店</h2>
     <p class="lede">2026-12-06 依 <b>Tabelog 3.5 以上、平價為主</b>重選，貴的只留 2 家（ぽん多本家、人形町今半）。分數、價位是當天在 Tabelog 店家頁核對的；營業時間以官網為準，沒有官網的以 Tabelog 店家資訊為準。不到 3.5 而拿掉的：朝日寿司 3.34、大黒家 3.49、煉瓦亭 3.49、上野藪そば 3.49、玉ひで 3.49、船橋屋 3.49。</p>
+    <p class="lede"><b>每餐還有哪些可以選？</b><a href="#eat" data-eat="">到「選餐廳」頁</a>挑；兩個人一起投票用 <a href="https://claude.ai/artifact/K33gmBxHdBpjjpD3HvmzH1" target="_blank" rel="noopener">東京七日吃什麼（投票頁）</a>。每天一個按鈕，每一餐 2–6 家景點附近的店（Tabelog 3.0 以上，含一蘭、鰻魚飯、蛋包飯、壽司、燒肉、和牛），附代表菜、Tabelog 與照片連結。投票要登入 claude.ai。下表是目前的預設選擇。</p>
     <div class="tw"><table style="min-width:860px">
       <thead><tr><th>日期</th><th>店家</th><th>地址・電話</th><th>營業時間・公休</th><th>訂位</th></tr></thead>
       <tbody id="foodbody"></tbody>
@@ -551,6 +577,16 @@ footer{margin-top:40px;padding-bottom:48px}
   </section>
   </div><!-- /page-book -->
 
+  <div id="page-eat" hidden>
+  <section id="eat">
+    <div class="eyebrow">選餐廳</div>
+    <h2>每一餐吃哪家</h2>
+    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。按「選這家」會記在你自己的瀏覽器，行程頁那一餐就會換成這家；要兩個人一起投票，到 <a href="https://claude.ai/artifact/K33gmBxHdBpjjpD3HvmzH1" target="_blank" rel="noopener">投票頁</a>（要登入 claude.ai）。代表菜依公開資料整理，以店家現場菜單為準；照片點「看照片」到 Tabelog 看。</p>
+    <div class="daytabs" role="tablist" id="eattabs"></div>
+    <div id="eatpanel"></div>
+  </section>
+  </div><!-- /page-eat -->
+
   <footer>
     交通 2026-12-06、迪士尼票價 2026-12-05、餐廳營業資訊 2026-11-29 查詢，之後可能變動；訂房、訂位前請再確認。電車時刻來自 Google 地圖的預定時刻表。地圖與插圖為示意，非實景照片。
   </footer>
@@ -587,6 +623,61 @@ dozeu:{name:'駒形どぜう 本店（備選）',year:1801,dish:'泥鰍鍋',addr
 const RB={must:['必訂','hot'],rec:['建議訂','acc'],no:['不收訂位','ok'],ask:['電話確認','']};
 const rbadge=k=>`<span class="pill ${RB[k][1]}">${RB[k][0]}</span>`;
 
+const S={ // 與投票頁同一份資料（Tabelog 2026-12-08 查）
+ ichiran_shinjuku:{n:"一蘭 新宿中央東口店",tb:"A1304/A130401/13100501",score:"3.22",price:"¥1,000–1,999",tier:"cheap",kind:"拉麵",intro:"九州豚骨拉麵連鎖，一人一格的隔間座位，點餐單可調湯頭濃淡、辣度、麵的軟硬。",dish:"天然とんこつラーメン"},
+ nakamuraya:{n:"新宿中村屋 Manna",tb:"A1304/A130401/13174647",score:"3.52",price:"¥2,000–2,999",tier:"mid",kind:"咖哩・1901 年創業",intro:"新宿老字號中村屋的餐廳，以昭和初期引進的印度咖哩出名，就在新宿站東口一帶。",dish:"純印度式カリー（印度咖哩雞）"},
+ seiohtei:{n:"seiohtei 新宿店",tb:"A1304/A130401/13012100",score:"3.54",price:"¥2,000–2,999",tier:"mid",kind:"洋食・漢堡排",intro:"新宿三丁目的洋食店，主打漢堡排與牛排，價位親民。",dish:"漢堡排"},
+ ushigoro:{n:"焼肉うしごろ 新宿三丁目店",tb:"A1304/A130401/13258565",score:"3.65",price:"午 ¥5,000–5,999／晚 ¥10,000–14,999",tier:"pricey",kind:"和牛燒肉",intro:"以黑毛和牛為主的燒肉店，午餐比晚餐划算很多，適合中午吃一頓好的和牛。",dish:"黑毛和牛燒肉"},
+ kiraku:{n:"中華麺店 喜楽",tb:"A1303/A130301/13001705",score:"3.74",price:"～¥999",tier:"cheap",kind:"拉麵・1952 年創業",intro:"澀谷道玄坂的老牌中華麵店，Tabelog 拉麵百名店，從 SHIBUYA SKY 走 9 分鐘。週三休。",dish:"もやしワンタン麺（炸蔥醬油湯頭）"},
+ midori:{n:"梅丘寿司の美登利 渋谷店",tb:"A1303/A130301/13004624",score:"3.40",price:"¥4,000–4,999",tier:"mid",kind:"壽司",intro:"以「便宜又大塊」出名的人氣壽司店，在澀谷 Mark City 裡，晚餐常要排隊抽號碼牌。",dish:"握壽司套餐"},
+ araiya:{n:"焼肉ホルモン 新井屋 渋谷",tb:"A1303/A130301/13237382",score:"3.67",price:"晚 ¥6,000–7,999",tier:"pricey",kind:"和牛燒肉・內臟",intro:"神泉一帶的人氣燒肉店，和牛、牛舌與內臟（ホルモン）都有，晚餐要先訂。",dish:"和牛燒肉、牛舌、ホルモン"},
+ matsuya:{n:"神田まつや 本店",tb:"A1310/A131002/13000340",score:"3.65",price:"¥1,000–1,999",tier:"cheap",kind:"蕎麥麵・1884 年創業",intro:"明治時期的木造老屋，東京代表性的蕎麥麵老店。從 Animate 走 9 分鐘，週日週一休，不收訂位。",dish:"天ぷらそば、鴨南蛮"},
+ kubota:{n:"うなぎ 久保田",tb:"A1311/A131101/13016711",score:"3.62",price:"午 ¥2,000–2,999",tier:"mid",kind:"鰻魚飯",intro:"末廣町站旁的鰻魚店，秋葉原北邊走得到，午餐價位在鰻魚店裡算平實。",dish:"うな重（鰻重）"},
+ ponta:{n:"ぽん多本家",tb:"A1311/A131101/13003587",score:"3.77",price:"晚 ¥6,000–7,999",tier:"pricey",kind:"炸豬排・1905 年創業",intro:"上野御徒町的洋食老店，用低溫慢炸的厚切豬排出名。週一休，2 人以上可電話訂（03-3831-2351）。",dish:"カツレツ（炸豬排）"},
+ taimeiken:{n:"洋食や 三代目 たいめいけん（上野）",tb:"A1311/A131101/13120485",score:"3.49",price:"¥1,000–1,999",tier:"cheap",kind:"蛋包飯",intro:"日本橋老洋食店たいめいけん的三代目店，就在上野站內外，吃蛋包飯最方便的一家。",dish:"オムライス（蛋包飯）"},
+ fujiyoshi:{n:"焼肉乃 富士吉",tb:"A1311/A131101/13003645",score:"3.63",price:"晚 ¥5,000–5,999",tier:"pricey",kind:"燒肉",intro:"御徒町的老牌燒肉店，Tabelog 御徒町燒肉排行前段，晚餐價位中上。",dish:"燒肉、冷麵"},
+ yashima:{n:"やしま",tb:"A1311/A131101/13024325",score:"3.66",price:"晚 ¥5,000–5,999",tier:"mid",kind:"鰻魚飯",intro:"新御徒町的鰻魚專門店，Tabelog 御徒町鰻魚第一名。",dish:"うな重（鰻重）"},
+ ichiran_ueno:{n:"一蘭 アトレ上野山下口店",tb:"A1311/A131101/13005552",score:"3.33",price:"～¥999",tier:"cheap",kind:"拉麵",intro:"上野站 atré 內的一蘭，逛完阿美橫町最順路。",dish:"天然とんこつラーメン"},
+ namiki:{n:"並木藪蕎麦",tb:"A1311/A131102/13003650",score:"3.66",price:"¥1,000–1,999",tier:"cheap",kind:"蕎麥麵・1913 年創業",intro:"雷門旁的老字號蕎麥麵，東京三大藪蕎麥之一，醬汁偏濃。週三週四休。",dish:"天ざる、ざるそば"},
+ unana:{n:"浅草うなな",tb:"A1311/A131102/13253090",score:"3.47",price:"午 ～¥999／晚 ¥2,000–2,999",tier:"cheap",kind:"鰻魚飯",intro:"淺草的平價鰻魚店，價格比老字號鰻魚店低很多，CP 值高。",dish:"うな丼（鰻魚丼）"},
+ hatsuogawa:{n:"初小川",tb:"A1311/A131102/13003702",score:"3.74",price:"¥4,000–4,999",tier:"mid",kind:"鰻魚飯",intro:"淺草的老字號小鰻魚店，Tabelog 淺草鰻魚第一名，座位少要早點去。",dish:"うな重（鰻重）"},
+ daikokuya:{n:"大黒家天麩羅 本店",tb:"A1311/A131102/13003696",score:"3.49",price:"¥2,000–2,999",tier:"cheap",kind:"天丼・1887 年創業",intro:"淺草傳法院通的天丼老店，麻油炸的天婦羅配甜鹹醬汁，尖峰要排隊。",dish:"海老天丼（炸蝦天丼）"},
+ hontosaya:{n:"本とさや",tb:"A1311/A131102/13003711",score:"3.72",price:"午 ¥4,000–4,999／晚 ¥5,000–5,999",tier:"pricey",kind:"燒肉",intro:"淺草的老牌燒肉店，Tabelog 淺草燒肉第一名，午餐就能吃。",dish:"燒肉、ホルモン"},
+ ichiran_asakusa:{n:"一蘭 浅草店",tb:"A1311/A131102/13187455",score:"3.09",price:"¥1,000–1,999",tier:"cheap",kind:"拉麵",intro:"淺草的一蘭，逛完淺草寺順路。",dish:"天然とんこつラーメン"},
+ rokurinsha:{n:"六厘舎 東京ラーメンストリート",tb:"A1302/A130201/13093047",score:"3.77",price:"～¥999",tier:"cheap",kind:"沾麵",intro:"東京車站一番街 B1 拉麵街的人氣沾麵，跟動漫人物街在同一層，逛完直接吃。",dish:"つけめん（濃厚魚介豚骨沾麵）"},
+ hanamaru_oazo:{n:"立食い寿司 根室花まる 丸の内オアゾ店",tb:"A1302/A130201/13250280",score:"3.54",price:"¥1,000–1,999",tier:"cheap",kind:"壽司（立食）",intro:"北海道根室來的壽司店，站著吃、出餐快，平價吃到北海道海鮮。",dish:"北海道海鮮握壽司"},
+ hanamaru_kitte:{n:"根室花まる KITTE丸の内店",tb:"A1302/A130201/13153777",score:"3.54",price:"¥2,000–2,999",tier:"cheap",kind:"回轉壽司",intro:"KITTE 丸之內裡的回轉壽司，人氣高、晚餐要抽號碼牌等。",dish:"北海道海鮮握壽司"},
+ mikata:{n:"純但馬牛 美方 powered by GORIO",tb:"A1302/A130201/13249148",score:"3.46",price:"晚 ¥2,000–2,999",tier:"mid",kind:"和牛燒肉",intro:"東京車站附近的但馬牛燒肉，Tabelog 晚餐預算偏平價，想便宜吃和牛的選項。",dish:"純但馬牛燒肉"},
+ mutekiya:{n:"無敵家",tb:"A1305/A130501/13003927",score:"3.60",price:"～¥999",tier:"cheap",kind:"拉麵",intro:"池袋排隊名店，濃郁豚骨醬油湯頭配厚切叉燒。",dish:"本丸麺"},
+ ichiran_ikebukuro:{n:"一蘭 池袋店",tb:"A1305/A130501/13019994",score:"3.21",price:"¥1,000–1,999",tier:"cheap",kind:"拉麵",intro:"池袋東口的一蘭。",dish:"天然とんこつラーメン"},
+ kogumaya:{n:"大衆焼肉コグマヤ 池袋西口本店",tb:"A1305/A130501/13209169",score:"3.48",price:"¥3,000–3,999",tier:"mid",kind:"燒肉",intro:"池袋西口的大眾燒肉，價格平實，中午就能吃燒肉。",dish:"燒肉、成吉思汗羊肉"},
+ aoba:{n:"中華そば 青葉 中野本店",tb:"A1319/A131902/13001092",score:"3.54",price:"～¥999",tier:"cheap",kind:"拉麵",intro:"中野老牌拉麵，動物系＋魚介系的「雙湯頭」先驅，就在中野百老匯附近。",dish:"中華そば、特製つけ麺"},
+ tachizushi:{n:"立ち寿司横丁 中野サンモール",tb:"A1319/A131902/13226640",score:"3.43",price:"¥1,000–1,999",tier:"cheap",kind:"壽司（立食）",intro:"中野太陽商店街裡的立食壽司，便宜、可以一貫一貫點。",dish:"立食握壽司"},
+ sanpoen:{n:"焼肉 三宝苑 中野店",tb:"A1319/A131902/13311369",score:"3.57",price:"晚 ¥5,000–5,999",tier:"pricey",kind:"燒肉",intro:"中野站附近評分最高的燒肉之一，逛完中野百老匯吃一頓燒肉。",dish:"燒肉"},
+ ichiran_nakano:{n:"一蘭 中野店",tb:"A1319/A131902/13201776",score:"3.09",price:"¥1,000–1,999",tier:"cheap",kind:"拉麵",intro:"中野的一蘭。",dish:"天然とんこつラーメン"},
+ mcd:{n:"麥當勞 大塚駅前店",tb:"",score:"—",price:"約 ¥500–900",tier:"cheap",kind:"早餐",intro:"飯店旁的大塚站前，6:30–23:00 營業，朝マック（早餐菜單）6:30–10:30。資料來自麥當勞官方店鋪頁與第三方整理。",dish:"ソーセージエッグマフィン（豬肉滿福堡加蛋）",map:"マクドナルド 大塚駅前店",link:"https://map.mcdonalds.co.jp/map/13977"},
+ konbini:{n:"便利商店",tb:"",score:"—",price:"約 ¥500–800",tier:"cheap",kind:"早餐",intro:"飯店附近隨便買，飯糰、三明治、熱咖啡，最省時間。",dish:"飯糰、炸雞塊",map:"大塚駅 コンビニ"},
+ imahan:{n:"人形町今半 本店",tb:"A1302/A130204/13003059",score:"3.67",price:"午 ¥5,000–5,999",tier:"pricey",kind:"壽喜燒・1895 年創業",intro:"明治創業的黑毛和牛壽喜燒名店，官網公告 12/30 正常營業。一定要先訂（TableCheck 或 03-3666-7006）。",dish:"すき焼き（黑毛和牛壽喜燒）"},
+ houmitei:{n:"芳味亭",tb:"A1302/A130204/13229229",score:"3.65",price:"午 ¥2,000–2,999",tier:"mid",kind:"洋食",intro:"人形町的老洋食店，燉牛肉和洋食便當是招牌。",dish:"ビーフシチュー（燉牛肉）、洋食弁当"},
+ tamahide:{n:"鳥料理 玉ひで",tb:"A1302/A130204/13003073",score:"3.49",price:"午 ¥2,000–2,999",tier:"mid",kind:"親子丼・1760 年創業",intro:"親子丼的發源店，午餐只賣親子丼、要排隊，13:30 前排到才收。",dish:"元祖親子丼"}
+};
+const MEALS={
+ 2:[{id:'d2l',label:'午餐',where:'新宿（京王百貨店我英快閃店附近）',opts:['ichiran_shinjuku','nakamuraya','seiohtei','ushigoro']},
+    {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','midori','araiya'],def:'kiraku'}],
+ 3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','kubota'],def:'matsuya'},
+    {id:'d3d',label:'晚餐',where:'上野・御徒町（阿美橫町逛完）',opts:['taimeiken','ichiran_ueno','yashima','fujiyoshi','ponta'],def:'ponta'}],
+ 5:[{id:'d5l',label:'午餐',where:'淺草（淺草寺逛完）',opts:['namiki','unana','daikokuya','hatsuogawa','ichiran_asakusa','hontosaya'],def:'namiki'},
+    {id:'d5d',label:'晚餐',where:'東京車站（動漫人物街逛完）',opts:['rokurinsha','hanamaru_oazo','hanamaru_kitte','mikata'],def:'rokurinsha'}],
+ 6:[{id:'d6l',label:'午餐',where:'池袋',opts:['mutekiya','ichiran_ikebukuro','kogumaya'],def:'mutekiya'},
+    {id:'d6d',label:'晚餐',where:'中野（中野百老匯逛完）',opts:['aoba','tachizushi','ichiran_nakano','sanpoen'],def:'aoba'}],
+ 7:[{id:'d7b',label:'早餐',where:'飯店旁大塚站',opts:['mcd','konbini']},
+    {id:'d7l',label:'午餐',where:'人形町（14:06 前回飯店拿行李）',opts:['imahan','houmitei','tamahide'],def:'imahan'}]
+};
+const EATNOTE={1:'到飯店 21 點多，晚餐吃便利商店。',4:'整天在迪士尼海洋，午晚餐在園內吃。'};
+const TIER={cheap:['平價','cheap'],mid:['中價',''],pricey:['價位較高','pricey']};
+const RKEY={kiraku:'kiraku',matsuya:'matsuya',ponta:'ponta',namiki:'namiki',rokurinsha:'rokurinsha',mutekiya:'mutekiya',aoba:'aoba',imahan:'imahan'}; // 有訂位資訊的店
+let picks={};try{picks=JSON.parse(localStorage.getItem('tokyo-eat-picks')||'{}')||{}}catch(e){picks={}}
+const pickOf=m=>(typeof picks[m.id]==='string'&&m.opts.includes(picks[m.id]))?picks[m.id]:(m.def||null);
 const DAYLBL={kiraku:'12/25 晚',matsuya:'12/26 午',ponta:'12/26 晚',namiki:'12/28 午',rokurinsha:'12/28 晚',mutekiya:'12/29 午',aoba:'12/29 晚',imahan:'12/30 午',dozeu:'備選'};for(const k in DAYLBL)R[k].day=DAYLBL[k]; // 2026-12-06：Tabelog 3.5 以上、平價為主，貴的只有今半、ぽん多
 
 /* ---------- 補一張 Day 2 插圖（鳥居＋澀谷高樓） ---------- */
@@ -725,7 +816,7 @@ function renderDay(){
     <div class="hd"><span class="d">Day ${d.n}　${d.date}</span><span class="w">週${d.wd}・${esc(d.title)}</span></div>
     <div class="badge-row" style="margin-top:0">${d.tags.map(t=>`<span class="pill acc">${esc(t)}</span>`).join('')}</div>
     <ul class="tl">${d.items.map(i=>`<li><span class="t">${esc(i.t)}</span><span>${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}</span></li>`).join('')}</ul>
-    ${d.meals.length?`<div class="meals">${d.meals.map(k=>{const r=R[k];return `<div class="meal"><div class="r1"><a class="nm" href="${gmap(r.name+' '+r.addr)}" target="_blank" rel="noopener">${esc(r.name)}</a>${rbadge(r.res)}</div><span class="sm">${esc(r.day)}・${esc(r.dish)}・${typeof r.year==='number'?r.year+' 年創業・':''}${esc(r.resTxt.split('；')[0])}</span></div>`}).join('')}</div>`:''}
+    ${MEALS[d.n]?`<div class="meals">${MEALS[d.n].map(m=>{const k=pickOf(m),s=k&&S[k],r=k&&RKEY[k]&&R[RKEY[k]];return `<div class="meal"><div class="r1"><span class="lbl">${esc(m.label)}</span>${s?`<a class="nm" href="#eat" data-eat="${m.id}">${esc(s.n)}</a><span class="etag sc">${s.score==='—'?'無 Tabelog':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span>${r?rbadge(r.res):''}`:`<a class="nm" href="#eat" data-eat="${m.id}">還沒選，去選一家</a>`}</div>${s?`<span class="sm">${esc(s.kind)}・${esc(s.dish)}・${esc(s.price)}</span>`:''}<span class="alt">其他可選：${m.opts.filter(x=>x!==k).map(x=>esc(S[x].n)).join('、')}　<button type="button" data-eat="${m.id}">換一家 →</button></span></div>`}).join('')}</div>`:''}
     ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
    </div></article>
   <div class="sum"><div><b>${L.length} 段</b><span>移動</span></div><div><b>${fmtKm(total)}</b><span>直線距離合計</span></div><div><b>¥${fare.toLocaleString()}${unk?'+':''}</b><span>交通費／人${unk?'（含未查）':''}</span></div></div>
@@ -764,19 +855,45 @@ const DEST=[
 $('#destgrid').innerHTML=DEST.map(d=>`<button type="button" class="dcard ${d.cls} ${d.size}" data-n="${d.n}"><span class="art" aria-hidden="true">${ART[d.art]}</span><span class="tag">${esc(d.tag)}</span><h3>${esc(d.name)}</h3><p>${esc(d.txt)}</p><span class="go">看這天的路線 →</span></button>`).join('');
 $('#destgrid').addEventListener('click',e=>{const c=e.target.closest('.dcard');if(!c)return;curD=+c.dataset.n;curLeg=0;renderDayTabs();renderDay();$('#days').scrollIntoView({behavior:'smooth'})});
 
-/* ---------- page switch（#book 直接開訂房頁） ---------- */
+/* ---------- 選餐廳 ---------- */
+let eatD=2;
+const TB=p=>'https://tabelog.com/tokyo/'+p+'/';
+function renderEat(){
+  $('#eattabs').innerHTML=DAYS.map(d=>`<button class="dtab" role="tab" aria-selected="${d.n===eatD}" data-eatday="${d.n}"><b>Day ${d.n} · ${d.date}（${d.wd}）</b><span>${esc(d.title)}</span></button>`).join('');
+  const ms=MEALS[eatD];
+  if(!ms){$('#eatpanel').innerHTML=`<p class="note" style="margin-top:18px">${esc(EATNOTE[eatD]||'')}</p>`;return}
+  $('#eatpanel').innerHTML=ms.map(m=>{const cur=pickOf(m);return `<div class="emeal"><div class="emeal-hd" id="eat-${m.id}"><h3>${esc(m.label)}</h3><span class="sm">${esc(m.where)}</span>${cur?`<span class="sm">目前：<b>${esc(S[cur].n)}</b></span>`:''}</div><div class="egrid">${m.opts.map(k=>{const s=S[k],on=k===cur;
+    const links=[];if(s.tb){links.push(`<a href="${TB(s.tb)}" target="_blank" rel="noopener">Tabelog</a>`,`<a href="${TB(s.tb)}dtlphotolst/" target="_blank" rel="noopener">看照片</a>`)}
+    if(s.link)links.push(`<a href="${s.link}" target="_blank" rel="noopener">官方店鋪頁</a>`);links.push(`<a href="${gmap(s.map||s.n)}" target="_blank" rel="noopener">Google 地圖</a>`);
+    return `<article class="ecard${on?' on':''}"><div class="nm">${esc(s.n)}</div><div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span></div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b></p><div class="elinks">${links.join('')}</div><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}">${on?'已選這家':'選這家'}</button></article>`}).join('')}</div></div>`}).join('');
+}
+function goEat(mealId){
+  if(mealId){const n=+String(mealId).replace(/^d(\d).*/,'$1');if(MEALS[n]||EATNOTE[n])eatD=n}
+  showPage('eat',false);renderEat();history.replaceState(null,'','#eat');
+  const t=mealId&&document.getElementById('eat-'+mealId);(t||$('#page-eat')).scrollIntoView({behavior:'smooth'});
+}
+$('#eattabs').addEventListener('click',e=>{const t=e.target.closest('[data-eatday]');if(!t)return;eatD=+t.dataset.eatday;renderEat()});
+$('#eatpanel').addEventListener('click',e=>{const b=e.target.closest('.epick');if(!b)return;
+  const id=b.dataset.meal,k=b.dataset.shop;if(picks[id]===k)delete picks[id];else picks[id]=k;
+  try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(picks))}catch(err){}
+  renderEat();renderDay()});
+
+/* ---------- page switch（#book 直接開訂房頁、#eat 開選餐廳） ---------- */
 function showPage(p,scroll){
-  $('#page-trip').hidden=p!=='trip';$('#page-book').hidden=p!=='book';
+  ['trip','book','eat'].forEach(x=>{$('#page-'+x).hidden=p!==x});
   document.querySelectorAll('.pg').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===p)));
-  if(scroll)(p==='book'?$('#page-book'):$('#top')).scrollIntoView({behavior:'smooth'});
+  if(p==='eat')renderEat();
+  if(scroll)(p==='trip'?$('#top'):$('#page-'+p)).scrollIntoView({behavior:'smooth'});
 }
 document.addEventListener('click',e=>{
+  const ea=e.target.closest('[data-eat]');
+  if(ea){e.preventDefault();goEat(ea.dataset.eat);return}
   const b=e.target.closest('.pg,[data-goto]');
-  if(b){const p=b.dataset.page||b.dataset.goto;showPage(p,true);history.replaceState(null,'',p==='book'?'#book':'#');return}
+  if(b){const p=b.dataset.page||b.dataset.goto;showPage(p,true);history.replaceState(null,'',p==='trip'?'#':'#'+p);return}
   const a=e.target.closest('a[href^="#"]');
   if(a&&$('#page-trip').hidden&&a.getAttribute('href')!=='#top'){showPage('trip');history.replaceState(null,'','#')}
 });
-showPage(location.hash==='#book'?'book':'trip');
+showPage(location.hash==='#book'?'book':location.hash==='#eat'?'eat':'trip');
 
 /* ---------- transit ---------- */
 const T=[
