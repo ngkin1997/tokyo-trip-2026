@@ -221,7 +221,10 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 
 /* 選餐廳 */
 .votebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px}
-.votebar label{font-weight:700}
+.votebar .vlabel{font-weight:700}
+.vwho{display:flex;gap:6px}
+.vwho button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 18px}
+.vwho button[aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:#fff}
 .votebar input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px;width:min(100%,220px)}
 .ebtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ebtns .epick{margin-top:0}
@@ -625,8 +628,8 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="eat">
     <div class="eyebrow">選餐廳</div>
     <h2>每一餐吃哪家</h2>
-    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。<b>投票</b>：先在下面輸入名字，按「投這家」，大家的票都看得到（每人每餐一票，再按一次取消）。<b>排進我的行程</b>：只記在你自己的瀏覽器，行程頁那一餐會換成這家。代表菜依公開資料整理，以店家現場菜單為準；卡片照片來自 Wikimedia Commons（可自由使用的授權），左上角標明是「該店實拍」「同品牌其他分店」還是「示意照」；更多店內和餐點照片點「看照片」到 Tabelog 看。</p>
-    <div class="votebar"><label for="votename">你的名字</label><input id="votename" type="text" maxlength="20" placeholder="例如：小明" autocomplete="nickname"><span class="note" id="votestatus" role="status"></span></div>
+    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。<b>投票</b>：先在下面選你是 Kin 還是 Ming，再按「投這家」，大家的票都看得到（每人每餐一票，再按一次取消）。<b>排進我的行程</b>：只記在你自己的瀏覽器，行程頁那一餐會換成這家。代表菜依公開資料整理，以店家現場菜單為準；卡片照片來自 Wikimedia Commons（可自由使用的授權），左上角標明是「該店實拍」「同品牌其他分店」還是「示意照」；更多店內和餐點照片點「看照片」到 Tabelog 看。</p>
+    <div class="votebar"><span class="vlabel">你是誰</span><div class="vwho" id="votename" role="group" aria-label="選擇投票的人"><button type="button" data-who="Kin" aria-pressed="false">Kin</button><button type="button" data-who="Ming" aria-pressed="false">Ming</button></div><span class="note" id="votestatus" role="status"></span></div>
     <div class="daytabs" role="tablist" id="eattabs"></div>
     <div id="eatpanel"></div>
   </section>
@@ -956,7 +959,9 @@ const TB=p=>'https://tabelog.com/tokyo/'+p+'/';
 /* ---------- 投票（Google 試算表 Apps Script；每人每餐一票，用名字識別，不用登入） ---------- */
 const VOTE_URL='https://script.google.com/macros/s/AKfycbxumrosBJBeFy0ugHaHY93ZRrAfaj7Dbf_NCX9CkSaWkJ94V5nWyPpum6CPfe9N4QkFWQ/exec'; // 部署 vote-apps-script.gs 後的「網頁應用程式網址」
 let gv=[],vBusy=false,vName='';
+const VOTERS=['Kin','Ming'];
 try{vName=localStorage.getItem('tokyo-vote-name')||''}catch(e){}
+if(!VOTERS.includes(vName))vName='';
 const setV=t=>{$('#votestatus').textContent=t};
 async function vcall(params){
   const r=await fetch(VOTE_URL+'?'+new URLSearchParams(params));
@@ -966,7 +971,7 @@ async function vcall(params){
 }
 async function loadVotes(quiet){
   if(!VOTE_URL){setV('投票功能還沒開通（等 Google 試算表網址）');return}
-  try{await vcall({});if(!quiet)setV(vName?'票數已更新':'先輸入名字才能投票');renderEat()}catch(e){setV('讀不到票數，稍後再試')}
+  try{await vcall({});if(!quiet)setV(vName?'票數已更新':'先選你是 Kin 還是 Ming');renderEat()}catch(e){setV('讀不到票數，稍後再試')}
 }
 const votesOf=(meal,shop)=>gv.filter(v=>v.meal===meal&&v.shop===shop);
 function renderEat(){
@@ -985,15 +990,15 @@ function goEat(mealId){
   showPage('eat',false);renderEat();history.replaceState(null,'','#eat');
   const t=mealId&&document.getElementById('eat-'+mealId);(t||$('#page-eat')).scrollIntoView({behavior:'smooth'});
 }
-$('#votename').value=vName;
-$('#votename').addEventListener('change',e=>{vName=e.target.value.trim().slice(0,20);try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}setV(vName?'嗨 '+vName+'，可以投票了':'先輸入名字才能投票');renderEat()});
+const paintWho=()=>document.querySelectorAll('#votename [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===vName)));paintWho();
+$('#votename').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;vName=b.dataset.who;try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}paintWho();setV('嗨 '+vName+'，可以投票了');renderEat()});
 setInterval(()=>{if(!$('#page-eat').hidden&&!vBusy&&VOTE_URL)loadVotes(true)},30000);
 $('#eattabs').addEventListener('click',e=>{const t=e.target.closest('[data-eatday]');if(!t)return;eatD=+t.dataset.eatday;renderEat()});
 $('#eatpanel').addEventListener('click',async e=>{
   const vb=e.target.closest('.evote');
   if(vb){
     if(!VOTE_URL){setV('投票功能還沒開通');return}
-    if(!vName){setV('先輸入名字才能投票');$('#votename').focus();return}
+    if(!vName){setV('先選你是 Kin 還是 Ming');return}
     if(vBusy)return;
     const meal=vb.dataset.meal,k=vb.dataset.shop,mine=votesOf(meal,k).some(v=>v.name===vName);
     vBusy=true;renderEat();setV('送出中…');
