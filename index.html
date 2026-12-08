@@ -206,6 +206,19 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .meal .sm{font-size:.82rem;color:var(--muted)}
 .note{font-size:.85rem;color:var(--muted)}
 
+/* 記事本 */
+.notes-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.notes-bar .cta.glass{color:var(--ink);border:1px solid var(--line);background:var(--surface)}
+.notelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.nitem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.nitem input,.nitem textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.nitem input{font-weight:700}
+.nitem textarea{min-height:140px;resize:vertical;line-height:1.6}
+.nitem .nfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+.nitem .ndel{font:inherit;font-size:.8rem;cursor:pointer;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px}
+.nitem .ndel.arm{border-color:var(--hot);color:var(--hot);font-weight:700}
+.notes-empty{color:var(--muted);font-size:.9rem}
+
 /* 選餐廳 */
 .emeal{margin-top:22px}
 .emeal-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px;scroll-margin-top:90px}
@@ -332,6 +345,7 @@ footer{margin-top:40px;padding-bottom:48px}
       <button class="pg" role="tab" data-page="trip" aria-selected="true">行程</button>
       <button class="pg" role="tab" data-page="book" aria-selected="false">要買的票</button>
       <button class="pg" role="tab" data-page="eat" aria-selected="false">選餐廳</button>
+      <button class="pg" role="tab" data-page="notes" aria-selected="false">記事本</button>
     </div>
   </div>
 </header>
@@ -600,6 +614,20 @@ footer{margin-top:40px;padding-bottom:48px}
   </section>
   </div><!-- /page-eat -->
 
+  <div id="page-notes" hidden>
+  <section id="notes">
+    <div class="eyebrow">記事本</div>
+    <h2>旅行記事本</h2>
+    <p class="lede">想買的東西、要問的事、臨時想到的點子都記在這裡。打字會自動存在<b>這台裝置的瀏覽器</b>，換手機或電腦看不到，也不會分享給別人；要給旅伴看，按「全部複製」貼到 LINE。</p>
+    <div class="notes-bar">
+      <button type="button" class="cta primary" id="noteadd">＋ 新增一則</button>
+      <button type="button" class="cta glass" id="notecopy">全部複製</button>
+      <span class="note" id="notestatus" role="status"></span>
+    </div>
+    <div id="notelist" class="notelist"></div>
+  </section>
+  </div><!-- /page-notes -->
+
   <footer>
     交通 2026-12-06、迪士尼票價 2026-12-05、餐廳營業資訊 2026-11-29 查詢，之後可能變動；訂房、訂位前請再確認。電車時刻來自 Google 地圖的預定時刻表。地圖與插圖為示意，非實景照片。
   </footer>
@@ -672,17 +700,40 @@ const S={ // 與投票頁同一份資料（Tabelog 2026-12-08 查）
  konbini:{n:"便利商店",tb:"",score:"—",price:"約 ¥500–800",tier:"cheap",kind:"早餐",intro:"飯店附近隨便買，飯糰、三明治、熱咖啡，最省時間。",dish:"飯糰、炸雞塊",map:"大塚駅 コンビニ"},
  imahan:{n:"人形町今半 本店",tb:"A1302/A130204/13003059",score:"3.67",price:"午 ¥5,000–5,999",tier:"pricey",kind:"壽喜燒・1895 年創業",intro:"明治創業的黑毛和牛壽喜燒名店，官網公告 12/30 正常營業。一定要先訂（TableCheck 或 03-3666-7006）。",dish:"すき焼き（黑毛和牛壽喜燒）"},
  houmitei:{n:"芳味亭",tb:"A1302/A130204/13229229",score:"3.65",price:"午 ¥2,000–2,999",tier:"mid",kind:"洋食",intro:"人形町的老洋食店，燉牛肉和洋食便當是招牌。",dish:"ビーフシチュー（燉牛肉）、洋食弁当"},
- tamahide:{n:"鳥料理 玉ひで",tb:"A1302/A130204/13003073",score:"3.49",price:"午 ¥2,000–2,999",tier:"mid",kind:"親子丼・1760 年創業",intro:"親子丼的發源店，午餐只賣親子丼、要排隊，13:30 前排到才收。",dish:"元祖親子丼"}
+ tamahide:{n:"鳥料理 玉ひで",tb:"A1302/A130204/13003073",score:"3.49",price:"午 ¥2,000–2,999",tier:"mid",kind:"親子丼・1760 年創業",intro:"親子丼的發源店，午餐只賣親子丼、要排隊，13:30 前排到才收。",dish:"元祖親子丼"},
+ /* Day 1：飯店附近（Google 地圖 2026-12-08 查；步行時間從飯店算） */
+ conv_lawson3:{n:"ローソン 南大塚三丁目店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"便利商店・24 小時",intro:"離飯店最近，走 2 分（130 m）。南大塚3-32-6。",dish:"便當、飯糰、炸雞（からあげクン）",map:"ローソン 南大塚三丁目店"},
+ conv_lawsonS:{n:"ローソン 大塚駅南口店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"便利商店・24 小時",intro:"大塚站南口，走 4 分（300 m）。南大塚3-53-11。",dish:"便當、飯糰、甜點",map:"ローソン 大塚駅南口店"},
+ conv_famimaS:{n:"ファミリーマート 大塚駅南口店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"便利商店・24 小時",intro:"Google 評論說是大塚站附近最大間的便利商店，走 5 分（350 m）。南大塚2-45-8。",dish:"炸雞（ファミチキ）、便當、飯糰",map:"ファミリーマート 大塚駅南口店"},
+ super_delid:{n:"デリド アトレヴィ大塚店",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市（熟食強）・到 22:30",intro:"大塚站 atré vie B1，熟食區大。21:42 到大塚，出站順路買（Google 地圖顯示 22:30 關，以現場為準）。",dish:"熟食、便當、壽司盒",map:"デリド アトレヴィ大塚店"},
+ super_shimadaya:{n:"スーパーシマダヤ 大塚店",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市・到 23:15",intro:"走 3 分（240 m），南大塚3-47-8。Google 地圖顯示營業到 23:15，晚上到飯店後還來得及。",dish:"便當、生鮮、熟食",map:"スーパーシマダヤ 大塚店"},
+ super_maruetsu:{n:"マルエツ プチ 東池袋三丁目店",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市・24 小時",intro:"離飯店最近的 24 小時超市，走 10 分（700 m）。東池袋3-21-21。",dish:"便當、熟食（晚上常打折）",map:"マルエツ プチ 東池袋三丁目店"},
+ super_seiyu:{n:"サンシャイン西友",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市・24 小時",intro:"大型 24 小時超市，1F 食品、2F 日用品；走 13 分（900 m）。東池袋4-27-10。適合買零食、伴手禮。",dish:"便當、零食、日用品",map:"サンシャイン西友"},
+ /* Day 4：東京迪士尼海洋園內（價格是官網菜單 2026-12-08 顯示，會變） */
+ tds_casbah:{n:"カスバ・フードコート",tb:"",score:"—",price:"¥950–1,550",tier:"cheap",kind:"咖哩・櫃檯",intro:"阿拉伯海岸區的咖哩店，可用迪士尼 App 行動點餐（Mobile Order），不用排隊點。",dish:"スペシャルコンビカリーライス、ナン添え（雙拼咖哩配烤餅）¥1,550",map:"カスバ・フードコート 東京ディズニーシー",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/463/"},
+ tds_zambini:{n:"ザンビーニ・ブラザーズ・リストランテ",tb:"",score:"—",price:"¥1,200–2,050",tier:"cheap",kind:"義大利麵・櫃檯",intro:"地中海港灣區的義式餐廳，酒莊改建。可行動點餐。",dish:"ミートボール・スパゲッティ ¥1,200、スペシャルセット ¥2,050",map:"ザンビーニ・ブラザーズ・リストランテ",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/403/"},
+ tds_capecod:{n:"ケープコッド・クックオフ",tb:"",score:"—",price:"約 ¥1,490",tier:"cheap",kind:"漢堡・櫃檯",intro:"美國海濱區的漢堡店，可行動點餐。",dish:"ファーストプライズセット（漢堡套餐）¥1,490",map:"ケープコッド・クックオフ",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/446/"},
+ tds_nydeli:{n:"ニューヨーク・デリ",tb:"",score:"—",price:"¥950–1,530",tier:"cheap",kind:"三明治・櫃檯",intro:"美國海濱區的熟食店，座位區多。可行動點餐。",dish:"スペシャルセット ¥1,530（12/25 前限定）",map:"ニューヨーク・デリ 東京ディズニーシー",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/422/"},
+ tds_yucatan:{n:"ユカタン・ベースキャンプ・グリル",tb:"",score:"—",price:"約 ¥1,780",tier:"mid",kind:"烤雞・櫃檯",intro:"失落河三角洲區，靠近印第安納瓊斯。可行動點餐。",dish:"スペシャルセット ¥1,780",map:"ユカタン・ベースキャンプ・グリル",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/459/"},
+ tds_arendelle:{n:"アレンデール・ロイヤルバンケット",tb:"",score:"—",price:"約 ¥1,580–1,680",tier:"cheap",kind:"冰雪奇緣主題・只收行動點餐",intro:"夢幻泉鄉（Fantasy Springs）冰雪奇緣區的餐廳，只能用 App 行動點餐。進夢幻泉鄉的方式以官網為準。",dish:"ベリーホイップパンケーキ ¥1,580",map:"アレンデール・ロイヤルバンケット",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/409/"},
+ tds_volcania:{n:"ヴォルケイニア・レストラン",tb:"",score:"—",price:"¥980–2,380",tier:"cheap",kind:"中華・櫃檯",intro:"神秘島火山裡的中式餐廳，座位多。",dish:"ヴォルケイニアセット ¥2,380、海老ワンタン麺 ¥1,480",map:"ヴォルケイニア・レストラン",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/418/"},
+ tds_magellans:{n:"マゼランズ",tb:"",score:"—",price:"套餐 ¥8,000 起",tier:"pricey",kind:"西式套餐・要預約",intro:"地中海港灣區，大航海時代主題的高級餐廳；Priority Seating（可預約座位），想吃要先在官網訂。",dish:"コース「マゼラン」¥8,000、スペシャルコース ¥13,000",map:"マゼランズ 東京ディズニーシー",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/412/"},
+ tds_columbia:{n:"S.S.コロンビア・ダイニングルーム",tb:"",score:"—",price:"未查（官網菜單部分顯示 COMING SOON）",tier:"pricey",kind:"西式套餐・要預約",intro:"美國海濱區豪華客船裡的餐廳；Priority Seating，要先在官網訂。",dish:"套餐（以官網為準）",map:"S.S.コロンビア・ダイニングルーム",link:"https://www.tokyodisneyresort.jp/tds/restaurant/detail/425/"}
+
 };
 /* 照片：Wikimedia Commons 可自由使用的照片（2026-12-08 選）。k：shop＝該店實拍、chain＝同品牌其他分店、dish＝同類餐點示意（非該店） */
 const IMG={"kiraku":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Wantanmen.jpg/960px-Wantanmen.jpg","page":"https://commons.wikimedia.org/wiki/File:Wantanmen.jpg","lic":"CC BY-SA 3.0","by":"Hykw-a4","k":"dish"},"ponta":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tonkatsu_by_ayustety_in_Tokyo.jpg/960px-Tonkatsu_by_ayustety_in_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg","lic":"CC BY-SA 2.0","by":"ayustety from Tokyo, Japan","k":"dish"},"nakamuraya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%E6%96%B0%E5%AE%BF%E4%B8%AD%E6%9D%91%E5%B1%8B%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%89%E3%82%AB%E3%83%AA%E3%83%BC.jpg/960px-%E6%96%B0%E5%AE%BF%E4%B8%AD%E6%9D%91%E5%B1%8B%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%89%E3%82%AB%E3%83%AA%E3%83%BC.jpg","page":"https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%AE%BF%E4%B8%AD%E6%9D%91%E5%B1%8B%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%89%E3%82%AB%E3%83%AA%E3%83%BC.jpg","lic":"CC BY-SA 3.0","by":"ぱたごん","k":"shop"},"ichiran":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Ichiran_Ramen_normal_type.jpg/960px-Ichiran_Ramen_normal_type.jpg","page":"https://commons.wikimedia.org/wiki/File:Ichiran_Ramen_normal_type.jpg","lic":"CC BY-SA 3.0","by":"Nissy-KITAQ","k":"chain"},"matsuya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Kanda_Matsuya1.JPG/960px-Kanda_Matsuya1.JPG","page":"https://commons.wikimedia.org/wiki/File:Kanda_Matsuya1.JPG","lic":"CC BY-SA 4.0","by":"江戸村のとくぞう (Edomura no Tokuzo)","k":"shop"},"seiohtei":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Japanese_style_hamburg_steak_%284735910468%29.jpg/960px-Japanese_style_hamburg_steak_%284735910468%29.jpg","page":"https://commons.wikimedia.org/wiki/File:Japanese_style_hamburg_steak_(4735910468).jpg","lic":"CC BY-SA 2.0","by":"pelican from Tokyo, Japan","k":"dish"},"kubota":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Unaju_by_Kawatoyo_Honten.jpg/960px-Unaju_by_Kawatoyo_Honten.jpg","page":"https://commons.wikimedia.org/wiki/File:Unaju_by_Kawatoyo_Honten.jpg","lic":"CC BY-SA 4.0","by":"Miyuki Meinaka","k":"dish"},"araiya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Horumon_Kakarich%C5%8D.jpg/960px-Horumon_Kakarich%C5%8D.jpg","page":"https://commons.wikimedia.org/wiki/File:Horumon_Kakarich%C5%8D.jpg","lic":"CC BY-SA 4.0","by":"Tokumeigakarinoaoshima","k":"dish"},"midori":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sushi_at_Midori%2C_Shibuya.jpg/960px-Sushi_at_Midori%2C_Shibuya.jpg","page":"https://commons.wikimedia.org/wiki/File:Sushi_at_Midori,_Shibuya.jpg","lic":"CC0","by":"さえぼー","k":"shop"},"ushigoro":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Ichibo_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"daikokuya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Tempura_Daikokuya1.JPG/960px-Tempura_Daikokuya1.JPG","page":"https://commons.wikimedia.org/wiki/File:Tempura_Daikokuya1.JPG","lic":"CC BY-SA 4.0","by":"江戸村のとくぞう (Edomura no Tokuzo)","k":"shop"},"namiki":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Namiki_Yabusoba1.JPG/960px-Namiki_Yabusoba1.JPG","page":"https://commons.wikimedia.org/wiki/File:Namiki_Yabusoba1.JPG","lic":"CC BY-SA 4.0","by":"江戸村のとくぞう (Edomura no Tokuzo)","k":"shop"},"rokurinsha":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Rokurinsha_Tokyo_Tsukemen.jpg/960px-Rokurinsha_Tokyo_Tsukemen.jpg","page":"https://commons.wikimedia.org/wiki/File:Rokurinsha_Tokyo_Tsukemen.jpg","lic":"CC BY-SA 4.0","by":"Totti","k":"shop"},"hanamaru":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Sushi_Nemuro_Hanamaru_Tokei_Dai_%28184517515%29.jpeg/960px-Sushi_Nemuro_Hanamaru_Tokei_Dai_%28184517515%29.jpeg","page":"https://commons.wikimedia.org/wiki/File:Sushi_Nemuro_Hanamaru_Tokei_Dai_(184517515).jpeg","lic":"CC BY 3.0","by":"Sorah Fukumori","k":"chain"},"taimeiken":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Omurice_by_Taimeiken.jpg/960px-Omurice_by_Taimeiken.jpg","page":"https://commons.wikimedia.org/wiki/File:Omurice_by_Taimeiken.jpg","lic":"CC BY 2.0","by":"Kanesue","k":"chain"},"unana":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Unagi1.jpg/960px-Unagi1.jpg","page":"https://commons.wikimedia.org/wiki/File:Unagi1.jpg","lic":"CC BY 2.0","by":"Naotake Murayama","k":"dish"},"hatsuogawa":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Unaju_of_%22Obana%22%2C_Unagi_restaurant_in_Minamisenju_-_Dec_22%2C_2013.jpg/960px-Unaju_of_%22Obana%22%2C_Unagi_restaurant_in_Minamisenju_-_Dec_22%2C_2013.jpg","page":"https://commons.wikimedia.org/wiki/File:Unaju_of_%22Obana%22,_Unagi_restaurant_in_Minamisenju_-_Dec_22,_2013.jpg","lic":"CC BY 2.0","by":"City Foodsters","k":"dish"},"yashima":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Unaju_at_Unagi-Naruse.jpg/960px-Unaju_at_Unagi-Naruse.jpg","page":"https://commons.wikimedia.org/wiki/File:Unaju_at_Unagi-Naruse.jpg","lic":"CC0","by":"妖精書士","k":"dish"},"hontosaya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"fujiyoshi":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Tatebara_beef_slices_grilling_at_a_yakiniku_restaurant_in_Shinjuku%2C_Tokyo.jpg/960px-Tatebara_beef_slices_grilling_at_a_yakiniku_restaurant_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tatebara_beef_slices_grilling_at_a_yakiniku_restaurant_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"konbini":{"img":"https://upload.wikimedia.org/wikipedia/commons/3/37/Onigiri_Bought_at_a_Convenience_Store.jpg","page":"https://commons.wikimedia.org/wiki/File:Onigiri_Bought_at_a_Convenience_Store.jpg","lic":"CC BY-SA 2.5","by":"user:Amagase","k":"dish"},"mcd":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/McD-Saus-Egg-McMuffin.jpg/960px-McD-Saus-Egg-McMuffin.jpg","page":"https://commons.wikimedia.org/wiki/File:McD-Saus-Egg-McMuffin.jpg","lic":"Public domain","by":"Evan-Amos","k":"dish"},"imahan":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Ningyocho_imahan_head_store_2014.jpg/960px-Ningyocho_imahan_head_store_2014.jpg","page":"https://commons.wikimedia.org/wiki/File:Ningyocho_imahan_head_store_2014.jpg","lic":"CC BY-SA 4.0","by":"Kentin","k":"shop"},"aoba":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Chuka_soba_aoba_nakano_head_store_2015.jpg/960px-Chuka_soba_aoba_nakano_head_store_2015.jpg","page":"https://commons.wikimedia.org/wiki/File:Chuka_soba_aoba_nakano_head_store_2015.jpg","lic":"CC BY-SA 4.0","by":"Kentin","k":"shop"},"mutekiya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%E7%84%A1%E6%95%B5%E5%AE%B6%E6%8B%89%E9%BA%B5_%2816202542752%29.jpg/960px-%E7%84%A1%E6%95%B5%E5%AE%B6%E6%8B%89%E9%BA%B5_%2816202542752%29.jpg","page":"https://commons.wikimedia.org/wiki/File:%E7%84%A1%E6%95%B5%E5%AE%B6%E6%8B%89%E9%BA%B5_(16202542752).jpg","lic":"CC BY-SA 2.0","by":"Wei-Te Wong from Taipei City, Taiwan, Republic of China","k":"chain"},"tachizushi":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tachigui-Sakurazushi_Ikebukuro_Tokyo_15.jpg/960px-Tachigui-Sakurazushi_Ikebukuro_Tokyo_15.jpg","page":"https://commons.wikimedia.org/wiki/File:Tachigui-Sakurazushi_Ikebukuro_Tokyo_15.jpg","lic":"CC BY 4.0","by":"RuinDig/Yuki Uchida","k":"dish"},"houmitei":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Houmitei---Tokyo---2025-12-12.jpg/960px-Houmitei---Tokyo---2025-12-12.jpg","page":"https://commons.wikimedia.org/wiki/File:Houmitei---Tokyo---2025-12-12.jpg","lic":"CC BY 4.0","by":"RuinDig/Yuki Uchida","k":"shop"},"mikata":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Sankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Sankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"kogumaya":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tomosankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Tomosankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tomosankaku_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"sanpoen":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Tatebara_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Tatebara_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg","page":"https://commons.wikimedia.org/wiki/File:Tatebara_beef_cut_on_a_yakiniku_grill_in_Shinjuku,_Tokyo.jpg","lic":"CC0","by":"Syced","k":"dish"},"tamahide":{"img":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tamahide_ningyocho_tokyo_2014.jpg/960px-Tamahide_ningyocho_tokyo_2014.jpg","page":"https://commons.wikimedia.org/wiki/File:Tamahide_ningyocho_tokyo_2014.jpg","lic":"CC BY-SA 4.0","by":"Kentin","k":"shop"}};
 const IMGK={shop:'該店實拍',chain:'同品牌其他分店',dish:'示意照，非該店'};
+IMG.conv=IMG.konbini;
 const imgOf=k=>IMG[k]||IMG[k.replace(/_.*$/,'')]||null;
 const MEALS={
+ 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['super_delid','conv_lawson3','super_shimadaya','conv_lawsonS','conv_famimaS','super_maruetsu','super_seiyu'],def:'conv_lawson3'}],
  2:[{id:'d2l',label:'午餐',where:'新宿（京王百貨店我英快閃店附近）',opts:['ichiran_shinjuku','nakamuraya','seiohtei','ushigoro']},
     {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','midori','araiya'],def:'kiraku'}],
  3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','kubota'],def:'matsuya'},
     {id:'d3d',label:'晚餐',where:'上野・御徒町（阿美橫町逛完）',opts:['taimeiken','ichiran_ueno','yashima','fujiyoshi','ponta'],def:'ponta'}],
+ 4:[{id:'d4l',label:'午餐',where:'東京迪士尼海洋園內（可用 App 行動點餐）',opts:['tds_casbah','tds_zambini','tds_capecod','tds_nydeli','tds_yucatan','tds_arendelle']},
+    {id:'d4d',label:'晚餐',where:'東京迪士尼海洋園內（21:10 搭巴士離開前）',opts:['tds_volcania','tds_casbah','tds_zambini','tds_magellans','tds_columbia']}],
  5:[{id:'d5l',label:'午餐',where:'淺草（淺草寺逛完）',opts:['namiki','unana','daikokuya','hatsuogawa','ichiran_asakusa','hontosaya'],def:'namiki'},
     {id:'d5d',label:'晚餐',where:'東京車站（動漫人物街逛完）',opts:['rokurinsha','hanamaru_oazo','hanamaru_kitte','mikata'],def:'rokurinsha'}],
  6:[{id:'d6l',label:'午餐',where:'池袋',opts:['mutekiya','ichiran_ikebukuro','kogumaya'],def:'mutekiya'},
@@ -690,7 +741,7 @@ const MEALS={
  7:[{id:'d7b',label:'早餐',where:'飯店旁大塚站',opts:['mcd','konbini']},
     {id:'d7l',label:'午餐',where:'人形町（14:06 前回飯店拿行李）',opts:['imahan','houmitei','tamahide'],def:'imahan'}]
 };
-const EATNOTE={1:'到飯店 21 點多，晚餐吃便利商店。',4:'整天在迪士尼海洋，午晚餐在園內吃。'};
+const EATNOTE={};
 const TIER={cheap:['平價','cheap'],mid:['中價',''],pricey:['價位較高','pricey']};
 const RKEY={kiraku:'kiraku',matsuya:'matsuya',ponta:'ponta',namiki:'namiki',rokurinsha:'rokurinsha',mutekiya:'mutekiya',aoba:'aoba',imahan:'imahan'}; // 有訂位資訊的店
 let picks={};try{picks=JSON.parse(localStorage.getItem('tokyo-eat-picks')||'{}')||{}}catch(e){picks={}}
@@ -896,9 +947,37 @@ $('#eatpanel').addEventListener('click',e=>{const b=e.target.closest('.epick');i
   try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(picks))}catch(err){}
   renderEat();renderDay()});
 
-/* ---------- page switch（#book 直接開訂房頁、#eat 開選餐廳） ---------- */
+/* ---------- 記事本（存在 localStorage） ---------- */
+const NKEY='tokyo-notes-v1';
+let notes=[];try{notes=JSON.parse(localStorage.getItem(NKEY)||'[]');if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
+if(!notes.length)notes=[{id:'n'+Date.now(),t:'想買的東西',b:'',u:Date.now()}];
+let nTimer=null;
+function saveNotes(){try{localStorage.setItem(NKEY,JSON.stringify(notes));$('#notestatus').textContent='已存在這台裝置'}catch(e){$('#notestatus').textContent='這個瀏覽器不能存（可能是無痕模式），關掉頁面會不見'}}
+const fmtT=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function renderNotes(){
+  $('#notelist').innerHTML=notes.length?notes.map(n=>`<article class="nitem" data-id="${esc(n.id)}"><input type="text" class="nt" value="${esc(n.t)}" placeholder="標題" aria-label="標題"><textarea class="nb" placeholder="寫點什麼…" aria-label="內容">${esc(n.b)}</textarea><div class="nfoot"><span class="nu">更新 ${fmtT(n.u)}</span><button type="button" class="ndel">刪除</button></div></article>`).join(''):'<p class="notes-empty">還沒有記事，按「＋ 新增一則」。</p>';
+}
+$('#notelist').addEventListener('input',e=>{
+  const it=e.target.closest('.nitem');if(!it)return;const n=notes.find(x=>x.id===it.dataset.id);if(!n)return;
+  if(e.target.classList.contains('nt'))n.t=e.target.value;else if(e.target.classList.contains('nb'))n.b=e.target.value;else return;
+  n.u=Date.now();it.querySelector('.nu').textContent='更新 '+fmtT(n.u);
+  clearTimeout(nTimer);nTimer=setTimeout(saveNotes,400);
+});
+$('#notelist').addEventListener('click',e=>{
+  const b=e.target.closest('.ndel');if(!b)return;
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='再按一次刪除';setTimeout(()=>{b.classList.remove('arm');b.textContent='刪除'},3000);return}
+  const id=b.closest('.nitem').dataset.id;notes=notes.filter(x=>x.id!==id);saveNotes();renderNotes();
+});
+$('#noteadd').addEventListener('click',()=>{notes.unshift({id:'n'+Date.now(),t:'',b:'',u:Date.now()});saveNotes();renderNotes();const f=$('#notelist .nt');if(f)f.focus()});
+$('#notecopy').addEventListener('click',async()=>{
+  const txt=notes.map(n=>'【'+(n.t||'無標題')+'】\n'+n.b).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);$('#notestatus').textContent='已複製 '+notes.length+' 則'}catch(e){$('#notestatus').textContent='不能自動複製，請手動選取文字'}
+});
+renderNotes();
+
+/* ---------- page switch（#book 直接開訂房頁、#eat 開選餐廳、#notes 開記事本） ---------- */
 function showPage(p,scroll){
-  ['trip','book','eat'].forEach(x=>{$('#page-'+x).hidden=p!==x});
+  ['trip','book','eat','notes'].forEach(x=>{$('#page-'+x).hidden=p!==x});
   document.querySelectorAll('.pg').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===p)));
   if(p==='eat')renderEat();
   if(scroll)(p==='trip'?$('#top'):$('#page-'+p)).scrollIntoView({behavior:'smooth'});
@@ -911,7 +990,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(a&&$('#page-trip').hidden&&a.getAttribute('href')!=='#top'){showPage('trip');history.replaceState(null,'','#')}
 });
-showPage(location.hash==='#book'?'book':location.hash==='#eat'?'eat':'trip');
+showPage(location.hash==='#book'?'book':location.hash==='#eat'?'eat':location.hash==='#notes'?'notes':'trip');
 
 /* ---------- transit ---------- */
 const T=[
