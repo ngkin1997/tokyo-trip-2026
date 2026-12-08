@@ -702,9 +702,9 @@ const S={ // 與投票頁同一份資料（Tabelog 2026-12-08 查）
  houmitei:{n:"芳味亭",tb:"A1302/A130204/13229229",score:"3.65",price:"午 ¥2,000–2,999",tier:"mid",kind:"洋食",intro:"人形町的老洋食店，燉牛肉和洋食便當是招牌。",dish:"ビーフシチュー（燉牛肉）、洋食弁当"},
  tamahide:{n:"鳥料理 玉ひで",tb:"A1302/A130204/13003073",score:"3.49",price:"午 ¥2,000–2,999",tier:"mid",kind:"親子丼・1760 年創業",intro:"親子丼的發源店，午餐只賣親子丼、要排隊，13:30 前排到才收。",dish:"元祖親子丼"},
  /* Day 1：飯店附近（Google 地圖 2026-12-08 查；步行時間從飯店算） */
- conv_lawson3:{n:"ローソン 南大塚三丁目店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"便利商店・24 小時",intro:"離飯店最近，走 2 分（130 m）。南大塚3-32-6。",dish:"便當、飯糰、炸雞（からあげクン）",map:"ローソン 南大塚三丁目店"},
- conv_lawsonS:{n:"ローソン 大塚駅南口店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"便利商店・24 小時",intro:"大塚站南口，走 4 分（300 m）。南大塚3-53-11。",dish:"便當、飯糰、甜點",map:"ローソン 大塚駅南口店"},
- conv_famimaS:{n:"ファミリーマート 大塚駅南口店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"便利商店・24 小時",intro:"Google 評論說是大塚站附近最大間的便利商店，走 5 分（350 m）。南大塚2-45-8。",dish:"炸雞（ファミチキ）、便當、飯糰",map:"ファミリーマート 大塚駅南口店"},
+ conv_lawson3:{n:"ローソン 南大塚三丁目店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"Lawson・24 小時",intro:"離飯店最近的 Lawson，走 2 分（130 m）。南大塚3-32-6。",dish:"便當、飯糰、炸雞（からあげクン）",map:"ローソン 南大塚三丁目店"},
+ conv_seven:{n:"セブン-イレブン 東池袋２丁目北店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"7-Eleven・24 小時",intro:"離飯店最近的 7-Eleven，走 2 分（140 m）。東池袋2-14-7。",dish:"便當、飯糰、7-Eleven 甜點",map:"セブン-イレブン 東池袋２丁目北店"},
+ conv_famima:{n:"ファミリーマート 大塚空蝉橋店",tb:"",score:"—",price:"約 ¥500–1,000",tier:"cheap",kind:"全家・24 小時",intro:"離飯店最近的便利商店，走 1 分（86 m）。南大塚3-30-6。",dish:"炸雞（ファミチキ）、便當、飯糰",map:"ファミリーマート 大塚空蝉橋店"},
  super_delid:{n:"デリド アトレヴィ大塚店",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市（熟食強）・到 22:30",intro:"大塚站 atré vie B1，熟食區大。21:42 到大塚，出站順路買（Google 地圖顯示 22:30 關，以現場為準）。",dish:"熟食、便當、壽司盒",map:"デリド アトレヴィ大塚店"},
  super_shimadaya:{n:"スーパーシマダヤ 大塚店",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市・到 23:15",intro:"走 3 分（240 m），南大塚3-47-8。Google 地圖顯示營業到 23:15，晚上到飯店後還來得及。",dish:"便當、生鮮、熟食",map:"スーパーシマダヤ 大塚店"},
  super_maruetsu:{n:"マルエツ プチ 東池袋三丁目店",tb:"",score:"—",price:"約 ¥500–1,500",tier:"cheap",kind:"超市・24 小時",intro:"離飯店最近的 24 小時超市，走 10 分（700 m）。東池袋3-21-21。",dish:"便當、熟食（晚上常打折）",map:"マルエツ プチ 東池袋三丁目店"},
@@ -727,7 +727,7 @@ const IMGK={shop:'該店實拍',chain:'同品牌其他分店',dish:'示意照，
 IMG.conv=IMG.konbini;
 const imgOf=k=>IMG[k]||IMG[k.replace(/_.*$/,'')]||null;
 const MEALS={
- 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['super_delid','conv_lawson3','super_shimadaya','conv_lawsonS','conv_famimaS','super_maruetsu','super_seiyu'],def:'conv_lawson3'}],
+ 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['conv_famima','conv_seven','conv_lawson3','super_delid','super_shimadaya','super_maruetsu','super_seiyu'],def:'conv_famima'}],
  2:[{id:'d2l',label:'午餐',where:'新宿（京王百貨店我英快閃店附近）',opts:['ichiran_shinjuku','nakamuraya','seiohtei','ushigoro']},
     {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','midori','araiya'],def:'kiraku'}],
  3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','kubota'],def:'matsuya'},
