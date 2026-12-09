@@ -332,7 +332,26 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .tleg .td{grid-column:2/-1;font-size:.86rem;line-height:1.5}
 .tleg .td .note{display:block;margin-top:2px}
 .tleg .td a{font-size:.8rem;font-weight:700}
-@media (max-width:560px){.tleg{grid-template-columns:auto minmax(0,1fr)}.tleg .tf{grid-column:2;text-align:left}}
+.tleg .stops{grid-column:2/-1;display:grid;gap:4px;padding:8px 10px;border-radius:12px;background:var(--surface-2)}
+.tleg .st{display:flex;gap:8px;align-items:flex-start;font-size:1rem;line-height:1.5}
+.tleg .st i{font-style:normal;flex:none}
+.tleg .st b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;font-size:.82rem;color:#fff;background:#16a34a}
+.tleg .st.dn b{background:#dc2626}
+/* 交通文字放大 */
+.tleg .tt{font-size:1.15rem}
+.tleg .tt small{font-size:.9rem}
+.tleg .tf{font-size:1.2rem}
+.tleg .tf small{font-size:.8rem}
+.tleg .tn{width:32px;height:32px;font-size:1rem}
+.tleg .chip{font-size:.92rem;padding:4px 11px 4px 6px}
+.tleg .chip i{width:24px;height:24px;font-size:.9rem}
+.tleg .td{font-size:.98rem}
+.tleg .td a{font-size:.9rem}
+.ttabs button b{font-size:.98rem}
+.ttabs button span{font-size:.82rem}
+.tdays .tsum{font-size:1rem}
+.tlegend{font-size:.9rem}
+@media (max-width:560px){.tleg{grid-template-columns:auto minmax(0,1fr)}.tleg .tf{grid-column:2;text-align:left}.tleg .stops{grid-column:1/-1}}
 
 /* 天氣圖示 */
 .wxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0}
@@ -1734,6 +1753,7 @@ const T=[
 /* 交通：一天一頁，資料共用 LEGS（行程頁同一份） */
 const LICON={walk:'🚶',skyliner:'🚄',yamanote:'🚆',saikyo:'🚆',keiyo:'🚆',tobu:'🚆',ginza:'🚇',asakusa:'🚇',hibiya:'🚇',hanzomon:'🚇',marunouchi:'🚇',tozai:'🚇',toden:'🚋',bus:'🚌',resort:'🚝'};
 let tD=1;
+const STOPS={"1-0":["成田機場第 2・3 航廈站（京成線，B1）搭 Skyliner 往日暮里","日暮里轉 JR 山手線（往池袋方向）→ JR 大塚站南口，走 4 分到飯店"],"2-0":["飯店走到 JR 大塚站南口，搭山手線往池袋・新宿方向","JR 新宿站西口 → 京王百貨店（和西口相連）"],"2-1":["JR 新宿站搭埼京線往澀谷・大崎方向","JR 澀谷站 → 走到澀谷十字路口、澀谷 PARCO"],"2-2":["SHIBUYA SKY（澀谷 Scramble Square 頂樓）下樓出發","走到道玄坂的中華麺店 喜楽"],"2-3":["走回 JR 澀谷站，搭山手線往新宿・池袋方向","JR 大塚站南口 → 走回飯店"],"3-0":["飯店走到 JR 大塚站南口，搭山手線往上野・東京方向","JR 秋葉原站電氣街口 → Animate 秋葉原"],"3-1":["Animate 秋葉原出發","走到神田須田町的神田まつや"],"3-2":["神田まつや出發","走回秋葉原電器街一帶（駿河屋、扭蛋會館）→ 友都八喜 Akiba"],"3-3":["地鐵日比谷線秋葉原站，搭往上野方向","上野站 → 走到阿美橫町"],"3-4":["阿美橫町出發","走到上野的ぽん多本家"],"3-5":["JR 御徒町站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"4-0":["飯店走到 JR 大塚站，搭山手線往上野・東京方向（2 號月台）","東京站轉 JR 京葉線 → 舞濱站 → 走到度假區總站轉迪士尼度假區線 → 東京迪士尼海洋站"],"4-1":["東京迪士尼海洋的巴士站，搭往新宿的巴士","新宿 BUSTA → JR 新宿站搭山手線往池袋方向 → JR 大塚站南口"],"5-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵銀座線往淺草","銀座線淺草站 → 走到雷門"],"5-1":["雷門出發","走到雷門附近的並木藪蕎麦"],"5-2":["東武淺草站搭東武晴空塔線","東京晴空塔站 → 直通晴空塔 Solamachi"],"5-3":["押上站搭地鐵半藏門線","走地下道到東京站八重洲口・東京車站一番街（東京動漫人物街在 B1）"],"5-4":["JR 東京站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"6-0":["都電荒川線「大塚站前」站（JR 大塚站南口前），往早稻田方向","東池袋四丁目站 → 走到池袋太陽城"],"6-1":["太陽城附近的公車站搭公車","池袋站東口一帶 → 池袋 PARCO"],"6-2":["JR 池袋站搭山手線往新宿方向 → 高田馬場轉地鐵東西線往中野","中野站北口 → 直走中野太陽商店街到中野百老匯"],"6-3":["中野站搭地鐵東西線 → 高田馬場轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"7-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵日比谷線","人形町站 → 走到人形町今半 本店"],"7-1":["地鐵日比谷線人形町站，搭往上野方向 → 上野站轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"7-2":["飯店走到 JR 大塚站，搭山手線往上野方向 → 日暮里站轉京成 Skyliner","成田機場第 2・3 航廈站 → 第 2 航廈出境大廳"]};
 /* 每段交通時間：優先用「全程 N 分」，否則用出發到最後一個時刻，再不然抓「N 分」 */
 function legMin(l){const s=l[5];let m=s.match(/全程約?\s*(\d+)\s*分/);if(m)return +m[1];
   const ts=[...s.matchAll(/(\d{1,2}):(\d{2})/g)].map(x=>+x[1]*60+ +x[2]);const dep=/^\d{1,2}:\d{2}$/.test(l[4])?+l[4].slice(0,-3)*60+ +l[4].slice(-2):null;
@@ -1749,6 +1769,7 @@ function renderTransit(){
    L.map((l,i)=>{const a=PL[l[0]],b=PL[l[1]];
     const chips=l[3].map(k=>{const ln=LN[k]||[k,'--l-walk'];return `<span class="chip${k==='walk'?' walk':''}" style="--lc:var(${ln[1]})"><i>${LICON[k]||'🚆'}</i>${esc(ln[0])}</span>`}).join('<span class="arr">›</span>');
     return `<article class="tleg"><div class="tn">${i+1}</div><div class="tt">${esc(a.n)} → ${esc(b.n)}<small>出發 ${esc(l[4])}</small></div><div class="tf">${fmtMin(legMin(l))}<small>交通時間</small></div>
+     <div class="stops"><div class="st up"><i>🟢</i><span><b>出發</b>${esc((STOPS[tD+'-'+i]||[])[0]||a.n)}</span></div><div class="st dn"><i>📍</i><span><b>抵達</b>${esc((STOPS[tD+'-'+i]||[])[1]||b.n)}</span></div></div>
      <div class="chips">${chips}</div>
      <div class="td">${esc(l[5])}${l[8]?`<span class="note">${esc(l[8])}</span>`:''}<a href="${openUrl(a.q,b.q,l[2],d.date,l[4])}" target="_blank" rel="noopener">${l[2]==='w'?'Google 地圖步行路線 ↗':'Google 地圖查這段 ↗'}</a></div></article>`}).join('');
 }
