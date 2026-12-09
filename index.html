@@ -1734,6 +1734,11 @@ const T=[
 /* 交通：一天一頁，資料共用 LEGS（行程頁同一份） */
 const LICON={walk:'🚶',skyliner:'🚄',yamanote:'🚆',saikyo:'🚆',keiyo:'🚆',tobu:'🚆',ginza:'🚇',asakusa:'🚇',hibiya:'🚇',hanzomon:'🚇',marunouchi:'🚇',tozai:'🚇',toden:'🚋',bus:'🚌',resort:'🚝'};
 let tD=1;
+/* 每段交通時間：優先用「全程 N 分」，否則用出發到最後一個時刻，再不然抓「N 分」 */
+function legMin(l){const s=l[5];let m=s.match(/全程約?\s*(\d+)\s*分/);if(m)return +m[1];
+  const ts=[...s.matchAll(/(\d{1,2}):(\d{2})/g)].map(x=>+x[1]*60+ +x[2]);const dep=/^\d{1,2}:\d{2}$/.test(l[4])?+l[4].slice(0,-3)*60+ +l[4].slice(-2):null;
+  if(ts.length>=2&&dep!==null)return ts[ts.length-1]-dep;m=s.match(/(\d+)\s*分/);return m?+m[1]:null}
+const fmtMin=n=>n==null?'看地圖':(n>=60?Math.floor(n/60)+' 小時'+(n%60?' '+n%60+' 分':''):n+' 分');
 function renderTransit(){
   const tabs=$('#ttabs'),box=$('#transitdays');if(!tabs||!box)return;
   tabs.innerHTML=DAYS.map(d=>`<button type="button" role="tab" aria-selected="${d.n===tD}" data-n="${d.n}"><b>Day ${d.n} · ${d.date}（${d.wd}）</b><span>${LEGS[d.n].length} 段・${esc(d.title.split('：')[0].slice(0,14))}</span></button>`).join('');
@@ -1743,7 +1748,7 @@ function renderTransit(){
   box.innerHTML=`<div class="tsum"><span><b>${L.length}</b> 段移動</span><span>搭車 <b>${rides}</b> 次</span><span>交通費 <b>¥${fare.toLocaleString()}${unk?'+':''}</b>／人</span></div>`+
    L.map((l,i)=>{const a=PL[l[0]],b=PL[l[1]];
     const chips=l[3].map(k=>{const ln=LN[k]||[k,'--l-walk'];return `<span class="chip${k==='walk'?' walk':''}" style="--lc:var(${ln[1]})"><i>${LICON[k]||'🚆'}</i>${esc(ln[0])}</span>`}).join('<span class="arr">›</span>');
-    return `<article class="tleg"><div class="tn">${i+1}</div><div class="tt">${esc(a.n)} → ${esc(b.n)}<small>出發 ${esc(l[4])}</small></div><div class="tf">${esc(l[7])}<small>單程／人</small></div>
+    return `<article class="tleg"><div class="tn">${i+1}</div><div class="tt">${esc(a.n)} → ${esc(b.n)}<small>出發 ${esc(l[4])}</small></div><div class="tf">${fmtMin(legMin(l))}<small>交通時間</small></div>
      <div class="chips">${chips}</div>
      <div class="td">${esc(l[5])}${l[8]?`<span class="note">${esc(l[8])}</span>`:''}<a href="${openUrl(a.q,b.q,l[2],d.date,l[4])}" target="_blank" rel="noopener">${l[2]==='w'?'Google 地圖步行路線 ↗':'Google 地圖查這段 ↗'}</a></div></article>`}).join('');
 }
