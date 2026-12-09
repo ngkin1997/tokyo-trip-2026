@@ -364,7 +364,20 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .wxlist li>i{font-style:normal;font-size:1.3rem;line-height:1.3;flex:none}
 
 /* 不吵架合約 */
-.pact{max-width:760px;padding:22px}
+#pact{text-align:center}
+.pact-head{display:grid;justify-items:center;gap:4px;margin-bottom:16px}
+.pact-emoji{font-size:2.6rem;line-height:1;display:flex;gap:10px;align-items:center}
+.pact-emoji span{font-size:1.6rem;animation:floaty 2.6s ease-in-out infinite alternate}
+.pact-sub{color:var(--muted);font-weight:700}
+@keyframes floaty{to{transform:translateY(-6px)}}
+.pact{max-width:760px;padding:26px 22px;margin:0 auto;position:relative;overflow:hidden;text-align:left}
+.pact>p:not(.pact-penalty):not(.pact-love){text-align:center}
+.pact .votebar{justify-content:center}
+.pact-hearts{position:absolute;inset:0;pointer-events:none;opacity:.18}
+.pact-hearts i{position:absolute;font-style:normal;font-size:2.2rem}
+.pact-hearts i:nth-child(1){left:4%;top:6%}.pact-hearts i:nth-child(2){right:5%;top:10%;font-size:1.6rem}.pact-hearts i:nth-child(3){left:3%;bottom:18%;font-size:1.8rem}.pact-hearts i:nth-child(4){right:4%;bottom:8%}.pact-hearts i:nth-child(5){left:48%;top:2%;font-size:1.4rem}
+.pact-list li .pi{font-size:1.25rem;line-height:1.2;flex:none}
+@media (prefers-reduced-motion: reduce){.pact-emoji span{animation:none}}
 .pact-parties{font-size:1.05rem;margin-bottom:6px}
 .pact-list{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
 .pact-list li label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;line-height:1.55}
@@ -372,7 +385,7 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .pact-list li.on label{border-color:var(--xmas-red);background:color-mix(in srgb,var(--xmas-red) 10%,var(--surface))}
 .pact-list li.new label::after{content:"新增";margin-left:auto;flex:none;font-size:.72rem;font-weight:700;color:#fff;background:var(--xmas-red);border-radius:999px;padding:1px 8px;height:fit-content}
 .pact-penalty{text-align:center;margin:16px 0;line-height:1.7}
-.pact-sign{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border-radius:14px;border:1px dashed var(--line)}
+.pact-sign{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px;border-radius:14px;border:1px dashed var(--line)}
 .pact-sign input{flex:1 1 220px;font:inherit;font-size:1.2rem;font-family:var(--font-display);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .pact-sign .cta[disabled]{opacity:.45;cursor:not-allowed}
 .pact-who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -381,7 +394,9 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .pact-who .ok{border-color:var(--xmas-red)}
 .pact-who .sig{font-family:var(--font-display);font-size:1.15rem}
 .pact-done{grid-column:1/-1;font-weight:800;font-size:1.1rem}
-.pact-love{text-align:center;margin-top:16px;font-weight:700}
+.pact-love{text-align:center;margin-top:16px;font-weight:700;font-size:1.05rem}
+.pact-love::before{content:"💑 "}
+.pact-love::after{content:" 💑"}
 
 /* 每天的照片 */
 .day .dayph{margin:0;line-height:0;background:#111;display:grid;grid-template-columns:1fr}
@@ -1156,16 +1171,21 @@ footer{margin-top:40px;padding-bottom:48px}
 
   <div id="page-pact" hidden>
   <section id="pact">
-    <div class="eyebrow">合約</div>
-    <h2>💞 情侶出國旅遊不吵架合約</h2>
+    <div class="pact-head">
+      <div class="pact-emoji" aria-hidden="true">💑<span>✈️</span>🗼<span>💕</span></div>
+      <div class="eyebrow">合約</div>
+      <h2>💞 情侶出國旅遊不吵架合約 💞</h2>
+      <p class="pact-sub">Kin 💙 Ming・東京冬日七天</p>
+    </div>
     <div class="pact card">
-      <p class="pact-parties"><b>合約雙方：</b>甲方 <b>Kin</b>　乙方 <b>Ming</b></p>
+      <div class="pact-hearts" aria-hidden="true"><i>💗</i><i>💕</i><i>💖</i><i>💞</i><i>💓</i></div>
+      <p class="pact-parties"><b>合約雙方：</b>甲方 <b>🧑 Kin</b>　🤝　乙方 <b>🧑 Ming</b></p>
       <p>確保本次出國旅遊的美好回憶，甲乙雙方達成以下約定，以維護旅遊期間的和諧。</p>
       <div class="votebar" style="margin-top:12px"><span class="vlabel">你是誰</span><div class="vwho" id="pactwho" role="group" aria-label="選擇簽約的人"><button type="button" data-who="Kin" aria-pressed="false">Kin</button><button type="button" data-who="Ming" aria-pressed="false">Ming</button></div></div>
       <ol class="pact-list" id="pactlist"></ol>
       <p class="pact-penalty">本合約經雙方認可並自願遵守，違者需負責負擔事發當下後<br><b>「兩天」「行程裡的所有花費」</b>，以示誠意。</p>
       <div class="pact-sign">
-        <label for="pactsign"><b>簽名</b>（打字就好）</label>
+        <label for="pactsign"><b>✍️ 簽名</b>（打字就好）</label>
         <input type="text" id="pactsign" maxlength="40" placeholder="在這裡打上你的名字" autocomplete="off">
         <button type="button" class="cta primary" id="pactbtn" disabled>簽署 ✍️</button>
         <span class="note" id="pactstatus" role="status"></span>
@@ -1752,6 +1772,7 @@ renderNotes();
 /* ---------- 情侶不吵架合約：每條都要勾、打字簽名，存在 Google 試算表 pact 工作表 ---------- */
 const PACTI=["旅遊的目的是放鬆、享受與增進感情，雙方以愉快的心情面對旅程中的一切。","若遇突發狀況（如迷路、航班延誤、行李遺失等），雙方應冷靜應對，一起解決問題，不得相互責怪。","發現對方負面情緒快要上來時，須立刻提醒對方冷靜，避免影響旅遊心情。","每天至少要去一次日本超商買東東！","不可以餓肚子！餓了就吃、想吃就吃，旅遊就是要開心享受當地美食。","若對方想吃某樣食物，盡量配合，除非特殊情況（如食物過敏、腸胃不適）。","不開心要馬上解決！旅途中若有不愉快，應立即道歉和好，不冷戰。","難得出國旅遊，應隨時幫對方拍照紀錄美好時刻！","櫻花季雖然人很多，但來都來了！就要拍到雙方都有滿意的照片（有就好），除非遇到不可控因素（如下雨、時程延誤）否則不能拍到生氣。","在人多的地方，雙方須緊牽著手，以免在人潮中走丟！","行李較重的時候由男方來拿，女方負責給讚～","旅行結束後，應感謝彼此的陪伴，無論過程如何，都珍惜這次共同的回憶。"];
 const PACT_NEW=10;
+const PACTICON=["🥰","🧭","🫂","🏪","🍜","🍣","🤝","📸","🌸","👫","🧳","💖"];
 const PKEY='tokyo-pact-v1';
 let pact={},pOK=null;
 try{pact=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){pact={}}
@@ -1765,7 +1786,7 @@ function renderPact(){
   const mine=who&&pact[who];
   if(mine&&!pChecked.size&&mine.checked)mine.checked.split(',').filter(Boolean).forEach(n=>pChecked.add(+n));
   if(mine&&!$('#pactsign').value)$('#pactsign').value=mine.sign||'';
-  $('#pactlist').innerHTML=PACTI.map((t,i)=>`<li class="${pChecked.has(i+1)?'on':''}${i===PACT_NEW?' new':''}"><label><input type="checkbox" data-i="${i+1}"${pChecked.has(i+1)?' checked':''}${who?'':' disabled'}><span>${esc(t)}</span></label></li>`).join('');
+  $('#pactlist').innerHTML=PACTI.map((t,i)=>`<li class="${pChecked.has(i+1)?'on':''}${i===PACT_NEW?' new':''}"><label><input type="checkbox" data-i="${i+1}"${pChecked.has(i+1)?' checked':''}${who?'':' disabled'}><span class="pi" aria-hidden="true">${PACTICON[i]||"💕"}</span><span>${esc(t)}</span></label></li>`).join('');
   $('#pactsign').disabled=!who;
   $('#pactbtn').disabled=!pactReady();
   const fmt=ms=>{if(!ms)return '';const d=new Date(ms);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
