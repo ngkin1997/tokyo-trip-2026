@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>東京冬日七天</title>
+<title>Kin 與 Ming 的情侶東京冬日七天~</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
 /* Aurora travel landing: a night-sky aurora hero with a glass booking preview, a bento destination showcase in each place's own color,
@@ -74,7 +74,7 @@ html[data-plan="A"] [data-show="B"],html[data-plan="B"] [data-show="A"]{display:
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 70% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff7,transparent),radial-gradient(1px 1px at 30% 75%,#fff6,transparent),linear-gradient(180deg,transparent 60%,rgba(10,15,46,.65))}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px)}
 .hero .eyebrow{color:#c7d2fe}
-.hero h1{font-size:clamp(2.6rem,7.5vw,5rem);font-weight:900;letter-spacing:.02em;margin:10px 0 14px}
+.hero h1{font-size:clamp(2rem,6vw,4.2rem);line-height:1.15;font-weight:900;letter-spacing:.02em;margin:10px 0 14px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffd1e8,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:1.08rem;max-width:36ch;color:#e0e7ff}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -281,6 +281,13 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .psteps small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
 @media (max-width:560px){.park .pin{width:20px;height:20px;font-size:.7rem}}
 
+/* 每天的照片 */
+.day .dayph{margin:0;position:relative;line-height:0;background:#111}
+.day .dayph img{width:100%;height:220px;object-fit:cover;display:block}
+.day .dayph figcaption{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;font-size:.72rem;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.day .dayph figcaption a{color:#fff}
+@media (max-width:560px){.day .dayph img{height:170px}}
+
 /* 選餐廳 */
 .votebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px}
 .votebar .vlabel{font-weight:700}
@@ -469,7 +476,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">2026/12/24 – 12/30 · 2 人 · 台灣虎航直飛</div>
-      <h1>東京<em>冬日</em>七天</h1>
+      <h1>Kin 與 Ming 的<br>情侶東京<em>冬日</em>七天~</h1>
       <p class="sub">以 JR 山手線大塚站為基地，購物動漫為主：秋葉原、池袋、中野、澀谷、東京車站動漫街，加上迪士尼海洋、淺草寺和 SHIBUYA SKY，盡量少走路。</p>
       <div class="cta-row">
         <a class="cta primary" href="#days">看每一天 →</a>
@@ -1320,12 +1327,14 @@ function parkHTML(p){
    <div class="pbuy"><b>DPA（付費快速通關／保證座位）怎麼買</b><ol>${p.buy.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="note" style="margin:4px 0 0"><a href="https://www.tokyodisneyresort.jp/tdr/guide/app_service/disneypremieraccess.html" target="_blank" rel="noopener">官網 DPA 說明</a>・<a href="https://faq.tokyodisneyresort.jp/answer/67eaa6597605a4cb7775c039/" target="_blank" rel="noopener">官網 FAQ：購入方法</a></p></div>
    <ul class="tips">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
 }
+/* 每天上方的真實照片（Wikimedia Commons） */
+const DAYPH={"1":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Keisei_AE_Skyliner_Keisei_Main_Line_over_the_Horikiri_Bridge_2020-06-27.jpg/960px-Keisei_AE_Skyliner_Keisei_Main_Line_over_the_Horikiri_Bridge_2020-06-27.jpg","alt":"京成 Skyliner","by":"Real Estate Japan","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Keisei_AE_Skyliner_Keisei_Main_Line_over_the_Horikiri_Bridge_2020-06-27.jpg","pos":"50% 70%"},"2":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Shibuya_scramble_square_sky_view_of_crossing_%2848995414042%29.jpg/960px-Shibuya_scramble_square_sky_view_of_crossing_%2848995414042%29.jpg","alt":"從 SHIBUYA SKY 看澀谷十字路口","by":"Real Estate Japan","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Shibuya_scramble_square_sky_view_of_crossing_(48995414042).jpg","pos":"50% 50%"},"3":{"src":"https://upload.wikimedia.org/wikipedia/commons/f/f0/Electric_Town_Akihabara%2C_Tokyo.jpg","alt":"秋葉原電器街","by":"Marcus Herzog","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Electric_Town_Akihabara,_Tokyo.jpg","pos":"50% 40%"},"4":{"src":"https://upload.wikimedia.org/wikipedia/commons/1/16/Mount_Prometheus.jpg","alt":"東京迪士尼海洋 普羅米修斯火山","by":"Chuck from San Francisco","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Mount_Prometheus.jpg","pos":"50% 40%"},"5":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/The_Kaminarimon_at_Asakusa%3B_November_2008.jpg/960px-The_Kaminarimon_at_Asakusa%3B_November_2008.jpg","alt":"淺草寺 雷門大燈籠","by":"MIKI Yoshihito","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:The_Kaminarimon_at_Asakusa;_November_2008.jpg","pos":"50% 45%"},"6":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Nakano_broadway_entrance.JPG/960px-Nakano_broadway_entrance.JPG","alt":"中野百老匯入口","by":"Kentin","lic":"CC BY-SA 3.0","page":"https://commons.wikimedia.org/wiki/File:Nakano_broadway_entrance.JPG","pos":"50% 30%"},"7":{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Imahan%27s_sukiyaki_%2846747805352%29.jpg/960px-Imahan%27s_sukiyaki_%2846747805352%29.jpg","alt":"人形町今半 壽喜燒和牛","by":"Raita Futo","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:Imahan%27s_sukiyaki_(46747805352).jpg","pos":"50% 50%"}};
 function renderDay(){
   const d=DAYS.find(x=>x.n===curD),L=LEGS[curD];
   const total=L.reduce((s,l)=>s+km(PL[l[0]].c,PL[l[1]].c),0);
   const fare=L.reduce((s,l)=>s+(l[6]||0),0),unk=L.some(l=>l[6]===null);
   $('#daypanel').innerHTML=`<article class="day">
-   <div class="art">${ART[d.art]}</div>
+   ${DAYPH[d.n]?`<figure class="dayph"><img src="${DAYPH[d.n].src}" alt="${esc(DAYPH[d.n].alt)}" style="object-position:${DAYPH[d.n].pos}" loading="lazy" decoding="async"><figcaption>${esc(DAYPH[d.n].alt)}・照片 <a href="${DAYPH[d.n].page}" target="_blank" rel="noopener">${esc(DAYPH[d.n].by)}</a> / ${DAYPH[d.n].lic}</figcaption></figure>`:`<div class="art">${ART[d.art]}</div>`}
    <div class="body">
     <div class="hd"><span class="d">Day ${d.n}　${d.date}</span><span class="w">週${d.wd}・${esc(d.title)}</span></div>
     <div class="badge-row" style="margin-top:0">${d.tags.map(t=>`<span class="pill acc">${esc(t)}</span>`).join('')}</div>
