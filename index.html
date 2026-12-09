@@ -273,7 +273,9 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .park .pin{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e5484d;color:#fff;font-weight:800;font-size:.8rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);flex:none}
 .parkmap .pin{position:absolute;transform:translate(-50%,-50%)}
 .parkmap .pin.gate{background:#111}
-.park .pin.night{background:#4b3fbf;font-size:.7rem}
+.park .pin.night{background:#4b3fbf;font-size:.66rem;width:auto;min-width:24px;padding:0 4px;border-radius:12px}
+.pbuy{margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.pbuy ol{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px;font-size:.88rem}
 .psteps{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
 .psteps li{display:flex;gap:10px;align-items:flex-start}
 .psteps small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
@@ -1176,7 +1178,8 @@ const DAYS=[
  {t:'17:30',x:'晚餐：ぽん多本家（1905，炸豬排，Tabelog 3.77；晚餐 ¥6,000–7,999，這趟兩家貴的之一；週六 16:30 開始）。',go:'從阿美橫町走 7 分（550 m）；建議電話訂'},
  {t:'19:05',x:'御徒町搭 JR 山手線回大塚。',go:'全程 23 分，¥210'}],meals:['matsuya','ponta']},
 {n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
- {t:'07:46',x:'大塚搭 JR 山手線到東京站，08:20 在八重洲南口 5 號乘車處搭 JR 巴士直達迪士尼海洋。',go:'08:47 到，¥990；全程只走約 10 分'},
+ {t:'07:02',x:'出飯店走到大塚站（約 4 分）。07:06 搭 JR 山手線（2 號月台，往上野・東京）到東京站 07:27，換 JR 京葉線（07:41，2 號月台，各站停車）到舞濱 07:56，走 4 分到度假區總站，08:04 搭迪士尼度假區線到「東京迪士尼海洋站」。',go:'08:13 到，比 9:00 開園早約 45 分；¥740（Google 地圖）'},
+ {t:'08:15',x:'到入口排隊等開園。先打開迪士尼 App，確認兩人的門票都已綁定、信用卡設好，開園一刷票就能馬上買 DPA。'},
  {t:'09:00',x:'開園（官網 12/27 營業 9:00–21:00）。入園後直接走到最深處的夢幻泉鄉；路上用迪士尼 App 買 DPA（怎麼買見下方「DPA 怎麼買」）。',go:'入口 → 夢幻泉鄉約走 15–20 分'},
  {t:'09:20',x:'人氣第 3「小飛俠夢幻島歷險記」：趁早上一般排隊。'},
  {t:'10:30',x:'人氣第 1「安娜與艾莎的冰雪之旅」：用 DPA 入場。'},
@@ -1238,7 +1241,7 @@ const PL={
 };
 const LN={
   walk:['步行','--l-walk'],skyliner:['京成 Skyliner','--l-keisei'],yamanote:['JR 山手線','--l-jr'],saikyo:['JR 埼京線','--l-jr'],ginza:['銀座線','--l-ginza'],asakusa:['都營淺草線','--l-ginza'],
-  hibiya:['日比谷線','--l-hibiya'],hanzomon:['半藏門線','--l-tobu'],marunouchi:['丸之內線','--hot'],tobu:['東武晴空塔線','--l-tobu'],tozai:['東西線','--l-mono'],bus:['巴士','--l-mono'],toden:['都電荒川線','--ok']
+  hibiya:['日比谷線','--l-hibiya'],hanzomon:['半藏門線','--l-tobu'],marunouchi:['丸之內線','--hot'],tobu:['東武晴空塔線','--l-tobu'],tozai:['東西線','--l-mono'],bus:['巴士','--l-mono'],keiyo:['JR 京葉線','--l-jr'],resort:['迪士尼度假區線','--l-mono'],toden:['都電荒川線','--ok']
 };
 /* 每段：[起, 迄, 模式(r 大眾運輸／w 步行), 線路[], 出發時刻, 搭乘時間, 票價/人(數字或 null=未查), 票價文字, 備註(含步行分鐘)]；Google 地圖 2026-12-06 查 */
 const LEGS={
@@ -1253,7 +1256,7 @@ const LEGS={
    ['yodo','ameyoko','r',['walk','hibiya','walk'],'16:01','秋葉原 16:05 → 上野，全程 13 分',180,'¥180','步行合計 10 分；山手線 12 分也可以'],
    ['ameyoko','ponta','w',['walk'],'17:15','步行 7 分（550 m）',0,'免費','晚餐ぽん多本家'],
    ['ponta','hotel','r',['walk','yamanote','walk'],'19:01','御徒町 19:05 → 大塚，全程 23 分',210,'¥210','步行合計 8 分']],
-4:[['hotel','tds','r',['walk','yamanote','bus'],'07:42','大塚 07:46 → 08:07 東京站 → 08:20 八重洲南口 JR 巴士 → 08:45 迪士尼海洋',990,'¥990','步行合計 10 分；比在東京站轉京葉線少走很多'],
+4:[['hotel','tds','r',['walk','yamanote','walk','keiyo','walk','resort'],'07:02','大塚 07:06 → 07:27 東京站 → 07:41 京葉線 → 07:56 舞濱 → 08:04 迪士尼度假區線 → 08:13 東京迪士尼海洋站',740,'¥740','比開園早約 45 分到（Google 地圖 2026-12-09 查）。東京站轉京葉線要走一段地下通道（Google 估 6 分，實際可能 10 分），跟著「京葉線」指標走；舞濱站出來走 4 分到度假區總站'],
    ['tds','hotel','r',['bus','yamanote','walk'],'21:07','21:10 巴士 → 21:55 新宿 BUSTA → 22:02 山手線 → 22:17 到飯店',1210,'¥1,210','步行合計 10 分；巴士是否要預約未查']],
 5:[['hotel','kaminarimon','r',['walk','yamanote','ginza','walk'],'08:02','大塚 08:06 → 上野轉銀座線 → 08:35 雷門',390,'¥390','步行合計 10 分'],
    ['kaminarimon','namiki','w',['walk'],'10:50','步行（時間看地圖）',0,'免費','並木藪蕎麦 11:00 開門'],
@@ -1287,30 +1290,34 @@ function renderDayTabs(){
 /* Day 4 迪士尼海洋必玩（依人氣排）：官方總覽圖（tokyodisneyresort.jp）上標號，位置依官方導覽地圖 PDF 對照，是大約位置 */
 const PARK={
  4:{img:'https://media2.tokyodisneyresort.jp/home/tds/map/2025/map_tds.jpg',pdf:'https://media2.tokyodisneyresort.jp/home/download/map/TDS_map_tc.pdf',
-  pins:[{n:'入',x:25.1,y:79.6,lbl:'入口（地中海港灣）',gate:1},{n:'1',x:92.8,y:27.2,lbl:'人氣1 安娜與艾莎的冰雪之旅'},{n:'2',x:7.5,y:57.9,lbl:'人氣2 玩具總動員瘋狂遊戲屋'},{n:'3',x:76.4,y:30.8,lbl:'人氣3 小飛俠夢幻島歷險記'},{n:'4',x:83.3,y:35.7,lbl:'人氣4 樂佩公主天燈盛會'},{n:'5',x:5.1,y:47.2,lbl:'人氣5 驚魂古塔'}],
+  pins:[{n:'入',x:25.1,y:79.6,lbl:'入口（地中海港灣）',gate:1},{n:'1',x:92.8,y:27.2,lbl:'人氣1 安娜與艾莎的冰雪之旅'},{n:'2',x:7.5,y:57.9,lbl:'人氣2 玩具總動員瘋狂遊戲屋'},{n:'3',x:76.4,y:30.8,lbl:'人氣3 小飛俠夢幻島歷險記'},{n:'4',x:83.3,y:35.7,lbl:'人氣4 樂佩公主天燈盛會'},{n:'5',x:5.1,y:47.2,lbl:'人氣5 驚魂古塔'},{n:'夜1',x:27.6,y:62.5,lbl:'19:30 ビリーヴ！（地中海港灣）',night:1},{n:'夜2',x:13.5,y:49.5,lbl:'20:30 煙火（建議在美國海濱看）',night:1}],
   steps:[
    {n:'1',name:'安娜與艾莎的冰雪之旅',jp:'アナとエルサのフローズンジャーニー',area:'夢幻泉鄉（地圖 80）',wait:'140–180 分',when:'10:30 用 DPA 玩',dpa:'¥2,500',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/255/'},
    {n:'2',name:'玩具總動員瘋狂遊戲屋',jp:'トイ・ストーリー・マニア！',area:'美國海濱（地圖 30）',wait:'120–140 分',when:'13:30 用 DPA 玩',dpa:'¥2,000',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/218/'},
    {n:'3',name:'小飛俠夢幻島歷險記',jp:'ピーターパンのネバーランドアドベンチャー',area:'夢幻泉鄉（地圖 78）',wait:'100–120 分',when:'09:20 趁早一般排隊',dpa:'¥2,000',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/257/'},
    {n:'4',name:'樂佩公主天燈盛會',jp:'ラプンツェルのランタンフェスティバル',area:'夢幻泉鄉（地圖 81）',wait:'90–100 分',when:'11:00 一般排隊',dpa:'¥2,000',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/256/'},
    {n:'5',name:'驚魂古塔',jp:'タワー・オブ・テラー',area:'美國海濱（地圖 27）',wait:'70–100 分',when:'16:30 一般排隊，太久再買 DPA',dpa:'¥1,500',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/243/'}],
-  night:[{t:'19:30',name:'ビリーヴ！～シー・オブ・ドリームス～',zh:'夜間水上秀（地中海港灣）',url:'https://www.tokyodisneyresort.jp/tds/show/detail/967/'},
-   {t:'20:30',name:'ニューデイ、ニュードリームス',zh:'新年煙火，約 5 分（12/26–1/11 限定）',url:'https://www.tokyodisneyresort.jp/tds/show/detail/7803/'}],
+  night:[{n:'夜1',t:'19:30',name:'ビリーヴ！～シー・オブ・ドリームス～',zh:'夜間水上秀，在地中海港灣看。保證座位要另買 DPA ¥2,500／人（買法見下方）',url:'https://www.tokyodisneyresort.jp/tds/show/detail/967/'},
+   {n:'夜2',t:'20:30',name:'ニューデイ、ニュードリームス',zh:'新年煙火，約 5 分（12/26–1/11 限定）；全園都看得到，地圖上是建議看的位置（美國海濱，離出口近）',url:'https://www.tokyodisneyresort.jp/tds/show/detail/7803/'}],
+  buy:['入園（刷票）後才能買：打開迪士尼 App →「プラン（計畫）」→「ディズニー・プレミアアクセス」→ 選兩人的門票 → 選設施／秀和時段 → 付款（信用卡、金融卡、預付卡）→「確定」。確定後不能取消或改。',
+   '一張門票買一份，兩人要各選自己的票（可以在 App 先建「群組」一次選兩人）。會賣完，賣完就買不到。',
+   '買完一張後，要等 60 分鐘、或等這張的使用時間開始（取較早的），才能買下一張。設施和秀的 DPA 可以同時持有（官網 FAQ）。',
+   '建議順序：09:00 冰雪之旅（¥2,500，選 10:30 左右）→ 10:00 玩具總動員（¥2,000，選 13:30 左右）→ 11:00 ビリーヴ 保證座位（¥2,500）。ビリーヴ 很熱門可能 11:00 已賣完；如果最想看秀，第二張就先買秀。',
+   '秀的 DPA：買完畫面會給座位／站位號碼，照時間到指定區域對號；秀如果取消會退款（官網）。用的時候在 App「プラン」點「パス表示」出示 QR code。'],
   tips:['號碼＝人氣排名：依去年同一天（2025/12/27）下午尖峰的排隊時間（非官方 disneyreal 紀錄）。越熱門越先搶 DPA；第 3、4 名趁早上人少一般排隊；第 5 名放傍晚。',
    '走法：入口 → 最深處夢幻泉鄉（1、3、4）→ 走回美國海濱（2、5）→ 晚上看秀和煙火，不走回頭路。',
    '煙火：官網說全園都看得到，但地中海港灣水邊有些位置不好看；下雨照放，風大可能取消。在美國海濱一帶看，放完走去巴士站搭 21:10 巴士。',
-   'DPA 怎麼買：09:00 一入園先買人氣 1 冰雪之旅（¥2,500，選 10:30 左右的時段）；10:00 起可以買第二張，買人氣 2 玩具總動員（¥2,000，選 13:30 左右）。驚魂古塔現場看排隊，太久再買。',
    '夢幻泉鄉所有人入園後都能進、可以一般排隊；也能買 DPA（官網 FAQ）。',
-   'DPA（付費快速通關）只能在迪士尼 App 買，一張門票買一份，兩人要各買；會賣完。買完 60 分鐘後、或第一張的使用時間開始時（取較早者），才能買下一張（官網）。',
    '建議至少買人氣 1 冰雪之旅＋人氣 2 玩具總動員：每人 ¥4,500；5 個全買是每人 ¥10,000。',
    '當天排隊時間看 App；DPA 價格、規則、表演時間是官網 2026-12-09 顯示，出發前再看一次。',
    '地圖號碼位置是對照官方導覽地圖 PDF 標的大約位置，園內以現場指標為準。']}};
 function parkHTML(p){
   return `<div class="park"><h4>必玩 5 項（依人氣排）＋晚上煙火</h4>
-   <div class="parkmap"><img src="${p.img}" alt="東京迪士尼海洋官方地圖" loading="lazy" decoding="async">${p.pins.map(x=>`<span class="pin${x.gate?' gate':''}" style="left:${x.x}%;top:${x.y}%" title="${esc(x.lbl)}">${x.n}</span>`).join('')}</div>
+   <div class="parkmap"><img src="${p.img}" alt="東京迪士尼海洋官方地圖" loading="lazy" decoding="async">${p.pins.map(x=>`<span class="pin${x.gate?' gate':''}${x.night?' night':''}" style="left:${x.x}%;top:${x.y}%" title="${esc(x.lbl)}">${x.n}</span>`).join('')}</div>
    <p class="note" style="margin:4px 0 8px">地圖：東京迪士尼度假區官網，號碼＝人氣排名。看得更清楚的話開 <a href="${p.pdf}" target="_blank" rel="noopener">官方中文導覽地圖 PDF</a>（括號裡是 PDF 上的號碼）。</p>
    <ol class="psteps">${p.steps.map(s=>`<li><span class="pin">${s.n}</span><div><b>人氣 ${s.n}・${esc(s.name)}</b><small>${esc(s.jp)}・${esc(s.area)}</small><small>去年同日排隊 ${esc(s.wait)}・${esc(s.when)}・DPA ${esc(s.dpa)}／人・<a href="${s.url}" target="_blank" rel="noopener">官網</a></small></div></li>`).join('')}</ol>
-   <ol class="psteps">${p.night.map(s=>`<li><span class="pin night">夜</span><div><b>${s.t}　${esc(s.name)}</b><small>${esc(s.zh)}・<a href="${s.url}" target="_blank" rel="noopener">官網</a></small></div></li>`).join('')}</ol>
+   <ol class="psteps">${p.night.map(s=>`<li><span class="pin night">${s.n}</span><div><b>${s.t}　${esc(s.name)}</b><small>${esc(s.zh)}・<a href="${s.url}" target="_blank" rel="noopener">官網</a></small></div></li>`).join('')}</ol>
+   <div class="pbuy"><b>DPA（付費快速通關／保證座位）怎麼買</b><ol>${p.buy.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="note" style="margin:4px 0 0"><a href="https://www.tokyodisneyresort.jp/tdr/guide/app_service/disneypremieraccess.html" target="_blank" rel="noopener">官網 DPA 說明</a>・<a href="https://faq.tokyodisneyresort.jp/answer/67eaa6597605a4cb7775c039/" target="_blank" rel="noopener">官網 FAQ：購入方法</a></p></div>
    <ul class="tips">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
 }
 function renderDay(){
@@ -1477,7 +1484,7 @@ const T=[
 ['12/26','Animate → 神田まつや','步行','9 分','免費'],
 ['12/26 晚','阿美橫町 → ぽん多本家','步行','7 分','免費'],
 ['12/26 晚','御徒町 → 飯店','JR 山手線直達','全程 23 分','¥210'],
-['12/27 早','飯店 → 迪士尼海洋','山手線到東京站，八重洲南口 5 號搭 JR 巴士直達','07:42 → 08:47','¥990'],
+['12/27 早','飯店 → 迪士尼海洋','山手線到東京站 → 京葉線到舞濱 → 迪士尼度假區線','07:02 → 08:13','¥740'],
 ['12/27 晚','迪士尼海洋 → 飯店','巴士到新宿 BUSTA，轉 JR 山手線','21:07 → 22:17','¥1,210'],
 ['12/28','飯店 → 雷門','山手線→上野轉銀座線','08:02 → 08:35','¥390'],
 ['12/28','淺草 → 晴空塔','東武晴空塔線','8 分','¥160'],
