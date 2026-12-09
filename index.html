@@ -1048,10 +1048,13 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="notes">
     <div class="eyebrow">記事本</div>
     <h2>旅行記事本</h2>
-    <p class="lede">想買的東西、要問的事、臨時想到的點子都記在這裡。打字會自動存在<b>這台裝置的瀏覽器</b>，換手機或電腦看不到，也不會分享給別人；要給旅伴看，按「全部複製」貼到 LINE。</p>
+    <p class="lede">想買的東西、要問的事、臨時想到的點子都記在這裡。<b>Kin 和 Ming 共用</b>：先選你是誰，打字會自動存到雲端（Google 試算表），對方打開這頁就看得到，每 20 秒自動更新。</p>
+    <div class="votebar"><span class="vlabel">你是誰</span><div class="vwho" id="notewho" role="group" aria-label="選擇寫記事的人"><button type="button" data-who="Kin" aria-pressed="false">Kin</button><button type="button" data-who="Ming" aria-pressed="false">Ming</button></div></div>
     <div class="notes-bar">
       <button type="button" class="cta primary" id="noteadd">＋ 新增一則</button>
+      <button type="button" class="cta glass" id="notesync">重新整理</button>
       <button type="button" class="cta glass" id="notecopy">全部複製</button>
+      <button type="button" class="cta glass" id="noteup" hidden>上傳這台裝置的舊記事</button>
       <span class="note" id="notestatus" role="status"></span>
     </div>
     <div id="notelist" class="notelist"></div>
@@ -1534,31 +1537,83 @@ $('#eatpanel').addEventListener('click',async e=>{
   try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(picks))}catch(err){}
   renderEat();renderDay()});
 
-/* ---------- 記事本（存在 localStorage） ---------- */
-const NKEY='tokyo-notes-v1';
-let notes=[];try{notes=JSON.parse(localStorage.getItem(NKEY)||'[]');if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
-if(!notes.length)notes=[{id:'n'+Date.now(),t:'想買的東西',b:'',u:Date.now()}];
-let nTimer=null;
-function saveNotes(){try{localStorage.setItem(NKEY,JSON.stringify(notes));$('#notestatus').textContent='已存在這台裝置'}catch(e){$('#notestatus').textContent='這個瀏覽器不能存（可能是無痕模式），關掉頁面會不見'}}
-const fmtT=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+/* ---------- 記事本：Kin 和 Ming 共用，存在 Google 試算表（vote-apps-script.gs 的 notes 工作表） ---------- */
+const NKEY='tokyo-notes-v1',NCACHE='tokyo-notes-shared-cache';
+let notes=[],nDirty=new Set(),nTimer=null,nBusy=false,nOK=null;
+try{notes=JSON.parse(localStorage.getItem(NCACHE)||'[]');if(!Array.isArray(notes))notes=[]}catch(e){notes=[]}
+let oldLocal=[];try{oldLocal=(JSON.parse(localStorage.getItem(NKEY)||'[]')||[]).filter(n=>n&&(n.t||n.b))}catch(e){}
+const nStat=t=>{$('#notestatus').textContent=t};
+const fmtT=ms=>{if(!ms)return '';const d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const nWho=()=>VOTERS.includes(vName)?vName:'';
+const paintNoteWho=()=>document.querySelectorAll('#notewho [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===nWho())));
+function cacheNotes(){try{localStorage.setItem(NCACHE,JSON.stringify(notes))}catch(e){}}
 function renderNotes(){
-  $('#notelist').innerHTML=notes.length?notes.map(n=>`<article class="nitem" data-id="${esc(n.id)}"><input type="text" class="nt" value="${esc(n.t)}" placeholder="標題" aria-label="標題"><textarea class="nb" placeholder="寫點什麼…" aria-label="內容">${esc(n.b)}</textarea><div class="nfoot"><span class="nu">更新 ${fmtT(n.u)}</span><button type="button" class="ndel">刪除</button></div></article>`).join(''):'<p class="notes-empty">還沒有記事，按「＋ 新增一則」。</p>';
+  paintNoteWho();
+  $('#noteup').hidden=!(oldLocal.length&&nOK);
+  $('#notelist').innerHTML=notes.length?notes.map(n=>`<article class="nitem" data-id="${esc(n.id)}"><input type="text" class="nt" value="${esc(n.title)}" placeholder="標題" aria-label="標題" maxlength="80"><textarea class="nb" placeholder="寫點什麼…" aria-label="內容" maxlength="5000">${esc(n.body)}</textarea><div class="nfoot"><span class="nu">${n.by?esc(n.by)+' 建立':''}${n.editBy?'・'+esc(n.editBy)+' 最後編輯 '+fmtT(n.updated):''}</span><button type="button" class="ndel">刪除</button></div></article>`).join(''):'<p class="notes-empty">還沒有記事，按「＋ 新增一則」。</p>';
 }
+async function nPost(payload){
+  const r=await fetch(VOTE_URL,{method:'POST',body:JSON.stringify(payload)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j.notes;
+}
+function mergeServer(list){
+  /* 正在編輯、還沒存上去的記事保留本機版本 */
+  const keep=notes.filter(n=>nDirty.has(n.id));
+  notes=list.map(s=>keep.find(k=>k.id===s.id)||s).concat(keep.filter(k=>!list.some(s=>s.id===k.id)));
+  cacheNotes();
+}
+async function loadNotes(quiet){
+  if(!VOTE_URL){nStat('共用記事本還沒開通');return}
+  try{
+    const r=await fetch(VOTE_URL+'?action=notes');const j=await r.json();
+    if(!j.ok||!Array.isArray(j.notes))throw new Error('old');
+    nOK=true;mergeServer(j.notes);
+    const editing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#notelist');
+    if(!editing)renderNotes();
+    if(!quiet)nStat('已同步・'+fmtT(Date.now()));
+  }catch(e){nOK=false;renderNotes();nStat('雲端記事本還沒開通（Apps Script 要更新成新版），先存在這台裝置')}
+}
+async function saveNote(id){
+  const n=notes.find(x=>x.id===id);if(!n)return;
+  if(!nWho()){nStat('先選你是誰（Kin 或 Ming），才能存到雲端');return}
+  if(!nOK){cacheNotes();nStat('雲端還沒開通，先存在這台裝置');return}
+  nBusy=true;nStat('儲存中…');
+  try{const list=await nPost({action:'note_save',id:n.id,title:n.title,body:n.body,who:nWho()});nDirty.delete(id);mergeServer(list);nStat('已存到雲端・'+fmtT(Date.now()));
+    const it=document.querySelector('.nitem[data-id="'+id+'"] .nu');const s=notes.find(x=>x.id===id);if(it&&s)it.textContent=(s.by?s.by+' 建立':'')+(s.editBy?'・'+s.editBy+' 最後編輯 '+fmtT(s.updated):'');}
+  catch(e){nStat('存不上去（網路？），稍後會再試');cacheNotes()}
+  nBusy=false;
+}
+$('#notewho').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;vName=b.dataset.who;try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}paintNoteWho();try{paintWho()}catch(err){}nStat('嗨 '+vName+'，打字會自動存到雲端');nDirty.forEach(id=>saveNote(id))});
 $('#notelist').addEventListener('input',e=>{
   const it=e.target.closest('.nitem');if(!it)return;const n=notes.find(x=>x.id===it.dataset.id);if(!n)return;
-  if(e.target.classList.contains('nt'))n.t=e.target.value;else if(e.target.classList.contains('nb'))n.b=e.target.value;else return;
-  n.u=Date.now();it.querySelector('.nu').textContent='更新 '+fmtT(n.u);
-  clearTimeout(nTimer);nTimer=setTimeout(saveNotes,400);
+  if(e.target.classList.contains('nt'))n.title=e.target.value;else if(e.target.classList.contains('nb'))n.body=e.target.value;else return;
+  nDirty.add(n.id);cacheNotes();nStat('打字中…');
+  clearTimeout(nTimer);nTimer=setTimeout(()=>{[...nDirty].forEach(saveNote)},1200);
 });
-$('#notelist').addEventListener('click',e=>{
+$('#notelist').addEventListener('click',async e=>{
   const b=e.target.closest('.ndel');if(!b)return;
-  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='再按一次刪除';setTimeout(()=>{b.classList.remove('arm');b.textContent='刪除'},3000);return}
-  const id=b.closest('.nitem').dataset.id;notes=notes.filter(x=>x.id!==id);saveNotes();renderNotes();
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='再按一次刪除（兩人都會看不到）';setTimeout(()=>{b.classList.remove('arm');b.textContent='刪除'},3000);return}
+  const id=b.closest('.nitem').dataset.id;
+  if(nOK){if(!nWho()){nStat('先選你是誰才能刪除');return}try{const list=await nPost({action:'note_del',id,who:nWho()});nDirty.delete(id);notes=notes.filter(x=>x.id!==id);mergeServer(list);nStat('已刪除')}catch(err){nStat('刪不掉（網路？）');return}}
+  else notes=notes.filter(x=>x.id!==id);
+  cacheNotes();renderNotes();
 });
-$('#noteadd').addEventListener('click',()=>{notes.unshift({id:'n'+Date.now(),t:'',b:'',u:Date.now()});saveNotes();renderNotes();const f=$('#notelist .nt');if(f)f.focus()});
+$('#noteadd').addEventListener('click',()=>{
+  if(!nWho()){nStat('先選你是誰（Kin 或 Ming）');return}
+  const n={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:'',body:'',by:nWho(),created:Date.now(),editBy:'',updated:0};
+  notes.unshift(n);nDirty.add(n.id);cacheNotes();renderNotes();const f=$('#notelist .nt');if(f)f.focus();
+});
+$('#notesync').addEventListener('click',()=>loadNotes(false));
+$('#noteup').addEventListener('click',async()=>{
+  if(!nWho()){nStat('先選你是誰');return}
+  nStat('上傳中…');let k=0;
+  for(const o of oldLocal){try{const list=await nPost({action:'note_save',id:'n'+Date.now().toString(36)+k+Math.random().toString(36).slice(2,5),title:o.t||'',body:o.b||'',who:nWho()});mergeServer(list);k++}catch(e){}}
+  try{localStorage.removeItem(NKEY)}catch(e){}oldLocal=[];renderNotes();nStat('已上傳 '+k+' 則舊記事');
+});
+setInterval(()=>{if(!$('#page-notes').hidden&&!nBusy&&!nDirty.size&&VOTE_URL)loadNotes(true)},20000);
 $('#notecopy').addEventListener('click',async()=>{
-  const txt=notes.map(n=>'【'+(n.t||'無標題')+'】\n'+n.b).join('\n\n');
-  try{await navigator.clipboard.writeText(txt);$('#notestatus').textContent='已複製 '+notes.length+' 則'}catch(e){$('#notestatus').textContent='不能自動複製，請手動選取文字'}
+  const txt=notes.map(n=>'【'+(n.title||'無標題')+'】'+(n.by?'（'+n.by+'）':'')+'\n'+n.body).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);nStat('已複製 '+notes.length+' 則')}catch(e){nStat('不能自動複製，請手動選取文字')}
 });
 renderNotes();
 
@@ -1567,6 +1622,7 @@ function showPage(p,scroll){
   ['trip','book','eat','notes','food','threads','info','kuji'].forEach(x=>{$('#page-'+x).hidden=p!==x});
   document.querySelectorAll('.pg').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===p)));
   if(p==='eat'){renderEat();loadVotes()}
+  if(p==='notes'){renderNotes();loadNotes()}
   if(scroll)(p==='trip'?$('#top'):$('#page-'+p)).scrollIntoView({behavior:'smooth'});
 }
 document.addEventListener('click',e=>{
