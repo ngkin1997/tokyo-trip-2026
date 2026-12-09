@@ -265,6 +265,19 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .rv.must{color:#e5484d}.rv.can{color:var(--accent)}.rv.no{color:#8b949e}.rv.unk{color:#8b949e;border-style:dashed}
 @media (max-width:560px){.tbrow{grid-template-columns:1.6em 64px minmax(0,1fr) auto}.tbrow .tbimg{width:64px;height:64px}.tbrow .mt{grid-column:1/-1}}
 
+/* Day 4 迪士尼路線 */
+.park{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.park h4{margin:0 0 8px}
+.parkmap{position:relative;border-radius:10px;overflow:hidden;background:#fff}
+.parkmap img{width:100%;display:block}
+.park .pin{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e5484d;color:#fff;font-weight:800;font-size:.8rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);flex:none}
+.parkmap .pin{position:absolute;transform:translate(-50%,-50%)}
+.parkmap .pin.gate{background:#111}
+.psteps{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.psteps li{display:flex;gap:10px;align-items:flex-start}
+.psteps small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+@media (max-width:560px){.park .pin{width:20px;height:20px;font-size:.7rem}}
+
 /* 選餐廳 */
 .votebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px}
 .votebar .vlabel{font-weight:700}
@@ -1163,7 +1176,12 @@ const DAYS=[
  {t:'19:05',x:'御徒町搭 JR 山手線回大塚。',go:'全程 23 分，¥210'}],meals:['matsuya','ponta']},
 {n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
  {t:'07:46',x:'大塚搭 JR 山手線到東京站，08:20 在八重洲南口 5 號乘車處搭 JR 巴士直達迪士尼海洋。',go:'08:47 到，¥990；全程只走約 10 分'},
- {t:'開園後',x:'園區整天。門票 ¥11,900／人（官網 12/05）。'},
+ {t:'09:00',x:'開園（官網 12/27 營業 9:00–21:00）。一進園先用迪士尼 App 買「安娜與艾莎的冰雪之旅」DPA（¥2,500／人），選 11:00 前後的時段，再走到最深處的夢幻泉鄉。',go:'入口 → 夢幻泉鄉約走 15–20 分'},
+ {t:'09:20',x:'① 小飛俠夢幻島歷險記：一般排隊（官網建議早上先玩離入口遠的設施）。約 10:00 起可以再買第二張 DPA：玩具總動員（¥2,000），選下午 14:00 前後。'},
+ {t:'10:45',x:'② 樂佩公主天燈盛會：一般排隊。'},
+ {t:'11:30',x:'③ 安娜與艾莎的冰雪之旅：用 DPA 入場。午餐在夢幻泉鄉 アレンデール（App 行動點餐）或回程路上吃。'},
+ {t:'13:30',x:'走回美國海濱（約 20 分）。④ 玩具總動員瘋狂遊戲屋：用 DPA 入場。'},
+ {t:'17:00',x:'⑤ 驚魂古塔：官網建議熱門設施傍晚去；App 上排隊太久就買 DPA（¥1,500）。之後晚餐、看夜間表演。'},
  {t:'21:10',x:'迪士尼海洋搭巴士到新宿 BUSTA，再轉 JR 山手線回大塚。',go:'22:17 到飯店，¥1,210'}],meals:[],note:'12/25 是聖誕節最後一天，票價最高（¥12,400），過去兩年 12/25 的熱門設施等待時間都不比 12/27 短；12/29 最擠。巴士要不要預約未查。用餐在園內。'},
 {n:5,date:'12/28',wd:'一',title:'淺草寺＋晴空塔商場＋東京車站動漫街',art:'d2',tags:['美景②','JUMP SHOP','寶可夢'],items:[
  {t:'08:06',x:'大塚搭山手線到上野，轉銀座線到淺草，一早逛雷門、淺草寺、仲見世通。',go:'08:35 到，¥390'},
@@ -1263,6 +1281,29 @@ let curD=1,curLeg=0;
 function renderDayTabs(){
   $('#daytabs').innerHTML=DAYS.map(d=>`<button class="dtab" role="tab" aria-selected="${d.n===curD}" data-n="${d.n}"><b>Day ${d.n} · ${d.date}（${d.wd}）</b><span>${esc(d.title)}</span></button>`).join('');
 }
+/* Day 4 迪士尼海洋必玩路線：官方總覽圖（tokyodisneyresort.jp）上標號，位置依官方導覽地圖 PDF 對照，是大約位置 */
+const PARK={
+ 4:{img:'https://media2.tokyodisneyresort.jp/home/tds/map/2025/map_tds.jpg',pdf:'https://media2.tokyodisneyresort.jp/home/download/map/TDS_map_tc.pdf',
+  pins:[{n:'入',x:25.1,y:79.6,lbl:'入口（地中海港灣）',gate:1},{n:'1',x:76.4,y:30.8,lbl:'小飛俠夢幻島歷險記'},{n:'2',x:83.3,y:35.7,lbl:'樂佩公主天燈盛會'},{n:'3',x:92.8,y:27.2,lbl:'安娜與艾莎的冰雪之旅'},{n:'4',x:7.5,y:57.9,lbl:'玩具總動員瘋狂遊戲屋'},{n:'5',x:5.1,y:47.2,lbl:'驚魂古塔'}],
+  steps:[
+   {n:'1',name:'小飛俠夢幻島歷險記',jp:'ピーターパンのネバーランドアドベンチャー',area:'夢幻泉鄉（地圖 78）',when:'09:20 一般排隊',dpa:'¥2,000',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/257/'},
+   {n:'2',name:'樂佩公主天燈盛會',jp:'ラプンツェルのランタンフェスティバル',area:'夢幻泉鄉（地圖 81）',when:'10:45 一般排隊',dpa:'¥2,000',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/256/'},
+   {n:'3',name:'安娜與艾莎的冰雪之旅',jp:'アナとエルサのフローズンジャーニー',area:'夢幻泉鄉（地圖 80）',when:'11:30 用 DPA（09:00 入園就買）',dpa:'¥2,500',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/255/'},
+   {n:'4',name:'玩具總動員瘋狂遊戲屋',jp:'トイ・ストーリー・マニア！',area:'美國海濱（地圖 30）',when:'14:00 前後用 DPA（約 10:00 買）',dpa:'¥2,000',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/218/'},
+   {n:'5',name:'驚魂古塔',jp:'タワー・オブ・テラー',area:'美國海濱（地圖 27）',when:'17:00 傍晚，太久就買 DPA',dpa:'¥1,500',url:'https://www.tokyodisneyresort.jp/tds/attraction/detail/243/'}],
+  tips:['路線：入口 → 最深處夢幻泉鄉玩 ①②③ → 走回美國海濱玩 ④⑤，不走回頭路。',
+   '夢幻泉鄉所有人入園後都能進、可以一般排隊；也能買 DPA（官網 FAQ）。',
+   'DPA（付費快速通關）只能在迪士尼 App 買，一張門票買一份，兩人要各買；會賣完。買完 60 分鐘後、或第一張的使用時間開始時（取較早者），才能買下一張（官網）。',
+   '建議至少買 ③ 冰雪之旅（最難排）＋ ④ 玩具總動員：每人 ¥4,500；5 個全買是每人 ¥10,000。',
+   '當天排隊時間看 App；DPA 價格、規則是官網 2026-12-09 顯示，出發前再看一次。',
+   '地圖號碼位置是對照官方導覽地圖 PDF 標的大約位置，園內以現場指標為準。']}};
+function parkHTML(p){
+  return `<div class="park"><h4>必玩 5 項路線（官方地圖）</h4>
+   <div class="parkmap"><img src="${p.img}" alt="東京迪士尼海洋官方地圖" loading="lazy" decoding="async">${p.pins.map(x=>`<span class="pin${x.gate?' gate':''}" style="left:${x.x}%;top:${x.y}%" title="${esc(x.lbl)}">${x.n}</span>`).join('')}</div>
+   <p class="note" style="margin:4px 0 8px">地圖：東京迪士尼度假區官網。看得更清楚的話開 <a href="${p.pdf}" target="_blank" rel="noopener">官方中文導覽地圖 PDF</a>（括號裡是 PDF 上的號碼）。</p>
+   <ol class="psteps">${p.steps.map(s=>`<li><span class="pin">${s.n}</span><div><b>${esc(s.name)}</b><small>${esc(s.jp)}・${esc(s.area)}</small><small>${esc(s.when)}・DPA ${esc(s.dpa)}／人・<a href="${s.url}" target="_blank" rel="noopener">官網</a></small></div></li>`).join('')}</ol>
+   <ul class="tips">${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
+}
 function renderDay(){
   const d=DAYS.find(x=>x.n===curD),L=LEGS[curD];
   const total=L.reduce((s,l)=>s+km(PL[l[0]].c,PL[l[1]].c),0);
@@ -1274,6 +1315,7 @@ function renderDay(){
     <div class="badge-row" style="margin-top:0">${d.tags.map(t=>`<span class="pill acc">${esc(t)}</span>`).join('')}</div>
     <ul class="tl">${d.items.map(i=>`<li><span class="t">${esc(i.t)}</span><span>${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}</span></li>`).join('')}</ul>
     ${MEALS[d.n]?`<div class="meals">${MEALS[d.n].map(m=>{const k=pickOf(m),s=k&&S[k],r=k&&RKEY[k]&&R[RKEY[k]];const im=k&&imgOf(k);return `<div class="meal">${im?`<img class="thumb${im.k==='logo'?' logo':''}" src="${im.img}" alt="" loading="lazy" decoding="async">`:''}<div class="r1"><span class="lbl">${esc(m.label)}</span>${s?`<a class="nm" href="#eat" data-eat="${m.id}">${esc(s.n)}</a>${zhN(k)?`<span class="zh">${esc(zhN(k))}</span>`:''}<span class="etag sc">${s.score==='—'?'無 Tabelog':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span>${resTag(k)}`:`<a class="nm" href="#eat" data-eat="${m.id}">還沒選，去選一家</a>`}</div>${s?`<span class="sm">${esc(s.kind)}・${esc(s.dish)}・${esc(s.price)}</span>`:''}<span class="alt">其他可選：${m.opts.filter(x=>x!==k).map(x=>esc(S[x].n)+(zhN(x)?'（'+esc(zhN(x))+'）':'')).join('、')}　<button type="button" data-eat="${m.id}">換一家 →</button></span></div>`}).join('')}</div>`:''}
+    ${PARK[d.n]?parkHTML(PARK[d.n]):''}
     ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
    </div></article>
   <div class="sum"><div><b>${L.length} 段</b><span>移動</span></div><div><b>${fmtKm(total)}</b><span>直線距離合計</span></div><div><b>¥${fare.toLocaleString()}${unk?'+':''}</b><span>交通費／人${unk?'（含未查）':''}</span></div></div>
