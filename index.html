@@ -305,6 +305,45 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 
 .twd{display:inline-block;margin-left:4px;font-size:.78em;font-weight:600;color:var(--ok);white-space:nowrap}
 
+/* 交通：一天一頁＋線路圖示 */
+.tlegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.82rem;color:var(--muted)}
+.tlegend i{font-style:normal;margin-right:3px}
+.tlegend .tl-note{font-size:.76rem}
+.ttabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ttabs button{font:inherit;cursor:pointer;text-align:left;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);line-height:1.3}
+.ttabs button b{display:block;font-size:.88rem}
+.ttabs button span{font-size:.74rem;color:var(--muted)}
+.ttabs button[aria-selected="true"]{background:var(--xmas-red);border-color:var(--xmas-red);color:#fff}
+.ttabs button[aria-selected="true"] span{color:#e5edff}
+.tdays .tsum{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font-size:.88rem;color:var(--muted)}
+.tdays .tsum b{color:var(--ink);font-size:1.05rem}
+.tleg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:10px;box-shadow:var(--shadow)}
+.tleg .tn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--accent-soft);color:var(--accent)}
+.tleg .tt{font-weight:800;line-height:1.35}
+.tleg .tt small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
+.tleg .tf{text-align:right;font-weight:800;white-space:nowrap}
+.tleg .tf small{display:block;font-weight:600;color:var(--muted);font-size:.74rem}
+.tleg .chips{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tleg .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 5px;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff;background:var(--lc,#64748b)}
+.tleg .chip i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.92);font-size:.78rem}
+.tleg .chip.walk{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.tleg .chip.walk i{background:transparent}
+.tleg .arr{color:var(--muted);font-size:.8rem}
+.tleg .td{grid-column:2/-1;font-size:.86rem;line-height:1.5}
+.tleg .td .note{display:block;margin-top:2px}
+.tleg .td a{font-size:.8rem;font-weight:700}
+@media (max-width:560px){.tleg{grid-template-columns:auto minmax(0,1fr)}.tleg .tf{grid-column:2;text-align:left}}
+
+/* 天氣圖示 */
+.wxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0}
+.wxgrid div{display:grid;justify-items:center;text-align:center;gap:1px;padding:10px 6px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.wxgrid i{font-style:normal;font-size:1.6rem;line-height:1.1}
+.wxgrid b{font-size:1rem}
+.wxgrid span{font-size:.74rem;color:var(--muted)}
+.wxlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.wxlist li{display:flex;gap:10px;align-items:flex-start}
+.wxlist li>i{font-style:normal;font-size:1.3rem;line-height:1.3;flex:none}
+
 /* 每天的照片 */
 .day .dayph{margin:0;line-height:0;background:#111;display:grid;grid-template-columns:1fr}
 .day .dayph.two{grid-template-columns:1fr 1fr;gap:2px}
@@ -680,11 +719,10 @@ footer{margin-top:40px;padding-bottom:48px}
     <div class="eyebrow">交通</div>
     <h2>怎麼搭、搭什麼</h2>
     <p class="lede">用 Google 地圖查詢（2026-12-06），起點是 APA 山手大塚站前塔，時刻為日本時間的預定時刻表，不是即時班次。大塚在 JR 山手線上，大部分景點都能直達、不用轉車。</p>
-    <div class="tw"><table>
-      <thead><tr><th>日期</th><th>路段</th><th>搭什麼</th><th>時間</th><th>單程費用／人</th></tr></thead>
-      <tbody id="transitbody"></tbody>
-    </table></div>
-    <p class="hint">機場往返：Skyliner 到日暮里轉 JR 山手線，只轉一次車；Skyliner 是全車指定席。迪士尼那天搭 JR 巴士（東京站八重洲南口出發，回程到新宿 BUSTA），比在東京站轉京葉線少走很多。虎航在成田走第 2 航廈，以訂位確認信為準。</p>
+    <div class="tlegend" aria-label="圖示說明"><span><i>🚶</i>步行</span><span><i>🚆</i>JR／東武</span><span><i>🚄</i>Skyliner</span><span><i>🚇</i>地鐵</span><span><i>🚋</i>都電</span><span><i>🚌</i>巴士</span><span><i>🚝</i>迪士尼度假區線</span><span class="tl-note">色塊＝線路顏色</span></div>
+    <div class="ttabs" id="ttabs" role="tablist" aria-label="選擇哪一天"></div>
+    <div id="transitdays" class="tdays"></div>
+    <p class="hint">機場往返：Skyliner 到日暮里轉 JR 山手線，只轉一次車；Skyliner 是全車指定席（12/24、12/30 已買）。迪士尼那天早上走 JR 山手線→東京站轉京葉線→舞濱→迪士尼度假區線，開園前約 45 分到；晚上搭巴士到新宿 BUSTA 再轉山手線。</p>
   </section>
 
 
@@ -736,16 +774,19 @@ footer{margin-top:40px;padding-bottom:48px}
       <div class="card">
         <div class="eyebrow">東京 12 月平均（非預報）</div>
         <div class="thermo"><span class="big">12.9°</span><span class="lo">最高<br>最低 4.2°</span></div>
+        <div class="wxgrid"><div><i>🌡️</i><b>12.9°C</b><span>平均最高</span></div><div><i>🥶</i><b>4.2°C</b><span>平均最低</span></div><div><i>☔</i><b>36.5 mm</b><span>月降雨量</span></div><div><i>❄️</i><b>很少</b><span>下雪</span></div><div><i>💨</i><b>乾燥</b><span>皮膚、嘴唇</span></div></div>
         <p>月降雨量約 36.5 mm，雪很少見。出發前一週再看日本氣象廳或 tenki.jp 的實際預報。</p>
         <p class="note" style="margin-top:8px">資料：GoTokyo 東京 12 月天氣與穿著。</p>
       </div>
       <div class="card">
         <h3>行程怎麼看天氣</h3>
-        <ul style="margin:10px 0 0;padding-left:1.1em">
-          <li><b>最看天氣：</b>12/25 SHIBUYA SKY 屋頂、12/27 迪士尼海洋、12/28 早上淺草寺，都在戶外，海邊、高處體感更冷。帶暖暖包，雨天可在園內買雨衣。</li>
-          <li><b>影響小：</b>秋葉原、池袋、中野、澀谷 PARCO、晴空塔商場、東京車站動漫街，大多在室內。</li>
-          <li><b>穿搭：</b>保暖外套、手套、圍巾、帽子，洋蔥式穿法，進室內可脫。折疊傘放包包。</li>
-          <li><b>12/24 晚：</b>22 點多才到飯店，外套放隨身行李，不要托運。</li>
+        <ul class="wxlist">
+          <li><i>🏙️</i><span><b>最看天氣：</b>12/25 SHIBUYA SKY 屋頂、12/27 迪士尼海洋、12/28 早上淺草寺，都在戶外，海邊、高處體感更冷。帶暖暖包，雨天可在園內買雨衣。</span></li>
+          <li><i>🏬</i><span><b>影響小：</b>秋葉原、池袋、中野、澀谷 PARCO、晴空塔商場、東京車站動漫街，大多在室內。</span></li>
+          <li><i>🧥</i><span><b>穿搭：</b>保暖外套 🧤 手套 🧣 圍巾 🧢 帽子，洋蔥式穿法，進室內可脫。☂️ 折疊傘放包包。</span></li>
+          <li><i>💧</i><span><b>防乾燥：</b>護唇膏、乳液、口罩；飯店房間暖氣很乾，睡前放一條濕毛巾或跟櫃台借加濕器（有沒有要問）。多喝水。</span></li>
+          <li><i>🌇</i><span><b>天黑得早：</b>12 月東京日落約 16:30，SHIBUYA SKY 夕陽時段要抓這個時間。</span></li>
+          <li><i>🧳</i><span><b>12/24 晚：</b>22 點多才到飯店，外套放隨身行李，不要托運。</span></li>
         </ul>
       </div>
     </div>
@@ -1362,7 +1403,7 @@ const PL={
 };
 const LN={
   walk:['步行','--l-walk'],skyliner:['京成 Skyliner','--l-keisei'],yamanote:['JR 山手線','--l-jr'],saikyo:['JR 埼京線','--l-jr'],ginza:['銀座線','--l-ginza'],asakusa:['都營淺草線','--l-ginza'],
-  hibiya:['日比谷線','--l-hibiya'],hanzomon:['半藏門線','--l-tobu'],marunouchi:['丸之內線','--hot'],tobu:['東武晴空塔線','--l-tobu'],tozai:['東西線','--l-mono'],bus:['巴士','--l-mono'],keiyo:['JR 京葉線','--l-jr'],resort:['迪士尼度假區線','--l-mono'],toden:['都電荒川線','--ok']
+  hibiya:['日比谷線','--l-hibiya'],hanzomon:['半藏門線','--l-tobu'],marunouchi:['丸之內線','--hot'],tobu:['東武晴空塔線','--l-tobu'],tozai:['東西線','--l-mono'],bus:['巴士','--l-mono'],keiyo:['JR 京葉線','--l-keiyo'],resort:['迪士尼度假區線','--l-mono'],toden:['都電荒川線','--ok']
 };
 /* 每段：[起, 迄, 模式(r 大眾運輸／w 步行), 線路[], 出發時刻, 搭乘時間, 票價/人(數字或 null=未查), 票價文字, 備註(含步行分鐘)]；Google 地圖 2026-12-06 查 */
 const LEGS={
@@ -1690,7 +1731,24 @@ const T=[
 ['12/30','人形町 → 飯店','日比谷線→上野轉山手線','12:56 → 13:28','¥390'],
 ['12/30','飯店 → 成田 T2','山手線到日暮里，轉 Skyliner','14:06 → 15:01（或 14:21 → 15:21、14:44 → 15:42）','¥2,780']
 ];
-$('#transitbody').innerHTML=T.map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${esc(r[4])}</td></tr>`).join('');
+/* 交通：一天一頁，資料共用 LEGS（行程頁同一份） */
+const LICON={walk:'🚶',skyliner:'🚄',yamanote:'🚆',saikyo:'🚆',keiyo:'🚆',tobu:'🚆',ginza:'🚇',asakusa:'🚇',hibiya:'🚇',hanzomon:'🚇',marunouchi:'🚇',tozai:'🚇',toden:'🚋',bus:'🚌',resort:'🚝'};
+let tD=1;
+function renderTransit(){
+  const tabs=$('#ttabs'),box=$('#transitdays');if(!tabs||!box)return;
+  tabs.innerHTML=DAYS.map(d=>`<button type="button" role="tab" aria-selected="${d.n===tD}" data-n="${d.n}"><b>Day ${d.n} · ${d.date}（${d.wd}）</b><span>${LEGS[d.n].length} 段・${esc(d.title.split('：')[0].slice(0,14))}</span></button>`).join('');
+  const d=DAYS.find(x=>x.n===tD),L=LEGS[tD];
+  const fare=L.reduce((s,l)=>s+(l[6]||0),0),unk=L.some(l=>l[6]===null);
+  const rides=L.reduce((s,l)=>s+l[3].filter(k=>k!=='walk').length,0);
+  box.innerHTML=`<div class="tsum"><span><b>${L.length}</b> 段移動</span><span>搭車 <b>${rides}</b> 次</span><span>交通費 <b>¥${fare.toLocaleString()}${unk?'+':''}</b>／人</span></div>`+
+   L.map((l,i)=>{const a=PL[l[0]],b=PL[l[1]];
+    const chips=l[3].map(k=>{const ln=LN[k]||[k,'--l-walk'];return `<span class="chip${k==='walk'?' walk':''}" style="--lc:var(${ln[1]})"><i>${LICON[k]||'🚆'}</i>${esc(ln[0])}</span>`}).join('<span class="arr">›</span>');
+    return `<article class="tleg"><div class="tn">${i+1}</div><div class="tt">${esc(a.n)} → ${esc(b.n)}<small>出發 ${esc(l[4])}</small></div><div class="tf">${esc(l[7])}<small>單程／人</small></div>
+     <div class="chips">${chips}</div>
+     <div class="td">${esc(l[5])}${l[8]?`<span class="note">${esc(l[8])}</span>`:''}<a href="${openUrl(a.q,b.q,l[2],d.date,l[4])}" target="_blank" rel="noopener">${l[2]==='w'?'Google 地圖步行路線 ↗':'Google 地圖查這段 ↗'}</a></div></article>`}).join('');
+}
+$('#ttabs').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-n]');if(!b)return;tD=+b.dataset.n;renderTransit()});
+renderTransit();
 
 /* ---------- food table（暫不排入行程） ---------- */
 const order=['kiraku','matsuya','ponta','namiki','rokurinsha','mutekiya','aoba','imahan','dozeu'];
