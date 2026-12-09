@@ -530,7 +530,10 @@ footer{margin-top:40px;padding-bottom:48px}
 .eyebrow::before{content:"❄ ";color:var(--xmas-gold)}
 .brand::after{content:"🎄";font-size:1rem}
 .dcard .dphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.dcard::before{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.72))}
+.dcard::before{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.92) 100%)}
+.dcard h3,.dcard p,.dcard .go{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6)}
+.dcard p{opacity:1;font-weight:500}
+.dcard .tag{background:rgba(0,0,0,.55);backdrop-filter:none;border:1px solid rgba(255,255,255,.35)}
 .dcard .tag,.dcard h3,.dcard p,.dcard .go{z-index:2}
 .dcard .dcredit{position:absolute;right:10px;top:8px;z-index:2;font-size:.62rem;opacity:.75;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px}
 @media (prefers-reduced-motion: reduce){.baubles i{animation:none}}
