@@ -1688,7 +1688,10 @@ function goEat(mealId){
 }
 const paintWho=()=>document.querySelectorAll('#votename [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===vName)));paintWho();
 $('#votename').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;vName=b.dataset.who;try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}paintWho();setV('嗨 '+vName+'，可以投票了');renderEat()});
-setInterval(()=>{if(!$('#page-eat').hidden&&!vBusy&&VOTE_URL)loadVotes(true)},30000);
+/* 選餐廳頁、行程頁每 30 秒同步一次共用行程（分頁在背景時不跑，切回來馬上同步）；行程頁只有雲端有變才重畫 */
+const vPoll=()=>{if(document.hidden||vBusy||!VOTE_URL)return;if(!$('#page-eat').hidden||!$('#page-trip').hidden)loadVotes(true)};
+setInterval(vPoll,30000);
+document.addEventListener('visibilitychange',vPoll);
 if(VOTE_URL)loadVotes(true);
 $('#eattabs').addEventListener('click',e=>{const t=e.target.closest('[data-eatday]');if(!t)return;eatD=+t.dataset.eatday;renderEat()});
 $('#eatpanel').addEventListener('click',async e=>{
