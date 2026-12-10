@@ -1162,7 +1162,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="eat">
     <div class="eyebrow">選餐廳</div>
     <h2>每一餐吃哪家</h2>
-    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。<b>投票</b>：先在下面選你是 Kin 還是 Ming，再按「投這家」，大家的票都看得到（每人每餐一票，再按一次取消）。<b>排進我的行程</b>：只記在你自己的瀏覽器，行程頁那一餐會換成這家。代表菜依公開資料整理，以店家現場菜單為準；卡片照片來自 Wikimedia Commons（可自由使用的授權），左上角標明是「該店實拍」「同品牌其他分店」還是「示意照」；更多店內和餐點照片點「看照片」到 Tabelog 看。</p>
+    <p class="lede">每天一個按鈕，每一餐 2–6 家，都在當天景點附近（Tabelog 3.0 以上、CP 值優先，燒肉／和牛等較貴的標紅）。<b>投票</b>：先在下面選你是 Kin 還是 Ming，再按「投這家」，大家的票都看得到（每人每餐一票，再按一次取消）。<b>排進行程</b>：Kin 和 Ming 共用同一份（存在 Google 試算表），誰按都算，行程頁那一餐會換成這家。代表菜依公開資料整理，以店家現場菜單為準；卡片照片來自 Wikimedia Commons（可自由使用的授權），左上角標明是「該店實拍」「同品牌其他分店」還是「示意照」；更多店內和餐點照片點「看照片」到 Tabelog 看。</p>
     <div class="votebar"><span class="vlabel">你是誰</span><div class="vwho" id="votename" role="group" aria-label="選擇投票的人"><button type="button" data-who="Kin" aria-pressed="false">Kin</button><button type="button" data-who="Ming" aria-pressed="false">Ming</button></div><span class="note" id="votestatus" role="status"></span></div>
     <div class="daytabs" role="tablist" id="eattabs"></div>
     <div id="eatpanel"></div>
@@ -1394,7 +1394,10 @@ const EATNOTE={};
 const TIER={cheap:['平價','cheap'],mid:['中價',''],pricey:['價位較高','pricey']};
 const RKEY={kiraku:'kiraku',matsuya:'matsuya',ponta:'ponta',namiki:'namiki',rokurinsha:'rokurinsha',mutekiya:'mutekiya',aoba:'aoba',imahan:'imahan'}; // 有訂位資訊的店
 let picks={};try{picks=JSON.parse(localStorage.getItem('tokyo-eat-picks')||'{}')||{}}catch(e){picks={}}
-const pickOf=m=>{const v=picks[m.id];if(v==='')return null;if(typeof v==='string'&&m.opts.includes(v))return v;return m.def||null}; // '' = 使用者取消選擇
+/* 排進行程：Kin、Ming 共用，存在 Google 試算表 votes 工作表（名字欄寫「行程」，店家 none＝這餐不排）；雲端讀不到時用這台裝置的 tokyo-eat-picks */
+const PLAN_NAME='行程';
+let plan=null; // null＝還沒讀到雲端
+const pickOf=m=>{let v=picks[m.id];if(plan)v=m.id in plan?(plan[m.id]==='none'?'':plan[m.id]):undefined;if(v==='')return null;if(typeof v==='string'&&m.opts.includes(v))return v;return m.def||null}; // '' = 取消選擇
 const DAYLBL={kiraku:'12/25 晚',matsuya:'12/26 午',ponta:'12/26 晚',namiki:'12/28 午',rokurinsha:'12/28 晚',mutekiya:'12/29 午',aoba:'12/29 晚',imahan:'12/30 午',dozeu:'備選'};for(const k in DAYLBL)R[k].day=DAYLBL[k]; // 2026-12-06：Tabelog 3.5 以上、平價為主，貴的只有今半、ぽん多
 
 /* ---------- 補一張 Day 2 插圖（鳥居＋澀谷高樓） ---------- */
@@ -1646,23 +1649,37 @@ async function vcall(params){
   const r=await fetch(VOTE_URL+'?'+new URLSearchParams(params));
   if(!r.ok)throw new Error('HTTP '+r.status);
   const j=await r.json();if(!j.ok)throw new Error(j.error||'error');
-  gv=Array.isArray(j.votes)?j.votes.filter(v=>v&&typeof v.name==='string'&&typeof v.meal==='string'&&typeof v.shop==='string'):[];
+  const all=Array.isArray(j.votes)?j.votes.filter(v=>v&&typeof v.name==='string'&&typeof v.meal==='string'&&typeof v.shop==='string'):[];
+  gv=all.filter(v=>v.name!==PLAN_NAME);
+  const p={};all.filter(v=>v.name===PLAN_NAME).forEach(v=>{p[v.meal]=v.shop});
+  const changed=JSON.stringify(p)!==JSON.stringify(plan);plan=p;
+  try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v==='none'?'':v]))))}catch(e){}
+  if(changed)try{renderDay()}catch(e){}
+}
+/* 第一次開通：把這台裝置以前排的（雲端那餐還沒人排的）傳上去 */
+async function migratePicks(){
+  try{if(localStorage.getItem('tokyo-plan-up'))return}catch(e){return}
+  const old=picks,meals=Object.values(MEALS).flat();
+  for(const m of meals){const v=old[m.id];if(typeof v!=='string'||m.id in plan)continue;
+    if(v===''&&m.def||v&&m.opts.includes(v)&&v!==m.def){try{await vcall({action:'vote',name:PLAN_NAME,meal:m.id,shop:v===''?'none':v})}catch(e){return}}}
+  try{localStorage.setItem('tokyo-plan-up','1')}catch(e){}
+  renderEat();
 }
 async function loadVotes(quiet){
   if(!VOTE_URL){setV('投票功能還沒開通（等 Google 試算表網址）');return}
-  try{await vcall({});if(!quiet)setV(vName?'票數已更新':'先選你是 Kin 還是 Ming');renderEat()}catch(e){setV('讀不到票數，稍後再試')}
+  try{await vcall({});if(!quiet)setV(vName?'票數已更新':'先選你是 Kin 還是 Ming');renderEat();migratePicks()}catch(e){setV('讀不到票數，稍後再試')}
 }
 const votesOf=(meal,shop)=>gv.filter(v=>v.meal===meal&&v.shop===shop);
 function renderEat(){
   $('#eattabs').innerHTML=DAYS.map(d=>`<button class="dtab" role="tab" aria-selected="${d.n===eatD}" data-eatday="${d.n}"><b>Day ${d.n} · ${d.date}（${d.wd}）</b><span>${esc(d.title)}</span></button>`).join('');
   const ms=MEALS[eatD];
   if(!ms){$('#eatpanel').innerHTML=`<p class="note" style="margin-top:18px">${esc(EATNOTE[eatD]||'')}</p>`;return}
-  $('#eatpanel').innerHTML=ms.map(m=>{const cur=pickOf(m);return `<div class="emeal"><div class="emeal-hd" id="eat-${m.id}"><h3>${esc(m.label)}</h3><span class="sm">${esc(m.where)}</span>${cur?`<span class="sm">我的行程：<b>${esc(S[cur].n)}</b></span>`:''}${(()=>{const c={};gv.filter(v=>v.meal===m.id).forEach(v=>c[v.shop]=(c[v.shop]||0)+1);const mx=Math.max(0,...Object.values(c));const ld=Object.keys(c).filter(x=>c[x]===mx&&mx>0&&S[x]);return ld.length?`<span class="lead">最多票：${ld.map(x=>esc(S[x].n)).join('、')}（${mx} 票）</span>`:''})()}</div><div class="egrid">${m.opts.map(k=>{const s=S[k],on=k===cur;
+  $('#eatpanel').innerHTML=ms.map(m=>{const cur=pickOf(m);return `<div class="emeal"><div class="emeal-hd" id="eat-${m.id}"><h3>${esc(m.label)}</h3><span class="sm">${esc(m.where)}</span>${cur?`<span class="sm">共用行程：<b>${esc(S[cur].n)}</b></span>`:''}${(()=>{const c={};gv.filter(v=>v.meal===m.id).forEach(v=>c[v.shop]=(c[v.shop]||0)+1);const mx=Math.max(0,...Object.values(c));const ld=Object.keys(c).filter(x=>c[x]===mx&&mx>0&&S[x]);return ld.length?`<span class="lead">最多票：${ld.map(x=>esc(S[x].n)).join('、')}（${mx} 票）</span>`:''})()}</div><div class="egrid">${m.opts.map(k=>{const s=S[k],on=k===cur;
     const links=[];if(s.tb){links.push(`<a href="${TB(s.tb)}" target="_blank" rel="noopener">Tabelog</a>`,`<a href="${TB(s.tb)}dtlphotolst/" target="_blank" rel="noopener">看照片</a>`)}
     if(s.link)links.push(`<a href="${s.link}" target="_blank" rel="noopener">官方店鋪頁</a>`);links.push(`<a href="${gmap(s.map||s.n)}" target="_blank" rel="noopener">Google 地圖</a>`);
     const im=imgOf(k);
     const vc=votesOf(m.id,k).length,vmax=Math.max(0,...m.opts.map(x=>votesOf(m.id,x).length));
-    return `<article class="ecard${on?' on':''}${vc&&vc===vmax?' top':''}">${im?`<div class="ephoto${im.k==='logo'?' logo':''}"><img src="${im.img}" alt="${esc(s.n)}：${esc(IMGK[im.k])}" loading="lazy" decoding="async"><span class="kind ${im.k}">${IMGK[im.k]}</span></div><div class="ecredit">照片：${esc(im.by)}・<a href="${im.page}" target="_blank" rel="noopener">${esc(im.lic)}</a>（Wikimedia Commons）</div>`:''}<div class="nm">${esc(s.n)}</div>${zhN(k)?`<div class="zh">${esc(zhN(k))}</div>`:''}<div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span>${resTag(k)}${thrTag(k)}</div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b>${zhD(k)?`<span class="zh">中文：${esc(zhD(k))}</span>`:''}</p><div class="elinks">${links.join('')}</div>${(()=>{const vs=votesOf(m.id,k),mine=!!vName&&vs.some(v=>v.name===vName);return `<div class="ebtns"><button type="button" class="evote" data-meal="${m.id}" data-shop="${k}" aria-pressed="${mine}"${vBusy?' disabled':''}>${mine?'✓ 已投（再按取消）':'投這家'}・${vs.length} 票</button><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}">${on?'✓ 在我的行程':'排進我的行程'}</button></div>${vs.length?`<div class="voters">投票：${vs.map(v=>esc(v.name)).join('、')}</div>`:''}`})()}</article>`}).join('')}</div></div>`}).join('');
+    return `<article class="ecard${on?' on':''}${vc&&vc===vmax?' top':''}">${im?`<div class="ephoto${im.k==='logo'?' logo':''}"><img src="${im.img}" alt="${esc(s.n)}：${esc(IMGK[im.k])}" loading="lazy" decoding="async"><span class="kind ${im.k}">${IMGK[im.k]}</span></div><div class="ecredit">照片：${esc(im.by)}・<a href="${im.page}" target="_blank" rel="noopener">${esc(im.lic)}</a>（Wikimedia Commons）</div>`:''}<div class="nm">${esc(s.n)}</div>${zhN(k)?`<div class="zh">${esc(zhN(k))}</div>`:''}<div class="etags"><span class="etag sc">${s.score==='—'?'無 Tabelog 分數':'Tabelog '+esc(s.score)}</span><span class="etag ${TIER[s.tier][1]}">${TIER[s.tier][0]}</span><span class="etag">${esc(s.kind)}</span>${resTag(k)}${thrTag(k)}</div><p class="sm">價位 <b>${esc(s.price)}</b></p><p>${esc(s.intro)}</p><p class="sm">代表菜 <b>${esc(s.dish)}</b>${zhD(k)?`<span class="zh">中文：${esc(zhD(k))}</span>`:''}</p><div class="elinks">${links.join('')}</div>${(()=>{const vs=votesOf(m.id,k),mine=!!vName&&vs.some(v=>v.name===vName);return `<div class="ebtns"><button type="button" class="evote" data-meal="${m.id}" data-shop="${k}" aria-pressed="${mine}"${vBusy?' disabled':''}>${mine?'✓ 已投（再按取消）':'投這家'}・${vs.length} 票</button><button type="button" class="epick" data-meal="${m.id}" data-shop="${k}" aria-pressed="${on}"${vBusy?' disabled':''}>${on?'✓ 已排進行程（再按取消）':'排進行程'}</button></div>${vs.length?`<div class="voters">投票：${vs.map(v=>esc(v.name)).join('、')}</div>`:''}`})()}</article>`}).join('')}</div></div>`}).join('');
 }
 function goEat(mealId){
   if(mealId){const n=+String(mealId).replace(/^d(\d).*/,'$1');if(MEALS[n]||EATNOTE[n])eatD=n}
@@ -1672,6 +1689,7 @@ function goEat(mealId){
 const paintWho=()=>document.querySelectorAll('#votename [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===vName)));paintWho();
 $('#votename').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;vName=b.dataset.who;try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}paintWho();setV('嗨 '+vName+'，可以投票了');renderEat()});
 setInterval(()=>{if(!$('#page-eat').hidden&&!vBusy&&VOTE_URL)loadVotes(true)},30000);
+if(VOTE_URL)loadVotes(true);
 $('#eattabs').addEventListener('click',e=>{const t=e.target.closest('[data-eatday]');if(!t)return;eatD=+t.dataset.eatday;renderEat()});
 $('#eatpanel').addEventListener('click',async e=>{
   const vb=e.target.closest('.evote');
@@ -1685,9 +1703,13 @@ $('#eatpanel').addEventListener('click',async e=>{
     vBusy=false;renderEat();return;
   }
   const b=e.target.closest('.epick');if(!b)return;
-  const id=b.dataset.meal,k=b.dataset.shop,m=Object.values(MEALS).flat().find(x=>x.id===id);if(m&&pickOf(m)===k)picks[id]='';else picks[id]=k;
-  try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(picks))}catch(err){}
-  renderEat();renderDay()});
+  if(vBusy)return;
+  const id=b.dataset.meal,k=b.dataset.shop,m=Object.values(MEALS).flat().find(x=>x.id===id);const off=m&&pickOf(m)===k;
+  picks[id]=off?'':k;try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(picks))}catch(err){}
+  if(!plan||!VOTE_URL){renderEat();renderDay();setV('雲端讀不到，先記在這台裝置');return}
+  plan[id]=off?'none':k;vBusy=true;renderEat();renderDay();setV('存到共用行程…');
+  try{await vcall({action:'vote',name:PLAN_NAME,meal:id,shop:off?'none':k});setV(off?'已從共用行程拿掉':'已排進共用行程，兩人都看得到')}catch(err){setV('沒有存上去，請再按一次')}
+  vBusy=false;renderEat();renderDay()});
 
 /* ---------- 記事本：Kin 和 Ming 共用，存在 Google 試算表（vote-apps-script.gs 的 notes 工作表） ---------- */
 const NKEY='tokyo-notes-v1',NCACHE='tokyo-notes-shared-cache';
