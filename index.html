@@ -1654,7 +1654,7 @@ async function vcall(params){
   const p={};all.filter(v=>v.name===PLAN_NAME).forEach(v=>{p[v.meal]=v.shop});
   const changed=JSON.stringify(p)!==JSON.stringify(plan);plan=p;
   try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v==='none'?'':v]))))}catch(e){}
-  if(changed)try{renderDay()}catch(e){}
+  if(changed)try{renderEat();renderDay()}catch(e){}
 }
 /* 第一次開通：把這台裝置以前排的（雲端那餐還沒人排的）傳上去 */
 async function migratePicks(){
