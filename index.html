@@ -216,6 +216,23 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .tl .blogo.wide img{width:auto;max-width:84px}
 .tl .blogo b{font-size:.8rem;color:#111;white-space:nowrap}
 .tl .blogo.wide:not(.show) b{display:none}
+.tl .brands.compact .blogo{padding:3px;height:28px}
+.tl .brands.compact .blogo b{display:none}
+.tl .brands.compact .blogo.wide{padding:3px 6px}
+.srows{display:grid;gap:4px;margin:8px 0 2px}
+.srow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--surface-2);border:1px solid transparent}
+.srow[data-skey]{cursor:pointer}
+.srow[data-skey]:hover{border-color:var(--accent)}
+.srow.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.srow.opt{border:1px dashed var(--line)}
+.srow .lgs{display:flex;gap:3px;flex:none}
+.srow .lg{width:26px;height:26px;padding:2px;border-radius:6px;background:#fff;object-fit:contain}
+.srow .lg.wide{width:auto;max-width:76px}
+.srow .lg0{font-style:normal;width:26px;text-align:center}
+.srow .sn{display:flex;flex-direction:column;line-height:1.35;min-width:0;font-size:.9rem}
+.srow .sn small{color:var(--muted);font-size:.78rem}
+.srow .sn em{font-style:normal;font-size:.7rem;font-weight:700;margin-left:6px;padding:0 7px;border:1px dashed currentColor;border-radius:999px;opacity:.8}
+.srow .mapi2{font-style:normal;margin-left:auto;opacity:.6;flex:none}
 .tl .optag{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border-radius:999px;border:1px dashed currentColor;font-size:.75rem;font-weight:700;opacity:.8}
 .tl li.opt{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin:0 -10px}
 .tl .mwarn{display:block;margin-top:4px;font-size:.82rem;font-weight:700;color:#d97706}
@@ -1437,33 +1454,14 @@ ART.d7=`<svg viewBox="0 0 240 150" role="img" aria-label="鳥居與澀谷高樓"
 const DAYS=[
 {n:1,date:'12/24',wd:'四',title:'抵達，直接回飯店',art:'d1',tags:['飛行日'],items:[
  {map:{pin:'nrt'},t:'15:35',x:'台灣虎航 IT202 桃園 T1 起飛，19:35 落地成田 T2。'},
- {map:{leg:0},t:'20:43',x:'成田空港第2・第3航廈站搭 Skyliner，21:20 到日暮里，轉 JR 山手線到大塚。',go:'¥2,780／人（外國人網路優惠票 Skyliner 單程 ¥2,310）；下一班 21:03 → 22:01 到飯店'},
- {map:{pin:'hotel'},t:'21:42',x:'到 APA 山手大塚站前塔，先放行李。',go:'大塚站南口走 4 分（270 m）'},
+ {map:{leg:0},t:'20:43',br:['skyliner'],x:'成田空港第2・第3航廈站搭 Skyliner，21:20 到日暮里，轉 JR 山手線到大塚。',go:'¥2,780／人（外國人網路優惠票 Skyliner 單程 ¥2,310）；下一班 21:03 → 22:01 到飯店'},
+ {map:{pin:'hotel'},t:'21:42',br:['apa'],x:'到 APA 山手大塚站前塔，先放行李。',go:'大塚站南口走 4 分（270 m）'},
  {map:{w:['hotel','shimadaya']},t:'21:50',meal:'d1d',plan:'super_shimadaya',mt:'21:50–22:30',x:'晚餐：スーパーシマダヤ 大塚店買便當、熟食回飯店吃（開到 23:15）。',go:'飯店走 3 分（240 m）'}],meals:['super_shimadaya'],note:'到飯店已經 21 點多，這晚不排行程。'},
-{n:2,date:'12/25',wd:'五',title:'新宿・澀谷：3COINS、GU、UNIQLO、Seria＋任天堂、寶可夢',art:'d7',tags:['3COINS・Seria','購物','美景①'],items:[
- {map:{leg:0},t:'09:04',x:'出飯店，大塚 09:08 搭 JR 山手線到新宿，走到ヨドバシカメラ 新宿西口本店。',go:'09:27 到，全程 23 分（步行 10 分），¥210'},
- {map:{pin:'yodohobby'},t:'09:30',x:'ヨドバシカメラ 新宿西口本店 ホビー・おもちゃ館（9:30 開門）：2F 角色周邊、收藏玩具，3F 模型、鋼彈周邊用品，5F 扭蛋機台；旁邊還有遊戲館。10:50 往風雲児走。',go:'官網營業 9:30–22:00'},
- {map:{leg:1},t:'11:00',meal:'d2l',plan:'fuunji',mt:'11:00–12:00',x:'午餐：風雲児 新宿本店（雞白湯魚介沾麵，Tabelog 3.76，不到 ¥1,000；11:00 開門，無固定公休，不收訂位；開門前到排第一輪）。',go:'10:50 從ヨドバシ ホビー館走 7 分（450 m）'},
- {map:{leg:2},t:'12:00',br:['coins3'],x:'3COINS ルミネエスト新宿店（3F；平日 11:00–21:00，可辦退稅）：300 日圓雜貨、廚房、收納、小飾品。大約逛到 12:35。',go:'從風雲児走 12 分（800 m）；ルミネエスト在 JR 新宿站東口正上方'},
- {map:{leg:3},t:'12:40',br:['gu'],x:'GU 新宿フラッグス店（Flags 7F 女裝、8F 男裝・小物；Google 地圖 11:00–21:00）。',go:'從ルミネエスト走 3 分（220 m），就在旁邊的 Flags 大樓'},
- {map:{leg:4},t:'13:15',br:['uniqlo'],x:'UNIQLO 新宿本店（超大型店，1–3F 女裝・男裝・童裝；官網 10:00–22:00，可辦退稅，有 UTme! 客製 T 恤）。',go:'從 GU 走 5 分（350 m）'},
- {map:{leg:5},t:'14:00',br:['seria'],x:'新宿マルイ アネックス：4F セリア（100 日圓商店；平日 11:00–20:00），同一棟還有駿河屋 新宿マルイアネックス店（賈修二手 ¥4,900，12/08 網站）。14:35 前逛完。',go:'從 UNIQLO 新宿本店走 4 分（270 m，沿新宿通り）'},
- {map:{leg:6},t:'14:43',x:'新宿三丁目站搭副都心線到澀谷：澀谷十字路口、澀谷 PARCO 6F（JUMP SHOP 澀谷；任天堂 TOKYO、寶可夢中心 SHIBUYA、CAPCOM STORE 也在 PARCO，樓層以現場為準）。找公仔：Mandarake 渋谷店（渋谷 BEAM B2F）有極狐雷射推進型態 ¥9,350 起、オーバーレイデク（暗黑德庫）約 ¥15,400。16:10 前逛完，回到澀谷站正上方的 Scramble Square。',go:'14:38 從マルイ アネックス出發，14:56 到，全程 18 分（步行 11 分），¥180'},
- {map:{pin:'sky'},t:'16:20',x:'SHIBUYA SKY（門票已買，16:20 入場）：先上頂樓 SKY STAGE 看日落（約 16:30），17:00 後天全黑看夜景，大約待到 17:50。',go:'Scramble Square 14 樓入口，16:10 前到；手機準備好 QR code，頂樓風大要穿暖'},
- {map:{leg:7},t:'18:00',meal:'d2d',plan:'midori',mt:'18:00–19:30',x:'晚餐：梅丘寿司の美登利 渋谷店（Mark City 東館 4F，Tabelog 3.40，¥4,000–4,999）。TableCheck 訂 18:00（要選套餐、先付款；套餐用餐 90 分）。沒訂到就用 LINE 抽號碼牌（見訂房・訂位頁）。',go:'17:50 從 SHIBUYA SKY 走 4 分（300 m）'},
- {map:{leg:8},t:'19:39',x:'澀谷搭 JR 山手線直達大塚。',go:'19:33 從美登利出發，20:01 到飯店，全程 28 分，¥210'}],meals:['fuunji','midori']},
-{n:3,date:'12/26',wd:'六',title:'秋葉原動漫＋阿美橫町',art:'d3',tags:['動漫','扭蛋','鋼彈'],items:[
- {map:{leg:0},t:'09:02',x:'出飯店，大塚 09:06 搭 JR 山手線直達秋葉原，走到友都八喜 Akiba。',go:'09:28 到，全程 26 分（步行 8 分），¥210'},
- {map:{pin:'yodo'},t:'09:30',x:'友都八喜 Akiba（ヨドバシ Akiba，9:30 開門）：6 樓玩具、模型、鋼彈。'},
- {map:{leg:1},t:'10:30',x:'Animate 秋葉原（我英官方周邊；官網 1・2 號館每天 10:00–21:00）。',go:'從友都八喜走 7 分（450 m，沿中央通り）'},
- {map:{leg:2},t:'11:30',meal:'d3l',plan:'lemon_akiba',mt:'11:30–12:30',x:'午餐：牛たんの檸檬 秋葉原店（厚切牛舌，¥4,000–4,999；週六 11:30–15:00，可在日文版 Tabelog 免費線上訂位）。',go:'11:20 從 Animate 走 11 分（750 m）'},
- {map:{leg:3},t:'12:40',x:'駿河屋 秋葉原本館（外神田3-11-3）與駅前店，秋葉原扭蛋會館、一番くじ公式ショップ 秋葉原店（站前 1 分）、graniph atré 秋葉原店（atré 秋葉原1 3F，設計 T 恤、常有動漫聯名，10:00 開）。找公仔：Mandarake Complex、駿河屋、Jungle、Lashinbang 碰運氣。',go:'從牛たんの檸檬走 12 分（800 m）到駿河屋本館'},
- {map:{leg:4},t:'16:08',x:'末廣町站搭銀座線到上野廣小路，逛阿美橫町（藥妝、零食）。',go:'16:02 從駿河屋本館出發，16:14 到，全程 12 分（步行 11 分），¥180；用走的 17 分（1.2 km）'},
- {map:{leg:5},t:'17:30',meal:'d3d',plan:'ponta',mt:'17:30–19:00',x:'晚餐：ぽん多本家（1905，炸豬排，Tabelog 3.77；晚餐 ¥6,000–7,999；週六 16:30 開始、週一休，2 人以上可電話訂 +81 3-3831-2351）。',go:'17:15 從阿美橫町走 7 分（550 m）'},
- {map:{leg:6},t:'19:05',x:'御徒町搭 JR 山手線回大塚。',go:'全程 23 分，¥210'}],meals:['lemon_akiba','ponta']},
+{n:2,date:"12/25",wd:"五",title:"新宿・澀谷：3COINS、GU、UNIQLO、Seria＋任天堂、寶可夢",art:"d7",tags:["3COINS・Seria","購物","美景①"],items:[{map:{leg:0},t:"09:04",x:"出飯店，大塚 09:08 搭 JR 山手線到新宿，走到ヨドバシカメラ 新宿西口本店。",go:"09:27 到，全程 23 分（步行 10 分），¥210"},{map:{pin:"yodohobby"},t:"09:30",br:["yodobashi"],x:"ヨドバシカメラ 新宿西口本店 ホビー・おもちゃ館（9:30 開門）：2F 角色周邊、收藏玩具，3F 模型、鋼彈周邊用品，5F 扭蛋機台；旁邊還有遊戲館。10:50 往風雲児走。",go:"官網營業 9:30–22:00"},{map:{leg:1},t:"11:00",meal:"d2l",plan:"fuunji",mt:"11:00–12:00",x:"午餐：風雲児 新宿本店（雞白湯魚介沾麵，Tabelog 3.76，不到 ¥1,000；11:00 開門，無固定公休，不收訂位；開門前到排第一輪）。",go:"10:50 從ヨドバシ ホビー館走 7 分（450 m）"},{map:{leg:2},t:"12:00",x:"新宿東口・新宿三丁目逛街（12:00–14:35，照下面順序走，每段 3–5 分）",go:"從風雲児走 12 分（800 m）到ルミネエスト",stops:[{br:["coins3"],n:"3COINS ルミネエスト新宿店",d:"ルミネエスト 3F・平日 11:00–21:00・可辦退稅・12:00–12:35",pin:"lumineest"},{br:["gu"],n:"GU 新宿フラッグス店",d:"Flags 7F 女裝、8F 男裝・11:00–21:00（Google 地圖）・走 3 分",pin:"guflags"},{br:["uniqlo"],n:"UNIQLO 新宿本店",d:"1–3F 超大型店・官網 10:00–22:00・可辦退稅・走 5 分",pin:"uniqloshinjuku"},{br:["seria"],n:"Seria 新宿マルイ アネックス店",d:"4F・平日 11:00–20:00・走 4 分",pin:"maruiannex"},{br:["surugaya"],n:"駿河屋 新宿マルイアネックス店",d:"同一棟・賈修二手 ¥4,900（12/08 網站）"}]},{map:{leg:6},t:"14:43",x:"新宿三丁目站搭副都心線到澀谷，逛澀谷十字路口一帶（15:00–16:10，16:10 前回到 Scramble Square）",go:"14:38 從マルイ アネックス出發，14:56 到，全程 18 分（步行 11 分），¥180",stops:[{br:["parco","jump","nintendo","pokemon","capcom"],n:"澀谷 PARCO",d:"6F JUMP SHOP、Nintendo TOKYO、Pokémon Center SHIBUYA、CAPCOM STORE（樓層以現場為準）",pin:"parcoshibuya"},{br:["mandarake"],n:"まんだらけ 渋谷店",d:"渋谷 BEAM B2F・極狐雷射推進型態 ¥9,350 起、オーバーレイデク約 ¥15,400"},{br:["loft"],n:"澀谷 LOFT",opt:1,d:"文具、美妝、雜貨・官網 11:00–21:00（12/30 前照常）",pin:"loftshibuya"},{br:["donki"],n:"MEGA 唐吉訶德 澀谷本店",opt:1,d:"藥妝、零食、伴手禮・官網 24 小時",pin:"donkishibuya"}]},{map:{pin:"sky"},t:"16:20",br:["sky"],x:"SHIBUYA SKY（門票已買，16:20 入場）：先上頂樓 SKY STAGE 看日落（約 16:30），17:00 後天全黑看夜景，大約待到 17:50。",go:"Scramble Square 14 樓入口，16:10 前到；手機準備好 QR code，頂樓風大要穿暖"},{map:{leg:7},t:"18:00",meal:"d2d",plan:"midori",mt:"18:00–19:30",x:"晚餐：梅丘寿司の美登利 渋谷店（Mark City 東館 4F，Tabelog 3.40，¥4,000–4,999）。TableCheck 訂 18:00（要選套餐、先付款；套餐用餐 90 分）。沒訂到就用 LINE 抽號碼牌（見訂房・訂位頁）。",go:"17:50 從 SHIBUYA SKY 走 4 分（300 m）"},{map:{leg:8},t:"19:39",br:["apa"],x:"澀谷搭 JR 山手線直達大塚。",go:"19:33 從美登利出發，20:01 到飯店，全程 28 分，¥210"}],meals:["fuunji","midori"]},
+{n:3,date:"12/26",wd:"六",title:"秋葉原動漫＋阿美橫町藥妝",art:"d3",tags:["動漫","扭蛋","藥妝"],items:[{map:{leg:0},t:"09:02",x:"出飯店，大塚 09:06 搭 JR 山手線直達秋葉原，走到友都八喜 Akiba。",go:"09:28 到，全程 26 分（步行 8 分），¥210"},{map:{pin:"yodo"},t:"09:30",br:["yodobashi"],x:"友都八喜 Akiba（ヨドバシ Akiba，9:30 開門）：6 樓玩具、模型、鋼彈。"},{map:{leg:1},t:"10:30",br:["animate"],x:"Animate 秋葉原（我英官方周邊；官網 1・2 號館每天 10:00–21:00）。",go:"從友都八喜走 7 分（450 m，沿中央通り）"},{map:{leg:2},t:"11:30",meal:"d3l",plan:"lemon_akiba",mt:"11:30–12:30",x:"午餐：牛たんの檸檬 秋葉原店（厚切牛舌，¥4,000–4,999；週六 11:30–15:00，可在日文版 Tabelog 免費線上訂位）。",go:"11:20 從 Animate 走 11 分（750 m）"},{map:{leg:3},t:"12:40",x:"秋葉原電器街逛街（12:50–16:00）：找公仔、扭蛋、一番賞",go:"從牛たんの檸檬走 12 分（800 m）到駿河屋本館",stops:[{br:["surugaya"],n:"駿河屋 秋葉原本館・駅前店",d:"外神田3-11-3・二手公仔、模型",pin:"surugaya"},{br:["mandarake"],n:"まんだらけ コンプレックス",d:"二手動漫、公仔（另外 Jungle、Lashinbang 碰運氣）"},{br:["kuji"],n:"一番くじ公式ショップ 秋葉原店",d:"站前 1 分"},{br:["graniph"],n:"graniph atré 秋葉原店",d:"atré 秋葉原1 3F・設計 T 恤、常有動漫聯名・10:00 開"},{n:"秋葉原扭蛋會館",d:"上千台扭蛋機"},{br:["donki"],n:"唐吉訶德 秋葉原店",opt:1,d:"藥妝、零食・官網 24 小時（部分樓層時間不同）",pin:"donkiakiba"}]},{map:{leg:4},t:"16:08",x:"末廣町站搭銀座線到上野廣小路，逛阿美橫町（藥妝、零食，16:15–17:15）",go:"16:02 從駿河屋本館出發，16:14 到，全程 12 分（步行 11 分），¥180；用走的 17 分（1.2 km）",stops:[{br:["daikoku"],n:"大國藥妝 上野阿美橫店",d:"上野4-6-10・官網 09:35–22:50",pin:"daikoku"},{br:["matsukiyo"],n:"松本清 上野阿美橫 Part1 店",d:"上野4-10-16・阿美橫商店街官網 09:30–23:00",pin:"matsukiyo"}]},{map:{leg:5},t:"17:30",meal:"d3d",plan:"ponta",mt:"17:30–19:00",x:"晚餐：ぽん多本家（1905，炸豬排，Tabelog 3.77；晚餐 ¥6,000–7,999；週六 16:30 開始、週一休，2 人以上可電話訂 +81 3-3831-2351）。",go:"17:15 從阿美橫町走 7 分（550 m）"},{map:{leg:6},t:"19:05",br:["apa"],x:"御徒町搭 JR 山手線回大塚。",go:"全程 23 分，¥210"}],meals:["lemon_akiba","ponta"]},
 {n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
  {map:{leg:0},t:'07:02',x:'出飯店走到大塚站（約 4 分）。07:06 搭 JR 山手線（2 號月台，往上野・東京）到東京站 07:27，換 JR 京葉線（07:41，2 號月台，各站停車）到舞濱 07:56，走 4 分到度假區總站，08:04 搭迪士尼度假區線到「東京迪士尼海洋站」。',go:'08:13 到，比 9:00 開園早約 45 分；¥740（Google 地圖）'},
- {map:{pin:'tdsplaza'},t:'08:15',x:'到入口排隊等開園。先打開迪士尼 App，確認兩人的門票都已綁定、信用卡設好，開園一刷票就能馬上買 DPA。'},
+ {map:{pin:'tdsplaza'},t:'08:15',br:['disney'],x:'到入口排隊等開園。先打開迪士尼 App，確認兩人的門票都已綁定、信用卡設好，開園一刷票就能馬上買 DPA。'},
  {map:{pin:'fs'},t:'09:00',x:'開園（官網 12/27 營業 9:00–21:00）。入園後直接走到最深處的夢幻泉鄉；路上用迪士尼 App 買 DPA（怎麼買見下方「DPA 怎麼買」）。',go:'入口 → 夢幻泉鄉約走 15–20 分'},
  {map:{pin:'peterpan'},t:'09:20',x:'人氣第 3「小飛俠夢幻島歷險記」：趁早上一般排隊。'},
  {map:{pin:'frozen'},t:'10:30',x:'人氣第 1「安娜與艾莎的冰雪之旅」：用 DPA 入場。'},
@@ -1475,31 +1473,14 @@ const DAYS=[
  {map:{pin:'awf'},t:'20:30',x:'新年煙火「ニューデイ、ニュードリームス」（12/26–1/11 限定，約 5 分，全園都看得到；官網說地中海港灣水邊有些位置不好看，建議在美國海濱一帶看，離出口近）。',go:'20:40 走去巴士站，搭 21:10 巴士'},
  {map:{leg:1},t:'21:10',x:'迪士尼海洋搭巴士到新宿 BUSTA，再轉 JR 山手線回大塚。',go:'約 22:15 到大塚站，¥1,210'},
  {map:{pin:'torisho'},t:'22:15',meal:'d4d',plan:'tori_otsuka',mt:'22:15–23:15',x:'晚餐（宵夜）：鳥晶 大塚駅前店（燒鳥，Tabelog 3.35；週日 17:00–24:00，L.O. 23:00）。',go:'大塚站南口旁，吃完走 4 分回飯店'}],meals:['tds_zambini','tori_otsuka'],note:'12/25 是聖誕節最後一天，票價最高（¥12,400），過去兩年 12/25 的熱門設施等待時間都不比 12/27 短；12/29 最擠。巴士要不要預約未查。午餐在園內，晚餐回大塚吃燒鳥（L.O. 23:00，巴士晚到就改便利商店）。'},
-{n:5,date:'12/28',wd:'一',title:'淺草寺＋晴空塔商場＋東京車站動漫街',art:'d2',tags:['美景②','JUMP SHOP','寶可夢'],items:[
- {map:{leg:0},t:'08:06',x:'大塚搭山手線到上野，轉銀座線到淺草，一早逛雷門、淺草寺；仲見世通的店約 10 點才陸續開，想多睡可以晚一點出門。',go:'08:35 到，¥390'},
- {map:{leg:1},t:'12:00',meal:'d5l',plan:'hatsuogawa',mt:'12:00–13:15',x:'午餐：初小川（鰻魚飯，Tabelog 3.74，¥4,000–4,999；午餐 12:00–13:30、週三休，座位少，可電話訂、10 天前開放：03-3844-2723）。',go:'11:50 從雷門走 4 分（290 m）'},
- {map:{leg:2},t:'13:45',x:'淺草搭東武晴空塔線到押上：晴空塔商場 Solamachi（JUMP SHOP 4F、寶可夢中心等），不上展望台。',go:'從初小川出發全程約 12 分，¥160'},
- {map:{pin:'workmansola'},t:'14:30',opt:1,br:['workman'],x:'可選：Workman Colors 東京ソラマチ店（晴空塔商場 1F；官網 10:00–21:00）。平價的防風外套、刷毛、發熱褲、防潑水鞋，冬天很實用。',go:'就在 Solamachi 1 樓，不用多走'},
- {map:{leg:3},t:'15:30',x:'押上搭半藏門線，走到東京車站一番街「東京動漫人物街」（JUMP SHOP、寶可夢、吉卜力等角色店）。',go:'約 23 分，¥210'},
- {map:{pin:'rokurinsha'},t:'17:30',meal:'d5d',plan:'rokurinsha',mt:'17:30–18:15',x:'晚餐：六厘舎（沾麵，Tabelog 3.77，不到 ¥1,000），就在同一層的東京拉麵街，不收訂位、現場排。'},
- {map:{leg:4},t:'18:30',x:'東京站搭 JR 山手線直達大塚。',go:'全程 31 分，¥260'}],meals:['hatsuogawa','rokurinsha']},
-{n:6,date:'12/29',wd:'二',title:'池袋＋中野百老匯＋UNIQLO・GU',art:'d5',tags:['動漫','扭蛋','二手周邊'],items:[
- {map:{leg:0},t:'10:03',x:'大塚站前搭都電荒川線到東池袋四丁目：太陽城（寶可夢中心、扭蛋專賣店、南夢宮、一番くじ公式ショップ 總本店 World Import Mart 3F）、Animate 池袋本店、乙女路。',go:'5 分，¥170；直接走要 16 分'},
- {map:{pin:'workmanalpa'},t:'11:00',opt:1,br:['workman'],x:'可選：Workman Colors 池袋サンシャインシティアルパ店（Alpa 2F；官網 10:00–20:00，首都圈最大級）。平價防寒衣物、機能鞋。',go:'就在太陽城裡，逛完再走去 UNIQLO'},
- {map:{leg:1},t:'11:45',br:['uniqlo'],x:'UNIQLO 池袋サンシャイン60通り店（超大型店；官網 11:00–21:00，可辦退稅；12/29 正常營業）。',go:'從太陽城走 5 分（300 m，經 Animate 通り）'},
- {map:{leg:2},t:'12:30',meal:'d6l',plan:'ichiran_ikebukuro',mt:'12:30–13:15',x:'午餐：一蘭 池袋店（豚骨拉麵，¥1,000–1,999；09:30–22:45 全年無休，不收訂位）。',go:'12:25 從 UNIQLO 走 5 分（400 m）'},
- {map:{leg:3},t:'13:15',x:'池袋 PARCO：JUMP SHOP 池袋（B2F）、Bic Camera、P’PARCO B2F まんだらけ那由多（找公仔，賈修 ¥4,950）。',go:'從一蘭走 4 分（300 m）'},
- {map:{pin:'secondike'},t:'13:50',opt:1,br:['secondst'],x:'可選：2nd STREET 池袋P’パルコ店（P’PARCO B1；官網 11:00–21:00）。二手名牌、古著，可辦退稅（同店同一天未稅滿 ¥5,000）。',go:'和まんだらけ那由多同一棟 P’PARCO'},
- {map:{w:['ikeparco','guike']},t:'14:20',br:['gu'],x:'GU 池袋東口店（1–3F；Google 地圖 11:00–21:00，年末營業未查）。14:55 往池袋站走。',go:'從池袋 PARCO 走 4 分（270 m）'},
- {map:{leg:4},t:'15:04',x:'池袋搭山手線轉東西線到中野：中野百老匯（Mandarake 等二手動漫、模型；2F スペシャル館 找可動公仔）。',go:'21 分，¥340；年末營業時間未查'},
- {map:{leg:5},t:'19:00',meal:'d6d',plan:'yakuya',mt:'19:00–20:30',x:'晚餐：八九屋（燒鳥・もつ焼き，Tabelog 中野燒鳥第 1 名 3.53，晚 ¥3,000–3,999；週二 17:00–23:00，可電話訂 03-3387-8984；年末營業未確認）。',go:'18:50 從中野百老匯走 4 分（300 m）'},
- {map:{leg:6},t:'20:34',x:'中野搭東西線轉 JR 山手線回大塚。',go:'20:30 從八九屋出發，21:01 到飯店，全程 27 分，¥380'}],meals:['ichiran_ikebukuro','yakuya'],note:'中野百老匯很多店中午才開、晚上 8 點左右關，所以排在下午。晚餐八九屋建議先電話訂；伴手禮這天買齊。'},
+{n:5,date:"12/28",wd:"一",title:"淺草寺＋晴空塔商場＋東京車站動漫街",art:"d2",tags:["美景②","JUMP SHOP","寶可夢"],items:[{map:{leg:0},t:"08:06",x:"大塚搭山手線到上野，轉銀座線到淺草，一早逛雷門、淺草寺；仲見世通的店約 10 點才陸續開，想多睡可以晚一點出門。",go:"08:35 到，¥390",stops:[{n:"雷門・淺草寺・仲見世通",d:"早上人少好拍照",pin:"kaminarimon"},{br:["donki"],n:"唐吉訶德 淺草店",opt:1,d:"淺草2-10（國際通り旁）・24 小時（未核對官網）",pin:"donkiasakusa"}]},{map:{leg:1},t:"12:00",meal:"d5l",plan:"hatsuogawa",mt:"12:00–13:15",x:"午餐：初小川（鰻魚飯，Tabelog 3.74，¥4,000–4,999；午餐 12:00–13:30、週三休，座位少，可電話訂、10 天前開放：03-3844-2723）。",go:"11:50 從雷門走 4 分（290 m）"},{map:{leg:2},t:"13:45",x:"淺草搭東武晴空塔線到押上：晴空塔商場 Solamachi（不上展望台，13:55–15:20）",go:"從初小川出發全程約 12 分，¥160",stops:[{br:["jump"],n:"JUMP SHOP 東京晴空塔店",d:"Solamachi 4F"},{br:["pokemon"],n:"Pokémon Center SKYTREE TOWN",d:"Solamachi 4F（樓層以現場為準）"},{br:["workman"],n:"Workman Colors 東京ソラマチ店",opt:1,d:"1F・官網 10:00–21:00・平價防風外套、刷毛、發熱褲",pin:"workmansola"}]},{map:{leg:3},t:"15:30",br:["ichibangai"],x:"押上搭半藏門線，走到東京車站一番街「東京動漫人物街」（B1）",go:"約 23 分，¥210",stops:[{br:["jump"],n:"JUMP SHOP 東京站店"},{br:["pokemon"],n:"Pokémon Store 東京站店"},{br:["donguri"],n:"どんぐり共和国（吉卜力）"}]},{map:{pin:"rokurinsha"},t:"17:30",meal:"d5d",plan:"rokurinsha",mt:"17:30–18:15",br:["rokurinsha"],x:"晚餐：六厘舎（沾麵，Tabelog 3.77，不到 ¥1,000），就在同一層的東京拉麵街，不收訂位、現場排。"},{map:{leg:4},t:"18:30",br:["apa"],x:"東京站搭 JR 山手線直達大塚。",go:"全程 31 分，¥260"}],meals:["hatsuogawa","rokurinsha"]},
+{n:6,date:"12/29",wd:"二",title:"池袋＋中野百老匯＋UNIQLO・GU・藥妝",art:"d5",tags:["動漫","扭蛋","二手周邊"],items:[{map:{leg:0},t:"10:03",x:"大塚站前搭都電荒川線到東池袋四丁目，逛太陽城到サンシャイン60通り（10:20–12:25）",go:"5 分，¥170；直接走要 16 分",stops:[{br:["sunshine","pokemon"],n:"太陽城：Pokémon Center MEGA TOKYO",d:"太陽城 Alpa"},{br:["gashapon"],n:"太陽城：扭蛋專賣店"},{br:["kuji"],n:"一番くじ公式ショップ 總本店",d:"World Import Mart 3F"},{br:["workman"],n:"Workman Colors 池袋サンシャインシティアルパ店",opt:1,d:"Alpa 2F・官網 10:00–20:00・首都圈最大級",pin:"workmanalpa"},{br:["animate"],n:"Animate 池袋本店・乙女路",d:"太陽城旁"},{br:["uniqlo"],n:"UNIQLO 池袋サンシャイン60通り店",d:"超大型店・官網 11:00–21:00・可辦退稅・12/29 正常營業・11:45 左右",pin:"uniqlo60"},{br:["sundrug"],n:"Sundrug CARER 池袋陽光通店",opt:1,d:"東池袋1-21-1（UNIQLO 附近）・營業時間未查",pin:"sundrugike"}]},{map:{leg:2},t:"12:30",meal:"d6l",plan:"ichiran_ikebukuro",mt:"12:30–13:15",br:["ichiran"],x:"午餐：一蘭 池袋店（豚骨拉麵，¥1,000–1,999；09:30–22:45 全年無休，不收訂位）。",go:"12:25 從 UNIQLO 走 5 分（400 m）"},{map:{leg:3},t:"13:15",x:"池袋站東口逛街（13:15–14:55，14:55 往池袋站走）",go:"從一蘭走 4 分（300 m）到池袋 PARCO",stops:[{br:["parco","jump"],n:"池袋 PARCO：JUMP SHOP 池袋",d:"B2F",pin:"ikeparco"},{br:["mandarake"],n:"まんだらけ 那由多",d:"P’PARCO B2F・找公仔，賈修 ¥4,950"},{br:["secondst"],n:"2nd STREET 池袋P’パルコ店",opt:1,d:"P’PARCO B1・官網 11:00–21:00・二手名牌、古著、可辦退稅",pin:"secondike"},{br:["gu"],n:"GU 池袋東口店",d:"1–3F・11:00–21:00（Google 地圖）・從 PARCO 走 4 分",pin:"guike"},{br:["loft"],n:"池袋 LOFT",opt:1,d:"LINKS IKEBUKURO 9–12F・官網 10:00–21:00・雜貨、美妝",pin:"loftike"},{br:["bic"],n:"Bic Camera 池袋",d:"東口一帶"},{br:["cosme"],n:"@cosme STORE 池袋 LUMINE 店",opt:1,d:"在西口 LUMINE 7F・官網 11:00–21:00・要穿過車站",pin:"cosmeike"}]},{map:{leg:4},t:"15:04",br:["broadway","mandarake"],x:"池袋搭山手線轉東西線到中野：中野百老匯（Mandarake 等二手動漫、模型；2F スペシャル館 找可動公仔）。",go:"21 分，¥340；年末營業時間未查"},{map:{leg:5},t:"19:00",meal:"d6d",plan:"yakuya",mt:"19:00–20:30",x:"晚餐：八九屋（燒鳥・もつ焼き，Tabelog 中野燒鳥第 1 名 3.53，晚 ¥3,000–3,999；週二 17:00–23:00，可電話訂 03-3387-8984；年末營業未確認）。",go:"18:50 從中野百老匯走 4 分（300 m）"},{map:{leg:6},t:"20:34",br:["apa"],x:"中野搭東西線轉 JR 山手線回大塚。",go:"20:30 從八九屋出發，21:01 到飯店，全程 27 分，¥380"}],meals:["ichiran_ikebukuro","yakuya"],note:"中野百老匯很多店中午才開、晚上 8 點左右關，所以排在下午。晚餐八九屋建議先電話訂；伴手禮這天買齊。"},
 {n:7,date:'12/30',wd:'三',title:'人形町今半午餐，傍晚回家',art:'d6',tags:['回程日','壽喜燒'],items:[
- {map:{pin:'hotel'},t:'早上',x:'退房，行李寄放在飯店櫃台（寄放規定入住時問）。'},
+ {map:{pin:'hotel'},t:'早上',br:['apa'],x:'退房，行李寄放在飯店櫃台（寄放規定入住時問）。'},
  {map:{leg:0},t:'10:56',x:'大塚搭 JR 山手線轉日比谷線到人形町。',go:'11:29 到，全程 37 分，¥390'},
  {map:{pin:'imahan'},t:'11:30',meal:'d7l',plan:'imahan',mt:'11:30–12:50',x:'午餐：人形町今半 本店（1895，壽喜燒，Tabelog 3.67；午餐 ¥5,000–5,999；官網公告 12/30 正常營業，一定要先訂）。'},
  {map:{leg:1},t:'12:56',x:'人形町搭日比谷線轉 JR 山手線回大塚，回飯店拿行李。',go:'13:28 到，全程 36 分，¥390'},
- {map:{leg:2},t:'14:06',x:'從飯店出發：大塚搭山手線到日暮里，轉 Skyliner，15:01 到成田 T2。',go:'¥2,780；晚一點也可以 14:21（15:21 到）或 14:44（15:42 到）'},
+ {map:{leg:2},t:'14:06',br:['skyliner'],x:'從飯店出發：大塚搭山手線到日暮里，轉 Skyliner，15:01 到成田 T2。',go:'¥2,780；晚一點也可以 14:21（15:21 到）或 14:44（15:42 到）'},
  {map:{pin:'nrt'},t:'18:25',x:'台灣虎航 IT203 起飛，21:50 回到桃園。'}],meals:['imahan'],note:'LCC 櫃台通常起飛前 50 分鐘關閉，15 點多到機場很寬裕。'}
 ];
 /* ---------- 地點（q 給 Google 地圖查詢；c 為約略座標，只用來算直線距離） ---------- */
@@ -1558,7 +1539,36 @@ const BRAND={
   workman:{n:'Workman Colors',img:'https://www.workman.co.jp/wp-content/themes/workman_v1/img/common/logo_workman_colors_list.png',wide:1,show:1},
   secondst:{n:'2nd STREET',img:FAV('2ndstreet.jp')},
   coins3:{n:'3COINS',img:'https://www.palcloset.jp/shared/pc_pal/include_brand_3coins/images/logo.png',wide:1},
-  seria:{n:'Seria',img:'https://www.seria-group.com/assets/img/common/logo.svg',wide:1}
+  seria:{n:'Seria',img:'https://www.seria-group.com/assets/img/common/logo.svg',wide:1},
+  animate:{n:'Animate',img:FAV('animate.co.jp')},
+  yodobashi:{n:'Yodobashi',img:FAV('www.yodobashi.com')},
+  surugaya:{n:'駿河屋',img:FAV('suruga-ya.jp')},
+  mandarake:{n:'まんだらけ',img:FAV('mandarake.co.jp')},
+  bic:{n:'Bic Camera',img:FAV('www.biccamera.com')},
+  parco:{n:'PARCO',img:FAV('shibuya.parco.jp')},
+  jump:{n:'JUMP SHOP',img:FAV('www.shonenjump.com')},
+  nintendo:{n:'Nintendo',img:FAV('nintendo.com')},
+  pokemon:{n:'Pokémon Center',img:FAV('www.pokemoncenter-online.com')},
+  capcom:{n:'CAPCOM',img:FAV('www.capcom.co.jp')},
+  kuji:{n:'一番くじ',img:FAV('1kuji.com')},
+  graniph:{n:'graniph',img:FAV('graniph.com')},
+  gashapon:{n:'ガシャポン',img:FAV('gashapon.jp')},
+  donki:{n:'唐吉訶德',img:FAV('donki.com')},
+  loft:{n:'LOFT',img:FAV('loft.co.jp')},
+  cosme:{n:'@cosme',img:FAV('cosme.net')},
+  matsukiyo:{n:'松本清',img:FAV('www.matsukiyo.co.jp')},
+  daikoku:{n:'大國藥妝',img:FAV('daikokudrug.com')},
+  sundrug:{n:'Sundrug',img:FAV('sundrug.co.jp')},
+  ichiran:{n:'一蘭',img:FAV('ichiran.com')},
+  rokurinsha:{n:'六厘舎',img:FAV('rokurinsha.com')},
+  sunshine:{n:'Sunshine City',img:FAV('sunshinecity.jp')},
+  broadway:{n:'中野ブロードウェイ',img:FAV('nbw.jp')},
+  disney:{n:'Tokyo DisneySea',img:FAV('www.tokyodisneyresort.jp')},
+  sky:{n:'SHIBUYA SKY',img:FAV('shibuya-scramble-square.com')},
+  apa:{n:'APA Hotel',img:FAV('apahotel.com')},
+  skyliner:{n:'Skyliner',img:FAV('www.keisei.co.jp')},
+  ichibangai:{n:'東京駅一番街',img:FAV('www.tokyoeki-1bangai.co.jp')},
+  donguri:{n:'どんぐり共和国',img:FAV('benelic.com')}
 };
 const PIN={
   nrt:{n:'成田機場 第 2 航廈',q:'35.7731,140.3870',z:16},
@@ -1583,7 +1593,17 @@ const PIN={
   guike:{n:'GU 池袋東口店',q:'ジーユー 池袋東口店'},
   workmansola:{n:'Workman Colors 東京ソラマチ店',q:'Workman Colors 東京ソラマチ店'},
   workmanalpa:{n:'Workman Colors 池袋サンシャインシティアルパ店',q:'Workman Colors 池袋サンシャインシティアルパ店'},
-  secondike:{n:'2nd STREET 池袋P’パルコ店',q:'セカンドストリート 池袋P’パルコ店'}
+  secondike:{n:'2nd STREET 池袋P’パルコ店',q:'セカンドストリート 池袋P’パルコ店'},
+  parcoshibuya:{n:'澀谷 PARCO',q:'渋谷PARCO'},
+  loftshibuya:{n:'澀谷 LOFT',q:'澀谷LOFT 生活雜貨專門店'},
+  donkishibuya:{n:'MEGA 唐吉訶德 澀谷本店',q:'MEGAドン・キホーテ渋谷本店'},
+  daikoku:{n:'大國藥妝 上野阿美橫店',q:'ダイコクドラッグ 上野アメ横店'},
+  matsukiyo:{n:'松本清 上野阿美橫 Part1 店',q:'マツモトキヨシ 上野アメ横Part1店'},
+  donkiakiba:{n:'唐吉訶德 秋葉原店',q:'ドン・キホーテ 秋葉原店'},
+  donkiasakusa:{n:'唐吉訶德 淺草店',q:'ドン・キホーテ 浅草店'},
+  loftike:{n:'池袋 LOFT',q:'池袋ロフト'},
+  cosmeike:{n:'@cosme STORE 池袋 LUMINE 店',q:'@cosme STORE ルミネ池袋店'},
+  sundrugike:{n:'Sundrug CARER 池袋陽光通店',q:'サンドラッグ 池袋サンシャイン通り店'}
 };
 const LEGS={
 1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'20:43','20:43 → 21:20 日暮里 → 21:29 山手線 → 21:38 大塚 → 21:42 到飯店',2780,'¥2,780','只轉一次車；步行合計約 7 分；下一班 21:03 → 22:01']],
@@ -1697,8 +1717,11 @@ function tlItem(i,idx){
   const cur=m&&pickOf(m),diff=m&&i.plan&&cur!==i.plan;
   const sp=i.map,key=mapKey(sp,idx),L=LEGS[curD];
   const lt=!sp?'':sp.leg!=null?PL[L[sp.leg][0]].n+' → '+PL[L[sp.leg][1]].n:sp.pin?spot(sp.pin).n:spot(sp.w[0]).n+' → '+spot(sp.w[1]).n;
-  const brs=i.br?`<span class="brands">${i.br.map(b=>{const B=BRAND[b];return `<span class="blogo${B.wide?' wide':''}${B.show?' show':''}"><img src="${B.img}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${esc(B.n)}</b></span>`}).join('')}</span>`:'';
-  return `<li class="${m?'ml':''}${i.opt?' opt':''}${key?' tlgo'+(key===curKey?' sel':''):''}"${key?` data-key="${key}" data-idx="${idx}" tabindex="0" title="在地圖看：${esc(lt)}"`:''}><span class="t">${esc(i.t)}${key?`<i class="mapi" aria-hidden="true">${sp.pin?'📍':'🗺'}</i>`:''}</span><span>${m?`<span class="mtag">🍽 ${esc(m.label.replace('／宵夜',''))} ${esc(i.mt||'')}</span>`:''}${i.opt?'<span class="optag">可選</span>':''}${brs}${esc(i.opt?i.x.replace(/^可選：/,''):i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}${diff?`<span class="mwarn">⚠ 選餐廳目前排的是「${esc(cur?S[cur].n:'還沒選')}」，這裡的時間和路線還是照「${esc(S[i.plan].n)}」排</span>`:''}</span></li>`;
+  const st=i.stops||[];
+  const all=[...new Set([...(i.br||[]),...st.flatMap(s=>s.br||[])])];
+  const brs=all.length?`<span class="brands${st.length?' compact':''}">${all.map(b=>{const B=BRAND[b];return `<span class="blogo${B.wide?' wide':''}${B.show?' show':''}" title="${esc(B.n)}"><img src="${B.img}" alt="${esc(B.n)}" loading="lazy" referrerpolicy="no-referrer"><b>${esc(B.n)}</b></span>`}).join('')}</span>`:'';
+  const rows=st.length?`<div class="srows">${st.map((s,j)=>{const k=s.pin?'S'+idx+'-'+j:'';return `<div class="srow${s.opt?' opt':''}${k&&k===curKey?' sel':''}"${k?` data-skey="${k}" data-idx="${idx}" data-j="${j}" tabindex="0" title="在地圖看：${esc(s.n)}"`:''}><span class="lgs">${(s.br||[]).map(b=>`<img class="lg${BRAND[b].wide?' wide':''}" src="${BRAND[b].img}" alt="${esc(BRAND[b].n)}" loading="lazy" referrerpolicy="no-referrer">`).join('')||'<i class="lg0">🏬</i>'}</span><span class="sn"><b>${esc(s.n)}${s.opt?'<em>可選</em>':''}</b>${s.d?`<small>${esc(s.d)}</small>`:''}</span>${k?'<i class="mapi2">📍</i>':''}</div>`}).join('')}</div>`:'';
+  return `<li class="${m?'ml':''}${i.opt?' opt':''}${key?' tlgo'+(key===curKey?' sel':''):''}"${key?` data-key="${key}" data-idx="${idx}" tabindex="0" title="在地圖看：${esc(lt)}"`:''}><span class="t">${esc(i.t)}${key?`<i class="mapi" aria-hidden="true">${sp.pin?'📍':'🗺'}</i>`:''}</span><span>${m?`<span class="mtag">🍽 ${esc(m.label.replace('／宵夜',''))} ${esc(i.mt||'')}</span>`:''}${i.opt?'<span class="optag">可選</span>':''}${brs}${esc(i.opt?i.x.replace(/^可選：/,''):i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}${rows}${diff?`<span class="mwarn">⚠ 選餐廳目前排的是「${esc(cur?S[cur].n:'還沒選')}」，這裡的時間和路線還是照「${esc(S[i.plan].n)}」排</span>`:''}</span></li>`;
 }
 function renderDay(){
   const d=DAYS.find(x=>x.n===curD),L=LEGS[curD];
@@ -1736,7 +1759,15 @@ function showLeg(){
   document.querySelectorAll('.leg').forEach(e=>e.classList.toggle('sel',+e.dataset.i===curLeg));
   markSel();
 }
+function showStop(idx,j){
+  const d=DAYS.find(x=>x.n===curD),it=d.items[idx],s=it.stops[j],p=spot(s.pin);curKey='S'+idx+'-'+j;
+  $('#maptitle').textContent=`Day ${curD} ${it.t}：${s.n}`;
+  $('#mapsub').textContent='地點・點地圖可開 Google 地圖看詳細';
+  $('#gmap').src='https://maps.google.com/maps?q='+encodeURIComponent(p.q)+'&hl=zh-TW&z='+(p.z||17)+'&output=embed';
+  markSel();
+}
 function markSel(){
+  document.querySelectorAll('.srow[data-skey]').forEach(e=>e.classList.toggle('sel',e.dataset.skey===curKey));
   document.querySelectorAll('.leg').forEach(e=>e.classList.toggle('sel',curKey==='L'+e.dataset.i));
   document.querySelectorAll('.tl li[data-key]').forEach(e=>e.classList.toggle('sel',e.dataset.key===curKey));
 }
@@ -1756,11 +1787,13 @@ function showSpot(idx){
 }
 $('#daytabs').addEventListener('click',e=>{const t=e.target.closest('.dtab');if(!t)return;curD=+t.dataset.n;curLeg=0;renderDayTabs();renderDay()});
 const pickLeg=e=>{if(e.target.closest('a'))return;
+  const sr=e.target.closest('.srow[data-skey]');
+  if(sr){showStop(+sr.dataset.idx,+sr.dataset.j);const mb=$('.mapbox'),r=mb.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)mb.scrollIntoView({behavior:'smooth',block:'center'});return}
   const it=e.target.closest('.tl li[data-key]');
   if(it){const k=it.dataset.key;if(k[0]==='L'){curLeg=+k.slice(1);showLeg()}else showSpot(+it.dataset.idx);const mb=$('.mapbox'),r=mb.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)mb.scrollIntoView({behavior:'smooth',block:'center'});return}
   const li=e.target.closest('.leg');if(!li)return;curLeg=+li.dataset.i;showLeg()};
 $('#daypanel').addEventListener('click',pickLeg);
-$('#daypanel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if((e.target.closest('.leg')||e.target.closest('.tl li[data-key]'))&&!e.target.closest('a')){e.preventDefault();pickLeg(e)}}});
+$('#daypanel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if((e.target.closest('.leg')||e.target.closest('.tl li[data-key]')||e.target.closest('.srow[data-skey]'))&&!e.target.closest('a')){e.preventDefault();pickLeg(e)}}});
 renderDayTabs();renderDay();
 
 /* ---------- destination showcase ---------- */
