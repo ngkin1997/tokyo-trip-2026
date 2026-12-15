@@ -210,6 +210,14 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .tl .mapi{display:block;font-style:normal;font-size:.8rem;margin-top:2px;opacity:.55}
 .tl li.tlgo.sel .mapi,.tl li.tlgo:hover .mapi{opacity:1}
 .tl .mtag{display:inline-block;margin:0 6px 2px 0;padding:1px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:800;white-space:nowrap}
+.tl .brands{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px}
+.tl .blogo{display:inline-flex;align-items:center;gap:6px;height:28px;padding:3px 10px 3px 4px;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tl .blogo img{height:22px;width:22px;object-fit:contain;border-radius:4px}
+.tl .blogo.wide img{width:auto;max-width:84px}
+.tl .blogo b{font-size:.8rem;color:#111;white-space:nowrap}
+.tl .blogo.wide:not(.show) b{display:none}
+.tl .optag{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border-radius:999px;border:1px dashed currentColor;font-size:.75rem;font-weight:700;opacity:.8}
+.tl li.opt{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin:0 -10px}
 .tl .mwarn{display:block;margin-top:4px;font-size:.82rem;font-weight:700;color:#d97706}
 .mtime{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:.8rem;font-weight:800;white-space:nowrap}
 .meals{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px}
@@ -1436,10 +1444,10 @@ const DAYS=[
  {map:{leg:0},t:'09:04',x:'出飯店，大塚 09:08 搭 JR 山手線到新宿，走到ヨドバシカメラ 新宿西口本店。',go:'09:27 到，全程 23 分（步行 10 分），¥210'},
  {map:{pin:'yodohobby'},t:'09:30',x:'ヨドバシカメラ 新宿西口本店 ホビー・おもちゃ館（9:30 開門）：2F 角色周邊、收藏玩具，3F 模型、鋼彈周邊用品，5F 扭蛋機台；旁邊還有遊戲館。10:50 往風雲児走。',go:'官網營業 9:30–22:00'},
  {map:{leg:1},t:'11:00',meal:'d2l',plan:'fuunji',mt:'11:00–12:00',x:'午餐：風雲児 新宿本店（雞白湯魚介沾麵，Tabelog 3.76，不到 ¥1,000；11:00 開門，無固定公休，不收訂位；開門前到排第一輪）。',go:'10:50 從ヨドバシ ホビー館走 7 分（450 m）'},
- {map:{leg:2},t:'12:00',x:'3COINS ルミネエスト新宿店（3F；平日 11:00–21:00，可辦退稅）：300 日圓雜貨、廚房、收納、小飾品。大約逛到 12:35。',go:'從風雲児走 12 分（800 m）；ルミネエスト在 JR 新宿站東口正上方'},
- {map:{leg:3},t:'12:40',x:'👕 GU 新宿フラッグス店（Flags 7F 女裝、8F 男裝・小物；Google 地圖 11:00–21:00）。',go:'從ルミネエスト走 3 分（220 m），就在旁邊的 Flags 大樓'},
- {map:{leg:4},t:'13:15',x:'👕 UNIQLO 新宿本店（超大型店，1–3F 女裝・男裝・童裝；官網 10:00–22:00，可辦退稅，有 UTme! 客製 T 恤）。',go:'從 GU 走 5 分（350 m）'},
- {map:{leg:5},t:'14:00',x:'新宿マルイ アネックス：4F セリア（100 日圓商店；平日 11:00–20:00），同一棟還有駿河屋 新宿マルイアネックス店（賈修二手 ¥4,900，12/08 網站）。14:35 前逛完。',go:'從 UNIQLO 新宿本店走 4 分（270 m，沿新宿通り）'},
+ {map:{leg:2},t:'12:00',br:['coins3'],x:'3COINS ルミネエスト新宿店（3F；平日 11:00–21:00，可辦退稅）：300 日圓雜貨、廚房、收納、小飾品。大約逛到 12:35。',go:'從風雲児走 12 分（800 m）；ルミネエスト在 JR 新宿站東口正上方'},
+ {map:{leg:3},t:'12:40',br:['gu'],x:'GU 新宿フラッグス店（Flags 7F 女裝、8F 男裝・小物；Google 地圖 11:00–21:00）。',go:'從ルミネエスト走 3 分（220 m），就在旁邊的 Flags 大樓'},
+ {map:{leg:4},t:'13:15',br:['uniqlo'],x:'UNIQLO 新宿本店（超大型店，1–3F 女裝・男裝・童裝；官網 10:00–22:00，可辦退稅，有 UTme! 客製 T 恤）。',go:'從 GU 走 5 分（350 m）'},
+ {map:{leg:5},t:'14:00',br:['seria'],x:'新宿マルイ アネックス：4F セリア（100 日圓商店；平日 11:00–20:00），同一棟還有駿河屋 新宿マルイアネックス店（賈修二手 ¥4,900，12/08 網站）。14:35 前逛完。',go:'從 UNIQLO 新宿本店走 4 分（270 m，沿新宿通り）'},
  {map:{leg:6},t:'14:43',x:'新宿三丁目站搭副都心線到澀谷：澀谷十字路口、澀谷 PARCO 6F（JUMP SHOP 澀谷；任天堂 TOKYO、寶可夢中心 SHIBUYA、CAPCOM STORE 也在 PARCO，樓層以現場為準）。找公仔：Mandarake 渋谷店（渋谷 BEAM B2F）有極狐雷射推進型態 ¥9,350 起、オーバーレイデク（暗黑德庫）約 ¥15,400。16:10 前逛完，回到澀谷站正上方的 Scramble Square。',go:'14:38 從マルイ アネックス出發，14:56 到，全程 18 分（步行 11 分），¥180'},
  {map:{pin:'sky'},t:'16:20',x:'SHIBUYA SKY（門票已買，16:20 入場）：先上頂樓 SKY STAGE 看日落（約 16:30），17:00 後天全黑看夜景，大約待到 17:50。',go:'Scramble Square 14 樓入口，16:10 前到；手機準備好 QR code，頂樓風大要穿暖'},
  {map:{leg:7},t:'18:00',meal:'d2d',plan:'midori',mt:'18:00–19:30',x:'晚餐：梅丘寿司の美登利 渋谷店（Mark City 東館 4F，Tabelog 3.40，¥4,000–4,999）。TableCheck 訂 18:00（要選套餐、先付款；套餐用餐 90 分）。沒訂到就用 LINE 抽號碼牌（見訂房・訂位頁）。',go:'17:50 從 SHIBUYA SKY 走 4 分（300 m）'},
@@ -1471,15 +1479,18 @@ const DAYS=[
  {map:{leg:0},t:'08:06',x:'大塚搭山手線到上野，轉銀座線到淺草，一早逛雷門、淺草寺；仲見世通的店約 10 點才陸續開，想多睡可以晚一點出門。',go:'08:35 到，¥390'},
  {map:{leg:1},t:'12:00',meal:'d5l',plan:'hatsuogawa',mt:'12:00–13:15',x:'午餐：初小川（鰻魚飯，Tabelog 3.74，¥4,000–4,999；午餐 12:00–13:30、週三休，座位少，可電話訂、10 天前開放：03-3844-2723）。',go:'11:50 從雷門走 4 分（290 m）'},
  {map:{leg:2},t:'13:45',x:'淺草搭東武晴空塔線到押上：晴空塔商場 Solamachi（JUMP SHOP 4F、寶可夢中心等），不上展望台。',go:'從初小川出發全程約 12 分，¥160'},
+ {map:{pin:'workmansola'},t:'14:30',opt:1,br:['workman'],x:'可選：Workman Colors 東京ソラマチ店（晴空塔商場 1F；官網 10:00–21:00）。平價的防風外套、刷毛、發熱褲、防潑水鞋，冬天很實用。',go:'就在 Solamachi 1 樓，不用多走'},
  {map:{leg:3},t:'15:30',x:'押上搭半藏門線，走到東京車站一番街「東京動漫人物街」（JUMP SHOP、寶可夢、吉卜力等角色店）。',go:'約 23 分，¥210'},
  {map:{pin:'rokurinsha'},t:'17:30',meal:'d5d',plan:'rokurinsha',mt:'17:30–18:15',x:'晚餐：六厘舎（沾麵，Tabelog 3.77，不到 ¥1,000），就在同一層的東京拉麵街，不收訂位、現場排。'},
  {map:{leg:4},t:'18:30',x:'東京站搭 JR 山手線直達大塚。',go:'全程 31 分，¥260'}],meals:['hatsuogawa','rokurinsha']},
 {n:6,date:'12/29',wd:'二',title:'池袋＋中野百老匯＋UNIQLO・GU',art:'d5',tags:['動漫','扭蛋','二手周邊'],items:[
  {map:{leg:0},t:'10:03',x:'大塚站前搭都電荒川線到東池袋四丁目：太陽城（寶可夢中心、扭蛋專賣店、南夢宮、一番くじ公式ショップ 總本店 World Import Mart 3F）、Animate 池袋本店、乙女路。',go:'5 分，¥170；直接走要 16 分'},
- {map:{leg:1},t:'11:45',x:'👕 UNIQLO 池袋サンシャイン60通り店（超大型店；官網 11:00–21:00，可辦退稅；12/29 正常營業）。',go:'從太陽城走 5 分（300 m，經 Animate 通り）'},
+ {map:{pin:'workmanalpa'},t:'11:00',opt:1,br:['workman'],x:'可選：Workman Colors 池袋サンシャインシティアルパ店（Alpa 2F；官網 10:00–20:00，首都圈最大級）。平價防寒衣物、機能鞋。',go:'就在太陽城裡，逛完再走去 UNIQLO'},
+ {map:{leg:1},t:'11:45',br:['uniqlo'],x:'UNIQLO 池袋サンシャイン60通り店（超大型店；官網 11:00–21:00，可辦退稅；12/29 正常營業）。',go:'從太陽城走 5 分（300 m，經 Animate 通り）'},
  {map:{leg:2},t:'12:30',meal:'d6l',plan:'ichiran_ikebukuro',mt:'12:30–13:15',x:'午餐：一蘭 池袋店（豚骨拉麵，¥1,000–1,999；09:30–22:45 全年無休，不收訂位）。',go:'12:25 從 UNIQLO 走 5 分（400 m）'},
  {map:{leg:3},t:'13:15',x:'池袋 PARCO：JUMP SHOP 池袋（B2F）、Bic Camera、P’PARCO B2F まんだらけ那由多（找公仔，賈修 ¥4,950）。',go:'從一蘭走 4 分（300 m）'},
- {map:{w:['ikeparco','guike']},t:'14:20',x:'👕 GU 池袋東口店（1–3F；Google 地圖 11:00–21:00，年末營業未查）。14:55 往池袋站走。',go:'從池袋 PARCO 走 4 分（270 m）'},
+ {map:{pin:'secondike'},t:'13:50',opt:1,br:['secondst'],x:'可選：2nd STREET 池袋P’パルコ店（P’PARCO B1；官網 11:00–21:00）。二手名牌、古著，可辦退稅（同店同一天未稅滿 ¥5,000）。',go:'和まんだらけ那由多同一棟 P’PARCO'},
+ {map:{w:['ikeparco','guike']},t:'14:20',br:['gu'],x:'GU 池袋東口店（1–3F；Google 地圖 11:00–21:00，年末營業未查）。14:55 往池袋站走。',go:'從池袋 PARCO 走 4 分（270 m）'},
  {map:{leg:4},t:'15:04',x:'池袋搭山手線轉東西線到中野：中野百老匯（Mandarake 等二手動漫、模型；2F スペシャル館 找可動公仔）。',go:'21 分，¥340；年末營業時間未查'},
  {map:{leg:5},t:'19:00',meal:'d6d',plan:'yakuya',mt:'19:00–20:30',x:'晚餐：八九屋（燒鳥・もつ焼き，Tabelog 中野燒鳥第 1 名 3.53，晚 ¥3,000–3,999；週二 17:00–23:00，可電話訂 03-3387-8984；年末營業未確認）。',go:'18:50 從中野百老匯走 4 分（300 m）'},
  {map:{leg:6},t:'20:34',x:'中野搭東西線轉 JR 山手線回大塚。',go:'20:30 從八九屋出發，21:01 到飯店，全程 27 分，¥380'}],meals:['ichiran_ikebukuro','yakuya'],note:'中野百老匯很多店中午才開、晚上 8 點左右關，所以排在下午。晚餐八九屋建議先電話訂；伴手禮這天買齊。'},
@@ -1540,6 +1551,15 @@ const LN={
 };
 /* 每段：[起, 迄, 模式(r 大眾運輸／w 步行), 線路[], 出發時刻, 搭乘時間, 票價/人(數字或 null=未查), 票價文字, 備註(含步行分鐘)]；Google 地圖 2026-12-06 查 */
 /* 時間軸上「待在某地」的行程用的地點（Google 地圖 2026-12-15 逐一查過都是單一地點） */
+const FAV=d=>'https://www.google.com/s2/favicons?domain='+d+'&sz=64';
+const BRAND={
+  uniqlo:{n:'UNIQLO',img:FAV('uniqlo.com')},
+  gu:{n:'GU',img:FAV('gu-global.com')},
+  workman:{n:'Workman Colors',img:'https://www.workman.co.jp/wp-content/themes/workman_v1/img/common/logo_workman_colors_list.png',wide:1,show:1},
+  secondst:{n:'2nd STREET',img:FAV('2ndstreet.jp')},
+  coins3:{n:'3COINS',img:'https://www.palcloset.jp/shared/pc_pal/include_brand_3coins/images/logo.png',wide:1},
+  seria:{n:'Seria',img:'https://www.seria-group.com/assets/img/common/logo.svg',wide:1}
+};
 const PIN={
   nrt:{n:'成田機場 第 2 航廈',q:'35.7731,140.3870',z:16},
   hotel:{n:'APA 山手大塚站前塔',q:'アパホテル〈山手大塚駅前タワー〉'},
@@ -1560,7 +1580,10 @@ const PIN={
   torisho:{n:'鳥晶 大塚駅前店',q:'鳥晶 大塚駅前店'},
   rokurinsha:{n:'六厘舎（東京拉麵街）',q:'六厘舍 東京站東京拉麵街'},
   imahan:{n:'人形町今半 本店',q:'人形町今半 本店'},
-  guike:{n:'GU 池袋東口店',q:'ジーユー 池袋東口店'}
+  guike:{n:'GU 池袋東口店',q:'ジーユー 池袋東口店'},
+  workmansola:{n:'Workman Colors 東京ソラマチ店',q:'Workman Colors 東京ソラマチ店'},
+  workmanalpa:{n:'Workman Colors 池袋サンシャインシティアルパ店',q:'Workman Colors 池袋サンシャインシティアルパ店'},
+  secondike:{n:'2nd STREET 池袋P’パルコ店',q:'セカンドストリート 池袋P’パルコ店'}
 };
 const LEGS={
 1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'20:43','20:43 → 21:20 日暮里 → 21:29 山手線 → 21:38 大塚 → 21:42 到飯店',2780,'¥2,780','只轉一次車；步行合計約 7 分；下一班 21:03 → 22:01']],
@@ -1674,7 +1697,8 @@ function tlItem(i,idx){
   const cur=m&&pickOf(m),diff=m&&i.plan&&cur!==i.plan;
   const sp=i.map,key=mapKey(sp,idx),L=LEGS[curD];
   const lt=!sp?'':sp.leg!=null?PL[L[sp.leg][0]].n+' → '+PL[L[sp.leg][1]].n:sp.pin?spot(sp.pin).n:spot(sp.w[0]).n+' → '+spot(sp.w[1]).n;
-  return `<li class="${m?'ml':''}${key?' tlgo'+(key===curKey?' sel':''):''}"${key?` data-key="${key}" data-idx="${idx}" tabindex="0" title="在地圖看：${esc(lt)}"`:''}><span class="t">${esc(i.t)}${key?`<i class="mapi" aria-hidden="true">${sp.pin?'📍':'🗺'}</i>`:''}</span><span>${m?`<span class="mtag">🍽 ${esc(m.label.replace('／宵夜',''))} ${esc(i.mt||'')}</span>`:''}${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}${diff?`<span class="mwarn">⚠ 選餐廳目前排的是「${esc(cur?S[cur].n:'還沒選')}」，這裡的時間和路線還是照「${esc(S[i.plan].n)}」排</span>`:''}</span></li>`;
+  const brs=i.br?`<span class="brands">${i.br.map(b=>{const B=BRAND[b];return `<span class="blogo${B.wide?' wide':''}${B.show?' show':''}"><img src="${B.img}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${esc(B.n)}</b></span>`}).join('')}</span>`:'';
+  return `<li class="${m?'ml':''}${i.opt?' opt':''}${key?' tlgo'+(key===curKey?' sel':''):''}"${key?` data-key="${key}" data-idx="${idx}" tabindex="0" title="在地圖看：${esc(lt)}"`:''}><span class="t">${esc(i.t)}${key?`<i class="mapi" aria-hidden="true">${sp.pin?'📍':'🗺'}</i>`:''}</span><span>${m?`<span class="mtag">🍽 ${esc(m.label.replace('／宵夜',''))} ${esc(i.mt||'')}</span>`:''}${i.opt?'<span class="optag">可選</span>':''}${brs}${esc(i.opt?i.x.replace(/^可選：/,''):i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}${diff?`<span class="mwarn">⚠ 選餐廳目前排的是「${esc(cur?S[cur].n:'還沒選')}」，這裡的時間和路線還是照「${esc(S[i.plan].n)}」排</span>`:''}</span></li>`;
 }
 function renderDay(){
   const d=DAYS.find(x=>x.n===curD),L=LEGS[curD];
