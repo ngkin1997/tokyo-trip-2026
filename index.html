@@ -12,7 +12,7 @@
   --bg:#f4f6ff; --surface:#ffffff; --surface-2:#eef2ff; --ink:#0c1530; --muted:#4a5878; --line:#d9def0;
   --accent:#0369a1; --accent-soft:#e0f2fe; --hot:#c2410c; --hot-soft:#ffedd5; --ok:#047857; --ok-soft:#d1fae5;
   --warm:#f59e0b; --fuji:#818cf8; --sky1:#c7d2fe; --sky2:#fbcfe8; --water:#bae6fd; --park:#bbf7d0;
-  --l-ginza:#f39700; --l-hibiya:#8b9ca6; --l-jr:#6fae00; --l-keiyo:#c9252c; --l-tobu:#1f4aa8; --l-keisei:#1b5ea8; --l-walk:#7a8499; --l-mono:#4fb3c9;
+  --l-ginza:#f39700; --l-hibiya:#8b9ca6; --l-jr:#6fae00; --l-keiyo:#c9252c; --l-tobu:#1f4aa8; --l-keisei:#1b5ea8; --l-walk:#7a8499; --l-mono:#4fb3c9;--l-fukutoshin:#9c5e31;
   /* aurora + destination palette */
   --au-night:#0a0f2e; --au-magenta:#ff3d9a; --au-violet:#7c3aed; --au-cyan:#06b6d4; --au-orange:#fb923c; --au-blue:#3b82f6;
   --d-asakusa:#e11d48; --d-akiba:#a21caf; --d-sea:#0891b2; --d-ueno:#d97706; --d-ginza:#4338ca;
@@ -766,7 +766,7 @@ footer{margin-top:40px;padding-bottom:48px}
       <p class="lede">不是別人的評價，是這趟規劃時寫下的心願清單。</p>
     </div>
     <div class="wishes">
-      <figure class="wish" style="--wc:var(--d-ginza);margin:0"><q>聖誕節先去新宿京王的我英快閃店，再到澀谷 SHIBUYA SKY 看夕陽。</q><figcaption class="who"><i>2</i><span><b>Day 2 · 12/25</b>原宿・澀谷</span></figcaption></figure>
+      <figure class="wish" style="--wc:var(--d-ginza);margin:0"><q>聖誕節先在新宿逛 3COINS、Seria，再到澀谷 SHIBUYA SKY 看夕陽。</q><figcaption class="who"><i>2</i><span><b>Day 2 · 12/25</b>原宿・澀谷</span></figcaption></figure>
       <figure class="wish" style="--wc:var(--d-akiba);margin:0"><q>秋葉原一整天：Animate、駿河屋、友都八喜 6 樓的鋼彈，扭蛋轉到手軟。</q><figcaption class="who"><i>3</i><span><b>Day 3 · 12/26</b>秋葉原動漫日</span></figcaption></figure>
       <figure class="wish" style="--wc:var(--d-asakusa);margin:0"><q>池袋寶可夢中心、扭蛋店、Animate 本店，下午去中野百老匯挖寶。</q><figcaption class="who"><i>6</i><span><b>Day 6 · 12/29</b>池袋・中野</span></figcaption></figure>
       <figure class="wish" style="--wc:var(--d-sea);margin:0"><q>迪士尼海洋玩一整天，看完夜間表演再慢慢回飯店。</q><figcaption class="who"><i>4</i><span><b>Day 4 · 12/27</b>東京迪士尼海洋</span></figcaption></figure>
@@ -1392,7 +1392,7 @@ const thrTag=k=>THR[k]?`<a class="etag thr" href="#threads" data-goto="threads">
 const resTag=k=>{const r=RESL[resOf(k)];return `<span class="etag res-${r[1]}">${r[0]}${RESNOTE[k]?'：'+esc(RESNOTE[k]):''}</span>`};
 const MEALS={
  1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['conv_famima','conv_seven','conv_lawson3','super_delid','super_shimadaya','super_maruetsu','super_seiyu','tori_otsuka'],def:'conv_famima'}],
- 2:[{id:'d2l',label:'午餐',where:'新宿（京王百貨店我英快閃店附近）',opts:['ichiran_shinjuku','fuunji','nakamuraya','seiohtei','ushigoro']},
+ 2:[{id:'d2l',label:'午餐',where:'新宿（南口・東口一帶）',opts:['ichiran_shinjuku','fuunji','nakamuraya','seiohtei','ushigoro']},
     {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','ichiran_shibuya','kenick','midori','araiya','morimoto'],def:'kiraku'}],
  3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','honda','marugo','ethiopia','kubota','lemon_akiba'],def:'matsuya'},
     {id:'d3d',label:'晚餐',where:'上野・御徒町（阿美橫町逛完）',opts:['taimeiken','ichiran_ueno','yashima','fujiyoshi','ponta','bouya','yamabe','bunraku'],def:'ponta'}],
@@ -1425,12 +1425,12 @@ const DAYS=[
  {t:'20:43',x:'成田空港第2・第3航廈站搭 Skyliner，21:20 到日暮里，轉 JR 山手線到大塚。',go:'¥2,780／人（外國人網路優惠票 Skyliner 單程 ¥2,310）；下一班 21:03 → 22:01 到飯店'},
  {t:'21:42',x:'到 APA 山手大塚站前塔，先放行李。',go:'大塚站南口走 4 分（270 m）'},
  {t:'21:50',meal:'d1d',plan:'super_shimadaya',mt:'21:50–22:30',x:'晚餐：スーパーシマダヤ 大塚店買便當、熟食回飯店吃（開到 23:15）。',go:'飯店走 3 分（240 m）'}],meals:['super_shimadaya'],note:'到飯店已經 21 點多，這晚不排行程。'},
-{n:2,date:'12/25',wd:'五',title:'新宿・澀谷：我英快閃店＋任天堂、寶可夢',art:'d7',tags:['我的英雄學院','購物','美景①'],items:[
- {t:'09:36',x:'大塚搭 JR 山手線直達新宿。',go:'全程 21 分，¥210'},
- {t:'10:00',x:'京王百貨店 B1「我的英雄學院 聖誕市集」快閃店（12/25 最後一天，17:00 關門），之後逛京王、小田急百貨。'},
- {t:'11:20',meal:'d2l',plan:'fuunji',mt:'11:30–12:30',x:'午餐：風雲児 新宿本店（雞白湯魚介沾麵，Tabelog 3.76，不到 ¥1,000；11:00–15:00 無固定公休，不收訂位，人氣店要排隊，中午前到比較好）。',go:'從京王百貨店走 8 分（550 m）'},
- {t:'12:30',x:'吃完逛新宿：Bic Camera、駿河屋 新宿マルイアネックス店（賈修二手 ¥4,900，12/08 網站）。'},
- {t:'14:03',x:'新宿站搭 JR 山手線到澀谷：澀谷十字路口、澀谷 PARCO 6F（JUMP SHOP 澀谷；任天堂 TOKYO、寶可夢中心 SHIBUYA、CAPCOM STORE 也在 PARCO，樓層以現場為準）。找公仔：Mandarake 渋谷店（渋谷 BEAM B2F）有極狐雷射推進型態 ¥9,350 起、オーバーレイデク（暗黑德庫）約 ¥15,400。16:10 前逛完，回到澀谷站正上方的 Scramble Square。',go:'從風雲児出發全程 18 分（步行 12 分），¥200'},
+{n:2,date:'12/25',wd:'五',title:'新宿・澀谷：3COINS、Seria＋任天堂、寶可夢',art:'d7',tags:['3COINS・Seria','購物','美景①'],items:[
+ {t:'10:30',x:'出飯店，大塚搭 JR 山手線到新宿，走到風雲児（新宿站南口一帶）。',go:'全程約 25 分（步行 13 分），¥210'},
+ {t:'11:00',meal:'d2l',plan:'fuunji',mt:'11:00–12:00',x:'午餐：風雲児 新宿本店（雞白湯魚介沾麵，Tabelog 3.76，不到 ¥1,000；11:00 開門，無固定公休，不收訂位；開門就到排第一輪）。'},
+ {t:'12:00',x:'3COINS ルミネエスト新宿店（3F；平日 11:00–21:00，可辦退稅）：300 日圓雜貨、廚房、收納、小飾品。',go:'從風雲児走 13 分（850 m）；ルミネエスト在 JR 新宿站東口正上方'},
+ {t:'13:00',x:'新宿マルイ アネックス：4F セリア（100 日圓商店；平日 11:00–20:00），同一棟還有駿河屋 新宿マルイアネックス店（賈修二手 ¥4,900，12/08 網站）。',go:'從ルミネエスト走 7 分（500 m，沿新宿通り）'},
+ {t:'14:43',x:'新宿三丁目站搭副都心線到澀谷：澀谷十字路口、澀谷 PARCO 6F（JUMP SHOP 澀谷；任天堂 TOKYO、寶可夢中心 SHIBUYA、CAPCOM STORE 也在 PARCO，樓層以現場為準）。找公仔：Mandarake 渋谷店（渋谷 BEAM B2F）有極狐雷射推進型態 ¥9,350 起、オーバーレイデク（暗黑德庫）約 ¥15,400。16:10 前逛完，回到澀谷站正上方的 Scramble Square。',go:'14:38 從マルイ アネックス出發，14:56 到，全程 18 分（步行 11 分），¥180'},
  {t:'16:20',x:'SHIBUYA SKY（門票已買，16:20 入場）：先上頂樓 SKY STAGE 看日落（約 16:30），17:00 後天全黑看夜景，大約待到 17:50。',go:'Scramble Square 14 樓入口，16:10 前到；手機準備好 QR code，頂樓風大要穿暖'},
  {t:'18:00',meal:'d2d',plan:'midori',mt:'18:00–19:30',x:'晚餐：梅丘寿司の美登利 渋谷店（Mark City 東館 4F，Tabelog 3.40，¥4,000–4,999）。TableCheck 訂 18:00（要選套餐、先付款；套餐用餐 90 分）。沒訂到就用 LINE 抽號碼牌（見訂房・訂位頁）。',go:'17:50 從 SHIBUYA SKY 走 4 分（300 m）'},
  {t:'19:39',x:'澀谷搭 JR 山手線直達大塚。',go:'19:33 從美登利出發，20:01 到飯店，全程 28 分，¥210'}],meals:['fuunji','midori']},
@@ -1483,6 +1483,8 @@ const PL={
   nrt:{n:'成田機場 T2',q:'成田空港第2・第3ターミナル駅',c:[35.7731,140.3870]},
   hotel:{n:'APA 山手大塚站前塔',q:'アパホテル〈山手大塚駅前タワー〉',c:[35.7315,139.7263]},
   keio:{n:'京王百貨店 新宿店',q:'京王百貨店 新宿店',c:[35.6900,139.6990]},
+  lumineest:{n:'ルミネエスト新宿（3COINS）',q:'ルミネエスト新宿',c:[35.6915,139.7010]},
+  maruiannex:{n:'新宿マルイ アネックス（Seria）',q:'新宿マルイ アネックス',c:[35.6901,139.7059]},
   shibuya:{n:'澀谷十字路口・PARCO',q:'渋谷スクランブル交差点',c:[35.6595,139.7005]},
   sky:{n:'SHIBUYA SKY',q:'SHIBUYA SKY',c:[35.6585,139.7022]},
   parco:{n:'澀谷 PARCO',q:'渋谷PARCO',c:[35.6618,139.6987]},
@@ -1516,14 +1518,15 @@ const PL={
 };
 const LN={
   walk:['步行','--l-walk'],skyliner:['京成 Skyliner','--l-keisei'],yamanote:['JR 山手線','--l-jr'],saikyo:['JR 埼京線','--l-jr'],ginza:['銀座線','--l-ginza'],asakusa:['都營淺草線','--l-ginza'],
-  hibiya:['日比谷線','--l-hibiya'],hanzomon:['半藏門線','--l-tobu'],marunouchi:['丸之內線','--hot'],tobu:['東武晴空塔線','--l-tobu'],tozai:['東西線','--l-mono'],bus:['巴士','--l-mono'],keiyo:['JR 京葉線','--l-keiyo'],resort:['迪士尼度假區線','--l-mono'],toden:['都電荒川線','--ok']
+  hibiya:['日比谷線','--l-hibiya'],hanzomon:['半藏門線','--l-tobu'],marunouchi:['丸之內線','--hot'],fukutoshin:['副都心線','--l-fukutoshin'],tobu:['東武晴空塔線','--l-tobu'],tozai:['東西線','--l-mono'],bus:['巴士','--l-mono'],keiyo:['JR 京葉線','--l-keiyo'],resort:['迪士尼度假區線','--l-mono'],toden:['都電荒川線','--ok']
 };
 /* 每段：[起, 迄, 模式(r 大眾運輸／w 步行), 線路[], 出發時刻, 搭乘時間, 票價/人(數字或 null=未查), 票價文字, 備註(含步行分鐘)]；Google 地圖 2026-12-06 查 */
 const LEGS={
 1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'20:43','20:43 → 21:20 日暮里 → 21:29 山手線 → 21:38 大塚 → 21:42 到飯店',2780,'¥2,780','只轉一次車；步行合計約 7 分；下一班 21:03 → 22:01']],
-2:[['hotel','keio','r',['walk','yamanote','walk'],'09:32','大塚 09:36 → 新宿，全程 21 分',210,'¥210','步行合計 7 分；京王百貨店和新宿站西口相連'],
-   ['keio','fuunji','w',['walk'],'11:12','步行 8 分（550 m）',0,'免費','午餐風雲児，不收訂位要排'],
-   ['fuunji','shibuya','r',['walk','yamanote','walk'],'13:54','新宿 14:03 → 澀谷，全程 18 分',200,'¥200','步行合計 12 分；中間可先逛新宿'],
+2:[['hotel','fuunji','r',['walk','yamanote','walk'],'10:30','大塚 → 新宿，全程約 25 分',210,'¥210','步行合計 13 分；11:00 開門'],
+   ['fuunji','lumineest','w',['walk'],'12:00','步行 13 分（850 m）',0,'免費','3COINS 在ルミネエスト 3F'],
+   ['lumineest','maruiannex','w',['walk'],'13:00','步行 7 分（500 m）',0,'免費','Seria 在 4F，同棟有駿河屋'],
+   ['maruiannex','shibuya','r',['walk','fukutoshin','walk'],'14:38','新宿三丁目 14:43 → 澀谷，14:56 到，全程 18 分',180,'¥180','步行合計 11 分'],
    ['sky','midori','w',['walk'],'17:50','步行 4 分（300 m）',0,'免費','晚餐美登利，TableCheck 訂 18:00'],
    ['midori','hotel','r',['walk','yamanote','walk'],'19:33','澀谷 19:39 → 大塚，20:01 到飯店，全程 28 分',210,'¥210','步行合計 10 分']],
 3:[['hotel','akiba','r',['walk','yamanote','walk'],'09:32','大塚 09:36 → 秋葉原，全程 26 分',210,'¥210','步行合計 9 分；10:00 Animate 開門'],
@@ -1664,7 +1667,7 @@ renderDayTabs();renderDay();
 /* ---------- destination showcase ---------- */
 const DEST=[
  {n:3,ph:{"src":"https://upload.wikimedia.org/wikipedia/commons/f/f0/Electric_Town_Akihabara%2C_Tokyo.jpg","alt":"秋葉原電器街","by":"Marcus Herzog","lic":"CC BY-SA 2.0","page":"https://commons.wikimedia.org/wiki/File:Electric_Town_Akihabara,_Tokyo.jpg","pos":"50% 40%"},cls:'c-akiba',size:'big',art:'d3',tag:'Day 3 · 12/26',name:'秋葉原',txt:'Animate、駿河屋、友都八喜 6 樓鋼彈、扭蛋會館，傍晚阿美橫町掃藥妝零食。'},
- {n:2,ph:{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Sunset_in_Tokyo_city_from_Shibuya_Sky%2C_Tokyo%2C_Japan.jpg/960px-Sunset_in_Tokyo_city_from_Shibuya_Sky%2C_Tokyo%2C_Japan.jpg","alt":"SHIBUYA SKY 夕陽","by":"Joli Rumi","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sunset_in_Tokyo_city_from_Shibuya_Sky,_Tokyo,_Japan.jpg","pos":"50% 55%"},cls:'c-ginza',size:'',art:'d7',tag:'Day 2 · 12/25 聖誕節',name:'新宿・澀谷',txt:'京王我英快閃店最後一天、澀谷 PARCO 任天堂與寶可夢、SHIBUYA SKY 夕陽。'},
+ {n:2,ph:{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Sunset_in_Tokyo_city_from_Shibuya_Sky%2C_Tokyo%2C_Japan.jpg/960px-Sunset_in_Tokyo_city_from_Shibuya_Sky%2C_Tokyo%2C_Japan.jpg","alt":"SHIBUYA SKY 夕陽","by":"Joli Rumi","lic":"CC BY-SA 4.0","page":"https://commons.wikimedia.org/wiki/File:Sunset_in_Tokyo_city_from_Shibuya_Sky,_Tokyo,_Japan.jpg","pos":"50% 55%"},cls:'c-ginza',size:'',art:'d7',tag:'Day 2 · 12/25 聖誕節',name:'新宿・澀谷',txt:'新宿逛 3COINS、Seria，澀谷 PARCO 任天堂與寶可夢、SHIBUYA SKY 夕陽。'},
  {n:6,ph:{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Oostelijke_ingang_van_station_Ikebukuro_aan_de_zijde_van_Seibu-lijn_bij_nacht%2C_-zondag_20_maart_2022_21%EF%BC%9A05.jpg/960px-Oostelijke_ingang_van_station_Ikebukuro_aan_de_zijde_van_Seibu-lijn_bij_nacht%2C_-zondag_20_maart_2022_21%EF%BC%9A05.jpg","alt":"池袋站東口夜景","by":"あっかーI","lic":"CC BY 2.1 JP","page":"https://commons.wikimedia.org/wiki/File:Oostelijke_ingang_van_station_Ikebukuro_aan_de_zijde_van_Seibu-lijn_bij_nacht,_-zondag_20_maart_2022_21%EF%BC%9A05.jpg","pos":"50% 40%"},cls:'c-ueno',size:'',art:'d5',tag:'Day 6 · 12/29',name:'池袋・中野百老匯',txt:'太陽城寶可夢中心與扭蛋、Animate 池袋本店、乙女路，下午中野百老匯。'},
  {n:4,ph:{"src":"https://media1.tokyodisneyresort.jp/images/adventure/event/2840_thumbnail.jpg","alt":"東京迪士尼海洋 25 週年「Sparkling Jubilee」","by":"©Disney／東京迪士尼度假區官網","lic":"官方宣傳圖","page":"https://www.tokyodisneyresort.jp/tds/","pos":"50% 35%"},cls:'c-sea',size:'',art:'d4',tag:'Day 4 · 12/27',name:'迪士尼海洋',txt:'25 週年期間；開園前 45 分到，玩必玩 5 項，晚上看新年煙火。'},
  {n:5,ph:{"src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/The_Kaminarimon_at_Asakusa%3B_November_2008.jpg/960px-The_Kaminarimon_at_Asakusa%3B_November_2008.jpg","alt":"淺草寺 雷門大燈籠","by":"MIKI Yoshihito","lic":"CC BY 2.0","page":"https://commons.wikimedia.org/wiki/File:The_Kaminarimon_at_Asakusa;_November_2008.jpg","pos":"50% 45%"},cls:'c-asakusa',size:'',art:'d2',tag:'Day 5 · 12/28',name:'淺草・晴空塔・東京車站',txt:'早上淺草寺，晴空塔商場和東京車站動漫人物街逛 JUMP SHOP。'}
@@ -1922,9 +1925,9 @@ const T=[
 ['12/30','飯店 → 成田 T2','山手線到日暮里，轉 Skyliner','14:06 → 15:01（或 14:21 → 15:21、14:44 → 15:42）','¥2,780']
 ];
 /* 交通：一天一頁，資料共用 LEGS（行程頁同一份） */
-const LICON={walk:'🚶',skyliner:'🚄',yamanote:'🚆',saikyo:'🚆',keiyo:'🚆',tobu:'🚆',ginza:'🚇',asakusa:'🚇',hibiya:'🚇',hanzomon:'🚇',marunouchi:'🚇',tozai:'🚇',toden:'🚋',bus:'🚌',resort:'🚝'};
+const LICON={walk:'🚶',skyliner:'🚄',yamanote:'🚆',saikyo:'🚆',keiyo:'🚆',tobu:'🚆',ginza:'🚇',asakusa:'🚇',hibiya:'🚇',hanzomon:'🚇',marunouchi:'🚇',fukutoshin:'🚇',tozai:'🚇',toden:'🚋',bus:'🚌',resort:'🚝'};
 let tD=1;
-const STOPS={"1-0":["成田機場第 2・3 航廈站（京成線，B1）搭 Skyliner 往日暮里","日暮里轉 JR 山手線（往池袋方向）→ JR 大塚站南口，走 4 分到飯店"],"4-0":["飯店走到 JR 大塚站，搭山手線往上野・東京方向（2 號月台）","東京站轉 JR 京葉線 → 舞濱站 → 走到度假區總站轉迪士尼度假區線 → 東京迪士尼海洋站"],"4-1":["東京迪士尼海洋的巴士站，搭往新宿的巴士","新宿 BUSTA → JR 新宿站搭山手線往池袋方向 → JR 大塚站南口"],"7-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵日比谷線","人形町站 → 走到人形町今半 本店"],"7-1":["地鐵日比谷線人形町站，搭往上野方向 → 上野站轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"7-2":["飯店走到 JR 大塚站，搭山手線往上野方向 → 日暮里站轉京成 Skyliner","成田機場第 2・3 航廈站 → 第 2 航廈出境大廳"],"2-0":["飯店走到 JR 大塚站南口，搭山手線往池袋・新宿方向","JR 新宿站西口 → 京王百貨店（和西口相連）"],"2-1":["京王百貨店出發，往新宿站南口、甲州街道方向","走到代々木2丁目的風雲児（地下 1 樓）"],"2-2":["風雲児走回 JR 新宿站，搭山手線往澀谷・品川方向","JR 澀谷站 → 走到澀谷十字路口、澀谷 PARCO"],"2-3":["SHIBUYA SKY（澀谷 Scramble Square 頂樓）下樓出發","走到澀谷 Mark City 東館 4F 的美登利"],"2-4":["Mark City 直通 JR 澀谷站，搭山手線往新宿・池袋方向","JR 大塚站南口 → 走回飯店"],"3-0":["飯店走到 JR 大塚站南口，搭山手線往上野・東京方向","JR 秋葉原站電氣街口 → Animate 秋葉原"],"3-1":["Animate 秋葉原出發，穿過秋葉原站往昭和通り","走到神田佐久間町的牛たんの檸檬"],"3-2":["牛たんの檸檬出發","走到友都八喜 Akiba（秋葉原站東邊），再逛電器街一帶的駿河屋、扭蛋會館"],"3-3":["地鐵日比谷線秋葉原站，搭往上野方向","上野站 → 走到阿美橫町"],"3-4":["阿美橫町出發","走到上野 3 丁目的ぽん多本家"],"3-5":["JR 御徒町站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"5-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵銀座線往淺草","銀座線淺草站 → 走到雷門"],"5-1":["雷門出發","走到雷門 2 丁目的初小川"],"5-2":["初小川走到東武淺草站，搭東武晴空塔線","東京晴空塔站 → 直通晴空塔 Solamachi"],"5-3":["押上站搭地鐵半藏門線","走地下道到東京站八重洲口・東京車站一番街（東京動漫人物街在 B1）"],"5-4":["JR 東京站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"6-0":["都電荒川線「大塚站前」站（JR 大塚站南口前），往早稻田方向","東池袋四丁目站 → 走到池袋太陽城"],"6-1":["太陽城出發，走 Animate 通り往池袋站方向","東池袋 1 丁目的一蘭 池袋店"],"6-2":["一蘭出發，過明治通り","池袋 PARCO（池袋站東口旁）"],"6-3":["JR 池袋站搭山手線往新宿方向 → 高田馬場轉地鐵東西線往中野","中野站北口 → 直走中野太陽商店街到中野百老匯"],"6-4":["中野百老匯出發","走到中野 5 丁目的八九屋"],"6-5":["走到中野站，搭地鐵東西線 → 高田馬場轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"]};
+const STOPS={"1-0":["成田機場第 2・3 航廈站（京成線，B1）搭 Skyliner 往日暮里","日暮里轉 JR 山手線（往池袋方向）→ JR 大塚站南口，走 4 分到飯店"],"4-0":["飯店走到 JR 大塚站，搭山手線往上野・東京方向（2 號月台）","東京站轉 JR 京葉線 → 舞濱站 → 走到度假區總站轉迪士尼度假區線 → 東京迪士尼海洋站"],"4-1":["東京迪士尼海洋的巴士站，搭往新宿的巴士","新宿 BUSTA → JR 新宿站搭山手線往池袋方向 → JR 大塚站南口"],"7-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵日比谷線","人形町站 → 走到人形町今半 本店"],"7-1":["地鐵日比谷線人形町站，搭往上野方向 → 上野站轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"7-2":["飯店走到 JR 大塚站，搭山手線往上野方向 → 日暮里站轉京成 Skyliner","成田機場第 2・3 航廈站 → 第 2 航廈出境大廳"],"3-0":["飯店走到 JR 大塚站南口，搭山手線往上野・東京方向","JR 秋葉原站電氣街口 → Animate 秋葉原"],"3-1":["Animate 秋葉原出發，穿過秋葉原站往昭和通り","走到神田佐久間町的牛たんの檸檬"],"3-2":["牛たんの檸檬出發","走到友都八喜 Akiba（秋葉原站東邊），再逛電器街一帶的駿河屋、扭蛋會館"],"3-3":["地鐵日比谷線秋葉原站，搭往上野方向","上野站 → 走到阿美橫町"],"3-4":["阿美橫町出發","走到上野 3 丁目的ぽん多本家"],"3-5":["JR 御徒町站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"5-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵銀座線往淺草","銀座線淺草站 → 走到雷門"],"5-1":["雷門出發","走到雷門 2 丁目的初小川"],"5-2":["初小川走到東武淺草站，搭東武晴空塔線","東京晴空塔站 → 直通晴空塔 Solamachi"],"5-3":["押上站搭地鐵半藏門線","走地下道到東京站八重洲口・東京車站一番街（東京動漫人物街在 B1）"],"5-4":["JR 東京站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"6-0":["都電荒川線「大塚站前」站（JR 大塚站南口前），往早稻田方向","東池袋四丁目站 → 走到池袋太陽城"],"6-1":["太陽城出發，走 Animate 通り往池袋站方向","東池袋 1 丁目的一蘭 池袋店"],"6-2":["一蘭出發，過明治通り","池袋 PARCO（池袋站東口旁）"],"6-3":["JR 池袋站搭山手線往新宿方向 → 高田馬場轉地鐵東西線往中野","中野站北口 → 直走中野太陽商店街到中野百老匯"],"6-4":["中野百老匯出發","走到中野 5 丁目的八九屋"],"6-5":["走到中野站，搭地鐵東西線 → 高田馬場轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"2-0":["飯店走到 JR 大塚站南口，搭山手線往池袋・新宿方向","JR 新宿站南口 → 走到代々木2丁目的風雲児（地下 1 樓）"],"2-1":["風雲児出發，往新宿站東口方向","ルミネエスト新宿（JR 新宿站東口正上方）3F 3COINS"],"2-2":["ルミネエスト出發，沿新宿通り往新宿三丁目","新宿マルイ アネックス 4F セリア"],"2-3":["地鐵新宿三丁目站，搭副都心線往澀谷方向","澀谷站 → 走到澀谷十字路口、澀谷 PARCO"],"2-4":["SHIBUYA SKY（澀谷 Scramble Square 頂樓）下樓出發","走到澀谷 Mark City 東館 4F 的美登利"],"2-5":["Mark City 直通 JR 澀谷站，搭山手線往新宿・池袋方向","JR 大塚站南口 → 走回飯店"]};
 /* 每段交通時間：優先用「全程 N 分」，否則用出發到最後一個時刻，再不然抓「N 分」 */
 function legMin(l){const s=l[5];let m=s.match(/全程約?\s*(\d+)\s*分/);if(m)return +m[1];
   const ts=[...s.matchAll(/(\d{1,2}):(\d{2})/g)].map(x=>+x[1]*60+ +x[2]);const dep=/^\d{1,2}:\d{2}$/.test(l[4])?+l[4].slice(0,-3)*60+ +l[4].slice(-2):null;
