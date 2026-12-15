@@ -202,6 +202,13 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .tl .t{font-variant-numeric:tabular-nums;font-size:.85rem;font-weight:700;color:var(--accent);padding-top:2px}
 .tl .go{display:block;font-size:.82rem;color:var(--muted)}
 .tl li.ml{background:var(--accent-soft);border-radius:12px;padding:8px 10px;margin:0 -10px}
+.tl li.tlgo{cursor:pointer;border-radius:12px;padding:8px 10px;margin:0 -10px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.tl li.tlgo:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tl li.tlgo.ml:hover{background:color-mix(in srgb,var(--accent) 18%,var(--accent-soft))}
+.tl li.tlgo.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.tl li.tlgo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tl .mapi{display:block;font-style:normal;font-size:.8rem;margin-top:2px;opacity:.55}
+.tl li.tlgo.sel .mapi,.tl li.tlgo:hover .mapi{opacity:1}
 .tl .mtag{display:inline-block;margin:0 6px 2px 0;padding:1px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:800;white-space:nowrap}
 .tl .mwarn{display:block;margin-top:4px;font-size:.82rem;font-weight:700;color:#d97706}
 .mtime{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:.8rem;font-weight:800;white-space:nowrap}
@@ -746,7 +753,7 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="days">
     <div class="eyebrow">逐日行程＋地圖</div>
     <h2>七天怎麼排、怎麼走</h2>
-    <p class="lede">選 Day 1–7。左邊是當天行程和每一段交通（搭什麼、時刻、票價、距離），點任一段，右邊的 Google 地圖就顯示那段路線；地圖裡的公里數與時間是 Google 實際規劃。時刻、票價是 2026-12-06 從 APA 山手大塚站前塔出發查的預定時刻表，每段都選步行最少的走法並標出步行分鐘；「直線」距離由座標計算，僅供參考。以購物動漫為主，美景只留淺草寺和 SHIBUYA SKY；百年老店照當天路線排入，公休日已對過。</p>
+    <p class="lede">選 Day 1–7。左邊是當天行程和每一段交通（搭什麼、時刻、票價、距離），<b>點任一個行程（有 🗺 的）或任一段交通，右邊的 Google 地圖就換成那段路線</b>；地圖裡的公里數與時間是 Google 實際規劃。時刻、票價是 2026-12-06 從 APA 山手大塚站前塔出發查的預定時刻表，每段都選步行最少的走法並標出步行分鐘；「直線」距離由座標計算，僅供參考。以購物動漫為主，美景只留淺草寺和 SHIBUYA SKY；百年老店照當天路線排入，公休日已對過。</p>
     <div class="daytabs" role="tablist" id="daytabs"></div>
     <div class="dayview">
       <div id="daypanel"></div>
@@ -1436,11 +1443,12 @@ const DAYS=[
  {t:'18:00',meal:'d2d',plan:'midori',mt:'18:00–19:30',x:'晚餐：梅丘寿司の美登利 渋谷店（Mark City 東館 4F，Tabelog 3.40，¥4,000–4,999）。TableCheck 訂 18:00（要選套餐、先付款；套餐用餐 90 分）。沒訂到就用 LINE 抽號碼牌（見訂房・訂位頁）。',go:'17:50 從 SHIBUYA SKY 走 4 分（300 m）'},
  {t:'19:39',x:'澀谷搭 JR 山手線直達大塚。',go:'19:33 從美登利出發，20:01 到飯店，全程 28 分，¥210'}],meals:['fuunji','midori']},
 {n:3,date:'12/26',wd:'六',title:'秋葉原動漫＋阿美橫町',art:'d3',tags:['動漫','扭蛋','鋼彈'],items:[
- {t:'09:36',x:'大塚搭 JR 山手線直達秋葉原。',go:'飯店到 Animate 全程 26 分，¥210'},
- {t:'10:00',x:'Animate 秋葉原（我英官方周邊）。'},
+ {t:'09:02',x:'出飯店，大塚 09:06 搭 JR 山手線直達秋葉原，走到友都八喜 Akiba。',go:'09:28 到，全程 26 分（步行 8 分），¥210'},
+ {t:'09:30',x:'友都八喜 Akiba（ヨドバシ Akiba，9:30 開門）：6 樓玩具、模型、鋼彈。'},
+ {t:'10:30',x:'Animate 秋葉原（我英官方周邊；官網 1・2 號館每天 10:00–21:00）。',go:'從友都八喜走 7 分（450 m，沿中央通り）'},
  {t:'11:30',meal:'d3l',plan:'lemon_akiba',mt:'11:30–12:30',x:'午餐：牛たんの檸檬 秋葉原店（厚切牛舌，¥4,000–4,999；週六 11:30–15:00，可在日文版 Tabelog 免費線上訂位）。',go:'11:20 從 Animate 走 11 分（750 m）'},
- {t:'12:40',x:'駿河屋 本館與駅前店，友都八喜 Akiba 6 樓（模型、鋼彈），秋葉原扭蛋會館、一番くじ公式ショップ 秋葉原店（站前 1 分）、graniph atré 秋葉原店（atré 秋葉原1 3F，設計 T 恤、常有動漫聯名，10:00 開）。找公仔：Mandarake Complex、駿河屋、Jungle、Lashinbang 碰運氣。'},
- {t:'16:05',x:'秋葉原搭日比谷線到上野，逛阿美橫町（藥妝、零食）。',go:'13 分，¥180；也可搭山手線 12 分'},
+ {t:'12:40',x:'駿河屋 秋葉原本館（外神田3-11-3）與駅前店，秋葉原扭蛋會館、一番くじ公式ショップ 秋葉原店（站前 1 分）、graniph atré 秋葉原店（atré 秋葉原1 3F，設計 T 恤、常有動漫聯名，10:00 開）。找公仔：Mandarake Complex、駿河屋、Jungle、Lashinbang 碰運氣。',go:'從牛たんの檸檬走 12 分（800 m）到駿河屋本館'},
+ {t:'16:08',x:'末廣町站搭銀座線到上野廣小路，逛阿美橫町（藥妝、零食）。',go:'16:02 從駿河屋本館出發，16:14 到，全程 12 分（步行 11 分），¥180；用走的 17 分（1.2 km）'},
  {t:'17:30',meal:'d3d',plan:'ponta',mt:'17:30–19:00',x:'晚餐：ぽん多本家（1905，炸豬排，Tabelog 3.77；晚餐 ¥6,000–7,999；週六 16:30 開始、週一休，2 人以上可電話訂 +81 3-3831-2351）。',go:'17:15 從阿美橫町走 7 分（550 m）'},
  {t:'19:05',x:'御徒町搭 JR 山手線回大塚。',go:'全程 23 分，¥210'}],meals:['lemon_akiba','ponta']},
 {n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
@@ -1490,6 +1498,7 @@ const PL={
   shibuya:{n:'澀谷十字路口・PARCO',q:'渋谷スクランブル交差点',c:[35.6595,139.7005]},
   sky:{n:'SHIBUYA SKY',q:'SHIBUYA SKY',c:[35.6585,139.7022]},
   parco:{n:'澀谷 PARCO',q:'渋谷PARCO',c:[35.6618,139.6987]},
+  surugaya:{n:'駿河屋 秋葉原本館',q:'駿河屋 秋葉原本館 千代田区外神田3-11-3',c:[35.7008,139.7716]},
   akiba:{n:'Animate 秋葉原',q:'アニメイト秋葉原',c:[35.7005,139.7717]},
   yodo:{n:'友都八喜 Akiba',q:'ヨドバシAkiba',c:[35.6990,139.7745]},
   ameyoko:{n:'阿美橫町',q:'アメ横商店街',c:[35.7101,139.7745]},
@@ -1532,10 +1541,11 @@ const LEGS={
    ['maruiannex','shibuya','r',['walk','fukutoshin','walk'],'14:38','新宿三丁目 14:43 → 澀谷，14:56 到，全程 18 分',180,'¥180','步行合計 11 分'],
    ['sky','midori','w',['walk'],'17:50','步行 4 分（300 m）',0,'免費','晚餐美登利，TableCheck 訂 18:00'],
    ['midori','hotel','r',['walk','yamanote','walk'],'19:33','澀谷 19:39 → 大塚，20:01 到飯店，全程 28 分',210,'¥210','步行合計 10 分']],
-3:[['hotel','akiba','r',['walk','yamanote','walk'],'09:32','大塚 09:36 → 秋葉原，全程 26 分',210,'¥210','步行合計 9 分；10:00 Animate 開門'],
+3:[['hotel','yodo','r',['walk','yamanote','walk'],'09:02','大塚 09:06 → 秋葉原，09:28 到友都八喜，全程 26 分',210,'¥210','步行合計 8 分；9:30 開門'],
+   ['yodo','akiba','w',['walk'],'10:30','步行 7 分（450 m）',0,'免費','Animate 10:00 開'],
    ['akiba','lemon','w',['walk'],'11:20','步行 11 分（750 m）',0,'免費','午餐牛たんの檸檬，11:30 開門'],
-   ['lemon','yodo','w',['walk'],'12:40','步行 5 分（300 m）',0,'免費','駿河屋、友都八喜 6 樓、扭蛋會館都在電器街一帶'],
-   ['yodo','ameyoko','r',['walk','hibiya','walk'],'16:01','秋葉原 16:05 → 上野，全程 13 分',180,'¥180','步行合計 10 分；山手線 12 分也可以'],
+   ['lemon','surugaya','w',['walk'],'12:40','步行 12 分（800 m）',0,'免費','駿河屋、扭蛋會館、一番くじ都在電器街一帶'],
+   ['surugaya','ameyoko','r',['walk','ginza','walk'],'16:02','末廣町 16:08 → 上野廣小路，16:14 到，全程 12 分',180,'¥180','步行合計 11 分；用走的 17 分'],
    ['ameyoko','ponta','w',['walk'],'17:15','步行 7 分（550 m）',0,'免費','晚餐ぽん多本家，建議電話訂'],
    ['ponta','hotel','r',['walk','yamanote','walk'],'19:01','御徒町 19:05 → 大塚，全程 23 分',210,'¥210','步行合計 8 分']],
 4:[['hotel','tds','r',['walk','yamanote','walk','keiyo','walk','resort'],'07:02','大塚 07:06 → 07:27 東京站 → 07:41 京葉線 → 07:56 舞濱 → 08:04 迪士尼度假區線 → 08:13 東京迪士尼海洋站',740,'¥740','比開園早約 45 分到（Google 地圖 2026-12-09 查）。東京站轉京葉線要走一段地下通道（Google 估 6 分，實際可能 10 分），跟著「京葉線」指標走；舞濱站出來走 4 分到度假區總站'],
@@ -1622,10 +1632,18 @@ function renderCal(){
 }
 /* 用餐時間：DAYS 的 item 有 meal（哪一餐）、plan（排時間時用的店）、mt（用餐時段） */
 function mealItem(id){for(const d of DAYS){const it=d.items.find(x=>x.meal===id);if(it)return it}return null}
+/* 行程 → 交通段：item.leg 指定；沒指定就找出發時間不晚於這個行程的最後一段 */
+const toMin=t=>{const x=/^(\d{1,2}):(\d{2})$/.exec(t||'');return x?+x[1]*60+ +x[2]:null};
+function legOfItem(i){
+  if(typeof i.leg==='number')return i.leg;
+  const t=toMin(i.t);if(t===null)return null;
+  const L=LEGS[curD]||[];let k=null;L.forEach((l,j)=>{const s=toMin(l[4]);if(s!==null&&s<=t)k=j});return k;
+}
 function tlItem(i){
   const m=i.meal&&Object.values(MEALS).flat().find(x=>x.id===i.meal);
   const cur=m&&pickOf(m),diff=m&&i.plan&&cur!==i.plan;
-  return `<li${m?' class="ml"':''}><span class="t">${esc(i.t)}</span><span>${m?`<span class="mtag">🍽 ${esc(m.label.replace('／宵夜',''))} ${esc(i.mt||'')}</span>`:''}${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}${diff?`<span class="mwarn">⚠ 選餐廳目前排的是「${esc(cur?S[cur].n:'還沒選')}」，這裡的時間和路線還是照「${esc(S[i.plan].n)}」排</span>`:''}</span></li>`;
+  const lg=legOfItem(i),L=LEGS[curD],lt=lg!==null&&L[lg]?esc(PL[L[lg][0]].n+' → '+PL[L[lg][1]].n):'';
+  return `<li class="${m?'ml':''}${lg!==null?' tlgo'+(lg===curLeg?' sel':''):''}"${lg!==null?` data-leg="${lg}" tabindex="0" title="在地圖看：${lt}"`:''}><span class="t">${esc(i.t)}${lg!==null?'<i class="mapi" aria-hidden="true">🗺</i>':''}</span><span>${m?`<span class="mtag">🍽 ${esc(m.label.replace('／宵夜',''))} ${esc(i.mt||'')}</span>`:''}${esc(i.x)}${i.go?`<span class="go">${esc(i.go)}</span>`:''}${diff?`<span class="mwarn">⚠ 選餐廳目前排的是「${esc(cur?S[cur].n:'還沒選')}」，這裡的時間和路線還是照「${esc(S[i.plan].n)}」排</span>`:''}</span></li>`;
 }
 function renderDay(){
   const d=DAYS.find(x=>x.n===curD),L=LEGS[curD];
@@ -1660,11 +1678,15 @@ function showLeg(){
   $('#mapsub').textContent=(l[2]==='w'?'步行':'大眾運輸')+'・距離與時間以地圖內 Google 規劃為準';
   $('#gmap').src=embedUrl(a.q,b.q,l[2]);
   document.querySelectorAll('.leg').forEach(e=>e.classList.toggle('sel',+e.dataset.i===curLeg));
+  document.querySelectorAll('.tl li[data-leg]').forEach(e=>e.classList.toggle('sel',+e.dataset.leg===curLeg));
 }
 $('#daytabs').addEventListener('click',e=>{const t=e.target.closest('.dtab');if(!t)return;curD=+t.dataset.n;curLeg=0;renderDayTabs();renderDay()});
-const pickLeg=e=>{if(e.target.closest('a'))return;const li=e.target.closest('.leg');if(!li)return;curLeg=+li.dataset.i;showLeg()};
+const pickLeg=e=>{if(e.target.closest('a'))return;
+  const it=e.target.closest('.tl li[data-leg]');
+  if(it){curLeg=+it.dataset.leg;showLeg();const mb=$('.mapbox'),r=mb.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)mb.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const li=e.target.closest('.leg');if(!li)return;curLeg=+li.dataset.i;showLeg()};
 $('#daypanel').addEventListener('click',pickLeg);
-$('#daypanel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('.leg')&&!e.target.closest('a')){e.preventDefault();pickLeg(e)}}});
+$('#daypanel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if((e.target.closest('.leg')||e.target.closest('.tl li[data-leg]'))&&!e.target.closest('a')){e.preventDefault();pickLeg(e)}}});
 renderDayTabs();renderDay();
 
 /* ---------- destination showcase ---------- */
@@ -1930,7 +1952,7 @@ const T=[
 /* 交通：一天一頁，資料共用 LEGS（行程頁同一份） */
 const LICON={walk:'🚶',skyliner:'🚄',yamanote:'🚆',saikyo:'🚆',keiyo:'🚆',tobu:'🚆',ginza:'🚇',asakusa:'🚇',hibiya:'🚇',hanzomon:'🚇',marunouchi:'🚇',fukutoshin:'🚇',tozai:'🚇',toden:'🚋',bus:'🚌',resort:'🚝'};
 let tD=1;
-const STOPS={"1-0":["成田機場第 2・3 航廈站（京成線，B1）搭 Skyliner 往日暮里","日暮里轉 JR 山手線（往池袋方向）→ JR 大塚站南口，走 4 分到飯店"],"4-0":["飯店走到 JR 大塚站，搭山手線往上野・東京方向（2 號月台）","東京站轉 JR 京葉線 → 舞濱站 → 走到度假區總站轉迪士尼度假區線 → 東京迪士尼海洋站"],"4-1":["東京迪士尼海洋的巴士站，搭往新宿的巴士","新宿 BUSTA → JR 新宿站搭山手線往池袋方向 → JR 大塚站南口"],"7-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵日比谷線","人形町站 → 走到人形町今半 本店"],"7-1":["地鐵日比谷線人形町站，搭往上野方向 → 上野站轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"7-2":["飯店走到 JR 大塚站，搭山手線往上野方向 → 日暮里站轉京成 Skyliner","成田機場第 2・3 航廈站 → 第 2 航廈出境大廳"],"3-0":["飯店走到 JR 大塚站南口，搭山手線往上野・東京方向","JR 秋葉原站電氣街口 → Animate 秋葉原"],"3-1":["Animate 秋葉原出發，穿過秋葉原站往昭和通り","走到神田佐久間町的牛たんの檸檬"],"3-2":["牛たんの檸檬出發","走到友都八喜 Akiba（秋葉原站東邊），再逛電器街一帶的駿河屋、扭蛋會館"],"3-3":["地鐵日比谷線秋葉原站，搭往上野方向","上野站 → 走到阿美橫町"],"3-4":["阿美橫町出發","走到上野 3 丁目的ぽん多本家"],"3-5":["JR 御徒町站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"5-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵銀座線往淺草","銀座線淺草站 → 走到雷門"],"5-1":["雷門出發","走到雷門 2 丁目的初小川"],"5-2":["初小川走到東武淺草站，搭東武晴空塔線","東京晴空塔站 → 直通晴空塔 Solamachi"],"5-3":["押上站搭地鐵半藏門線","走地下道到東京站八重洲口・東京車站一番街（東京動漫人物街在 B1）"],"5-4":["JR 東京站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"6-0":["都電荒川線「大塚站前」站（JR 大塚站南口前），往早稻田方向","東池袋四丁目站 → 走到池袋太陽城"],"6-1":["太陽城出發，走 Animate 通り往池袋站方向","東池袋 1 丁目的一蘭 池袋店"],"6-2":["一蘭出發，過明治通り","池袋 PARCO（池袋站東口旁）"],"6-3":["JR 池袋站搭山手線往新宿方向 → 高田馬場轉地鐵東西線往中野","中野站北口 → 直走中野太陽商店街到中野百老匯"],"6-4":["中野百老匯出發","走到中野 5 丁目的八九屋"],"6-5":["走到中野站，搭地鐵東西線 → 高田馬場轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"2-0":["飯店走到 JR 大塚站南口，搭山手線往池袋・新宿方向","JR 新宿站西口 → ヨドバシカメラ 新宿西口本店 ホビー・おもちゃ館"],"2-1":["ヨドバシ ホビー館出發，往甲州街道、新宿站南口方向","走到代々木2丁目的風雲児（地下 1 樓）"],"2-2":["風雲児出發，往新宿站東口方向","ルミネエスト新宿（JR 新宿站東口正上方）3F 3COINS"],"2-3":["ルミネエスト出發，沿新宿通り往新宿三丁目","新宿マルイ アネックス 4F セリア"],"2-4":["地鐵新宿三丁目站，搭副都心線往澀谷方向","澀谷站 → 走到澀谷十字路口、澀谷 PARCO"],"2-5":["SHIBUYA SKY（澀谷 Scramble Square 頂樓）下樓出發","走到澀谷 Mark City 東館 4F 的美登利"],"2-6":["Mark City 直通 JR 澀谷站，搭山手線往新宿・池袋方向","JR 大塚站南口 → 走回飯店"]};
+const STOPS={"1-0":["成田機場第 2・3 航廈站（京成線，B1）搭 Skyliner 往日暮里","日暮里轉 JR 山手線（往池袋方向）→ JR 大塚站南口，走 4 分到飯店"],"4-0":["飯店走到 JR 大塚站，搭山手線往上野・東京方向（2 號月台）","東京站轉 JR 京葉線 → 舞濱站 → 走到度假區總站轉迪士尼度假區線 → 東京迪士尼海洋站"],"4-1":["東京迪士尼海洋的巴士站，搭往新宿的巴士","新宿 BUSTA → JR 新宿站搭山手線往池袋方向 → JR 大塚站南口"],"7-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵日比谷線","人形町站 → 走到人形町今半 本店"],"7-1":["地鐵日比谷線人形町站，搭往上野方向 → 上野站轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"7-2":["飯店走到 JR 大塚站，搭山手線往上野方向 → 日暮里站轉京成 Skyliner","成田機場第 2・3 航廈站 → 第 2 航廈出境大廳"],"3-0":["飯店走到 JR 大塚站南口，搭山手線往上野・東京方向","JR 秋葉原站昭和通り口 → 友都八喜 Akiba"],"3-1":["友都八喜 Akiba 出發，穿過秋葉原站往電器街","Animate 秋葉原（中央通り旁）"],"3-2":["Animate 秋葉原出發，穿過秋葉原站往昭和通り","走到神田佐久間町的牛たんの檸檬"],"3-3":["牛たんの檸檬出發，穿過秋葉原站往電器街","駿河屋 秋葉原本館（外神田3丁目）"],"3-4":["地鐵銀座線末廣町站，搭往上野方向","上野廣小路站 → 走到阿美橫町"],"3-5":["阿美橫町出發","走到上野 3 丁目的ぽん多本家"],"5-0":["飯店走到 JR 大塚站，搭山手線往上野方向 → 上野站轉地鐵銀座線往淺草","銀座線淺草站 → 走到雷門"],"5-1":["雷門出發","走到雷門 2 丁目的初小川"],"5-2":["初小川走到東武淺草站，搭東武晴空塔線","東京晴空塔站 → 直通晴空塔 Solamachi"],"5-3":["押上站搭地鐵半藏門線","走地下道到東京站八重洲口・東京車站一番街（東京動漫人物街在 B1）"],"5-4":["JR 東京站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"],"6-0":["都電荒川線「大塚站前」站（JR 大塚站南口前），往早稻田方向","東池袋四丁目站 → 走到池袋太陽城"],"6-1":["太陽城出發，走 Animate 通り往池袋站方向","東池袋 1 丁目的一蘭 池袋店"],"6-2":["一蘭出發，過明治通り","池袋 PARCO（池袋站東口旁）"],"6-3":["JR 池袋站搭山手線往新宿方向 → 高田馬場轉地鐵東西線往中野","中野站北口 → 直走中野太陽商店街到中野百老匯"],"6-4":["中野百老匯出發","走到中野 5 丁目的八九屋"],"6-5":["走到中野站，搭地鐵東西線 → 高田馬場轉 JR 山手線往池袋方向","JR 大塚站南口 → 走回飯店"],"2-0":["飯店走到 JR 大塚站南口，搭山手線往池袋・新宿方向","JR 新宿站西口 → ヨドバシカメラ 新宿西口本店 ホビー・おもちゃ館"],"2-1":["ヨドバシ ホビー館出發，往甲州街道、新宿站南口方向","走到代々木2丁目的風雲児（地下 1 樓）"],"2-2":["風雲児出發，往新宿站東口方向","ルミネエスト新宿（JR 新宿站東口正上方）3F 3COINS"],"2-3":["ルミネエスト出發，沿新宿通り往新宿三丁目","新宿マルイ アネックス 4F セリア"],"2-4":["地鐵新宿三丁目站，搭副都心線往澀谷方向","澀谷站 → 走到澀谷十字路口、澀谷 PARCO"],"2-5":["SHIBUYA SKY（澀谷 Scramble Square 頂樓）下樓出發","走到澀谷 Mark City 東館 4F 的美登利"],"2-6":["Mark City 直通 JR 澀谷站，搭山手線往新宿・池袋方向","JR 大塚站南口 → 走回飯店"],"3-6":["JR 御徒町站，搭山手線往上野・池袋方向","JR 大塚站南口 → 走回飯店"]};
 /* 每段交通時間：優先用「全程 N 分」，否則用出發到最後一個時刻，再不然抓「N 分」 */
 function legMin(l){const s=l[5];let m=s.match(/全程約?\s*(\d+)\s*分/);if(m)return +m[1];
   const ts=[...s.matchAll(/(\d{1,2}):(\d{2})/g)].map(x=>+x[1]*60+ +x[2]);const dep=/^\d{1,2}:\d{2}$/.test(l[4])?+l[4].slice(0,-3)*60+ +l[4].slice(-2):null;
