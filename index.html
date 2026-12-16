@@ -71,6 +71,15 @@ section{padding-top:72px;scroll-margin-top:72px}
 .zoom .zc{margin:10px 0 0;text-align:center;font-weight:700}
 .zx{position:sticky;top:0;z-index:1;display:block;margin:0 0 10px auto;font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;background:#111;color:#fff}
 .cpnsrc{line-height:1.8}
+/* 要買的東西 */
+.buygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:22px}
+.buy{display:flex;gap:14px;align-items:flex-start}
+.buyimg{flex:none;display:flex;flex-direction:column;gap:6px;width:116px}.buyimg a{cursor:zoom-in}.buyimg img{display:block;width:100%;height:116px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.buy h3{margin:0;font-size:1rem;line-height:1.35}.buy .zh{margin:2px 0 8px;font-size:.85rem;color:var(--muted)}
+.buy .pr{font-weight:900;font-size:1.1rem;color:var(--accent)}.buy .pr small{font-weight:700;font-size:.8rem;color:var(--muted)}
+.buy .pn{margin:6px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5}
+@media (max-width:720px){.buyimg{width:84px}.buyimg img{height:96px}}
+.buycat{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}.buycat h3{margin:0}.buycat span{color:var(--muted);font-size:.85rem}
 /* 一番賞：每天附近的店 */
 .kstop{margin-bottom:14px}.kat{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}.kat .t{font-size:.8rem;color:var(--muted);white-space:nowrap}
 .kshop{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
@@ -753,6 +762,7 @@ footer{margin-top:40px;padding-bottom:48px}
         </div>
       </div>
       <button class="pg" role="tab" data-page="coupon" aria-selected="false">優惠券</button>
+      <button class="pg" role="tab" data-page="buy" aria-selected="false">要買的東西</button>
       <button class="pg" role="tab" data-page="kuji" aria-selected="false">一番賞</button>
       <button class="pg" role="tab" data-page="info" aria-selected="false">出發前必看</button>
       <button class="pg" role="tab" data-page="notes" aria-selected="false">記事本</button>
@@ -976,6 +986,20 @@ footer{margin-top:40px;padding-bottom:48px}
   </section>
   </div><!-- /page-coupon -->
   <dialog id="zoom" class="zoom" aria-label="放大的條碼"><button type="button" class="zx" aria-label="關閉">✕ 關閉</button><img alt=""><p class="zc"></p></dialog>
+
+  <div id="page-buy" hidden>
+  <section id="buy">
+    <div class="eyebrow">要買的東西</div>
+    <h2>購物清單（東京.docx）</h2>
+    <p class="lede" id="buylede"></p>
+    <div id="buylist"></div>
+    <ul class="tips" style="margin-top:18px">
+      <li>價格是 2026-12-16 從各家網購、官方網站查的參考價（含稅），日本藥妝店每家、每天都不一樣，以店頭為準。松本清、@cosme 網頁擋自動讀取，這兩家的價格是搜尋結果顯示的，沒有點進頁面核對。</li>
+      <li>藥妝全部在同一家、同一天買：約 ¥17,000，<b>過退稅門檻</b>（稅前滿 ¥5,000，新制先付含稅價、機場再退，見「出發前必看」），也過松本清／Sundrug 優惠券最低一級（¥10,000 打 97 折）。</li>
+      <li>髮油、洗面乳放托運：Milky 髮油 105mL、洗面乳 130g 都超過隨身液體每瓶 100ml 的上限。</li>
+    </ul>
+  </section>
+  </div><!-- /page-buy -->
 
   <div id="page-kuji" hidden>
   <section id="kuji">
@@ -1666,9 +1690,10 @@ $('#cpnlist').innerHTML=CPN.map(c=>`<article class="card cpn" id="cpn-${c.br[0]}
  <p class="note cpnsrc">${srcLine(c)}${c.full?`<br><a href="${c.full}" data-zoom="full" data-cap="${esc(c.t+'｜完整券面')}">看完整券面</a>`:''}</p>
 </article>`).join('');
 const zoom=$('#zoom');
-$('#cpnlist').addEventListener('click',e=>{const a=e.target.closest('[data-zoom]');if(!a)return;e.preventDefault();
+const zoomOpen=e=>{const a=e.target.closest('[data-zoom]');if(!a)return;e.preventDefault();
   const im=zoom.querySelector('img');im.src=a.getAttribute('href');im.alt=a.dataset.cap;zoom.querySelector('.zc').textContent=a.dataset.cap;
-  zoom.classList.toggle('tall',a.dataset.zoom==='full');zoom.showModal();zoom.scrollTop=0});
+  zoom.classList.toggle('tall',a.dataset.zoom==='full');zoom.showModal();zoom.scrollTop=0};
+$('#cpnlist').addEventListener('click',zoomOpen);$('#buylist').addEventListener('click',zoomOpen);
 zoom.addEventListener('click',e=>{if(e.target===zoom||e.target.closest('.zx'))zoom.close()});
 
 const PIN={
@@ -2182,8 +2207,44 @@ $('#kujitabs').addEventListener('click',e=>{const t=e.target.closest('[data-kd]'
 $('#kujipanel').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('.kshop');if(r)kShow(r.dataset.ks,true)});
 $('#kujipanel').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('kshop')){e.preventDefault();kShow(e.target.dataset.ks,true)}});
 
+/* ---------- 要買的東西（東京.docx；價格 2026-12-16 查，含稅） ---------- */
+const BUY=[
+ {cat:'藥妝',items:[
+  {img:['buy/pabron.jpg'],n:'パブロンゴールドA〈微粒〉44包',zh:'大正 百保能 綜合感冒藥（微粒）・指定第2類医薬品',q:1,p:1738,
+   pn:'你們照片上的價簽（店家不明）：稅前 ¥1,580、含稅 ¥1,738。網路藥局 ¥1,923。廠商沒有建議售價。',
+   src:[['ふじ薬品 ¥1,923','https://www.e-fujiyakuhin.jp/SHOP/4987306045156.html']]},
+  {img:['buy/kanpo.jpg'],n:'大正漢方胃腸薬〈微粒〉48包',zh:'大正漢方腸胃藥・第2類医薬品',q:1,p:1998,
+   pn:'鶴羽網購 ¥1,998、ジョーシン ¥1,980、クリエイト特價 ¥1,738。廠商沒有建議售價。',
+   src:[['鶴羽','https://shop.tsuruha.co.jp/10082620.html'],['ジョーシン','https://joshinweb.jp/drug/221401/4987306009486.html'],['クリエイト','https://netshop.create-sd.co.jp/shop/g/g4987306009486/']]},
+  {img:['buy/wakamoto.jpg'],n:'強力わかもと 1000錠',zh:'若元 WAKAMOTO 乳酸菌酵素錠・指定医薬部外品',q:1,p:3300,
+   pn:'官方建議售價：稅前 ¥3,000、含稅 ¥3,300（2023-10 調價後）。店頭通常比建議售價便宜。',
+   src:[['わかもと製薬 調價公告','https://wakamoto-pharm.co.jp/upd/pdf/0000001268_1.pdf']]},
+  {img:['buy/biofermin.jpg'],n:'新ビオフェルミンS プラス錠 550錠',zh:'大正 新表飛鳴 S Plus 整腸錠・指定医薬部外品',q:1,p:3981,
+   pn:'你們截圖的網路價 ¥3,981（原價 ¥5,686，網站不明）；Wowma ¥4,114。廠商沒有建議售價。',
+   src:[['Wowma ¥4,114','https://wowma.jp/item/719819070']]},
+  {img:['buy/skinlife.jpg'],n:'スキンライフ 薬用洗顔フォーム 130g',zh:'牛乳石鹼 Skin Life 抗痘洗面乳',q:3,p:448,
+   pn:'松本清網購 ¥448（稅前 ¥408）；@cosme 列的定價 ¥495。',
+   src:[['松本清網購','https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901525010245'],['@cosme','https://www.cosme.net/variations/1110680/']]},
+  {img:['buy/honey-deep.jpg','buy/honey-milky.jpg'],n:'&honey ヘアオイル3.0',zh:'&honey 蜂蜜髮油：Deep 花香蜂蜜水潤 100ml／Milky 莓果蜂蜜極潤 105mL',q:3,p:[1540,1650],
+   pn:'Deep Moist 100ml ¥1,540；Milky プレシャスEXリペア 105mL ¥1,650（@cosme 另一頁寫 ¥1,705）。docx 的圖是同系列洗髮精，髮油是同包裝的小瓶，架上找「ヘアオイル 3.0」。',
+   src:[['@cosme Deep','https://www.cosme.net/variations/973786/'],['@cosme Milky','https://www.cosme.net/variations/1188914/']]}]},
+ {cat:'食物',items:[]},
+ {cat:'泡湯的',items:[]}
+];
+const yen=n=>'¥'+n.toLocaleString('en-US');
+const bSub=i=>[].concat(i.p).map(x=>x*i.q);
+const yenR=a=>a.length>1&&a[0]!==a[1]?yen(a[0])+'–'+yen(a[1]).slice(1):yen(a[0]);
+function renderBuy(){
+  const all=BUY.flatMap(c=>c.items),lo=all.reduce((t,i)=>t+Math.min(...bSub(i)),0),hi=all.reduce((t,i)=>t+Math.max(...bSub(i)),0);
+  $('#buylede').innerHTML=`共 ${all.length} 項，參考價合計 <b>${yenR([lo,hi])}</b>（含稅，2026-12-16 查）。藥妝建議一次在同一家買：Day 3 阿美橫町松本清 ${cpnChips(['matsukiyo'])}，或 Day 6 池袋 Sundrug ${cpnChips(['sundrug'])}`;
+  $('#buylist').innerHTML=BUY.map(c=>{const sub=c.items.length?yenR([c.items.reduce((t,i)=>t+Math.min(...bSub(i)),0),c.items.reduce((t,i)=>t+Math.max(...bSub(i)),0)]):'';
+    return `<div class="buycat"><h3>${esc(c.cat)}</h3><span>${c.items.length?c.items.length+' 項・'+sub:'docx 裡還沒列東西'}</span></div>`+
+    (c.items.length?`<div class="buygrid">${c.items.map(i=>`<article class="card buy"><div class="buyimg">${i.img.map(u=>`<a href="${u}" data-zoom data-cap="${esc(i.n)}" title="點一下放大"><img src="${u}" alt="${esc(i.n)}" loading="lazy"></a>`).join('')}</div><div><h3>${esc(i.n)}</h3><p class="zh">${esc(i.zh)}</p><div class="pr">${yenR([].concat(i.p))} <small>× ${i.q} ＝ ${yenR(bSub(i))}</small></div><p class="pn">${esc(i.pn)}</p><p class="pn">來源：${i.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p></div></article>`).join('')}</div>`:'');
+  }).join('');
+}
+
 /* ---------- page switch（網址 #頁名 直接開那一頁，例如 #eat、#coupon） ---------- */
-const PAGES=['trip','coupon','eat','notes','food','threads','info','kuji','pact'];
+const PAGES=['trip','coupon','buy','eat','notes','food','threads','info','kuji','pact'];
 const closeMenus=()=>document.querySelectorAll('.pgdrop.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')});
 function showPage(p,scroll){
   PAGES.forEach(x=>{$('#page-'+x).hidden=p!==x});
@@ -2193,6 +2254,7 @@ function showPage(p,scroll){
   if(p==='notes'){renderNotes();loadNotes()}
   if(p==='pact'){renderPact();loadPact()}
   if(p==='kuji'&&!$('#kujitabs').children.length)renderKuji();
+  if(p==='buy'&&!$('#buylist').children.length)renderBuy();
   if(scroll)(p==='trip'?$('#top'):$('#page-'+p)).scrollIntoView({behavior:'smooth'});
 }
 document.addEventListener('click',e=>{
