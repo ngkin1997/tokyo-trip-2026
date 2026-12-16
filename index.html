@@ -144,6 +144,7 @@ html[data-plan="A"] [data-show="B"],html[data-plan="B"] [data-show="A"]{display:
 .ticket .t.r{text-align:right}
 .preview .stay{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(10,15,46,.45);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.88rem}
 .preview .stay small{display:block;color:#c7d2fe;font-size:.76rem}
+.preview .stayph{flex:none;cursor:zoom-in}.preview .stayph img{display:block;width:112px;height:84px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.3)}
 .preview .tot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .preview .tot b{font-family:var(--font-display);font-size:1.6rem;font-variant-numeric:tabular-nums}
 .preview .tot small{display:block;font-size:.76rem;color:#c7d2fe}
@@ -803,7 +804,7 @@ footer{margin-top:40px;padding-bottom:48px}
         <span class="code">NRT</span><span class="mid">虎航 IT203</span><span class="code">TPE</span>
         <span class="t">12/30 18:25 T2</span><span></span><span class="t r">21:50 T1</span>
       </div>
-      <div class="stay"><span>APA 山手大塚站前塔<small>6 晚・大塚站南口走 4 分</small></span></div>
+      <div class="stay"><span>APA 山手大塚站前塔<small>6 晚・大塚站南口走 4 分</small></span><a class="stayph" href="apa-otsuka.jpg" data-zoom data-cap="APA 山手大塚站前塔（照片：Abasaa／Wikimedia Commons，公有領域，2021-01）" title="點一下放大・APA 山手大塚站前塔（照片：Abasaa／Wikimedia Commons，公有領域，2021-01）"><img src="apa-otsuka.jpg" alt="APA 山手大塚站前塔外觀" width="112" height="84"></a></div>
       <div class="tot">
         <div><small>東京自由行</small><b>共 7 天 6 夜</b></div>
       </div>
@@ -1704,7 +1705,7 @@ const zoom=$('#zoom');
 const zoomOpen=e=>{const a=e.target.closest('[data-zoom]');if(!a)return;e.preventDefault();
   const im=zoom.querySelector('img');im.src=a.getAttribute('href');im.alt=a.dataset.cap;zoom.querySelector('.zc').textContent=a.dataset.cap;
   zoom.classList.toggle('tall',a.dataset.zoom==='full');zoom.showModal();zoom.scrollTop=0};
-$('#cpnlist').addEventListener('click',zoomOpen);$('#buylist').addEventListener('click',zoomOpen);
+$('#cpnlist').addEventListener('click',zoomOpen);$('#buylist').addEventListener('click',zoomOpen);$('.preview').addEventListener('click',zoomOpen);
 zoom.addEventListener('click',e=>{if(e.target===zoom||e.target.closest('.zx'))zoom.close()});
 
 const PIN={
