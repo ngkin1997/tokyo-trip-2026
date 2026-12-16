@@ -1657,14 +1657,14 @@ const CPN=[
   valid:'到 2027/08/31（券面）',
   codes:[{w:1,img:'coupons/daimaru.svg',cap:'Codabar',no:'A0952290060000002963A'}],
   full:'coupons/daimaru-full.jpg',src:[['FUN! JAPAN 發券頁','https://www.fun-japan.jp/tw/light-coupons/35'],['大丸官網（12F 紙本券）','https://dmdepart.jp/flnews/e/services/','official']]},
- {br:['seibu'],t:'西武池袋本店 購物優惠券',deal:'95 折（滿 ¥1,000 未稅）',
+ {br:['seibu'],chip:'西武池袋 95 折券',t:'西武池袋本店 購物優惠券',deal:'95 折（滿 ¥1,000 未稅）',
   where:'Day 6 池袋東口（車站東口直通）。西武池袋在改裝，目前開放哪些樓層未查',
   how:'結帳前出示 QR＋本人護照，限本人使用。用券買的東西不能退換。',
   no:'食品、降價品、專賣店、餐廳咖啡廳、禮券、菸，以及 LV、Hermès、Chanel、Cartier、Tiffany、Rolex 等；不能和其他折扣、點數併用。這張不能在西武澀谷用。',
   valid:'到 2027/12/31（券面）',
   codes:[{img:'coupons/seibu.svg',cap:'QR',no:'299970570000005001',qr:1}],
   full:'coupons/seibu-full.jpg',src:[['FUN! JAPAN 發券頁','https://www.fun-japan.jp/tw/light-coupons/29']]},
- {br:['tobu'],t:'東武百貨店 池袋 優惠券兌換券',deal:'95 折（單件 ¥1,000 未稅以上）',
+ {br:['tobu'],chip:'東武 95 折券',t:'東武百貨店 池袋 優惠券兌換券',deal:'95 折（單件 ¥1,000 未稅以上）',
   where:'池袋站西口（Day 6 走東口，有空再過去）',
   how:'這張是<b>兌換券</b>：帶護照到 2F 1番地 Tourist Information，換紙本 5% 券，1 人 1 張。付款限現金、信用卡、銀聯、Alipay+、WeChat Pay。',
   no:'食品（部分可）、特價品、福袋、UNIQLO、DAISO、TIFFANY、CHANEL、ARC\'TERYX、Salomon、Nojima 等；不能和東武卡、其他優惠券併用。',
@@ -2252,18 +2252,29 @@ const BUY=[
   {logo:FAV('www.seria-group.com'),n:'Seria 包包掛飾扣環（多功能掛勾）',zh:'包包輔助鑰匙扣環、娃娃掛飾扣環、吊飾掛勾',q:1,p:110,
    pn:'Seria 大多是 ¥110（含稅）。確切是哪一款沒查到，架上找「カラビナ」「キーフック」「バッグチャーム」。數量 docx 沒寫，先算 1 個。行程上：Day 2 14:00 Seria 新宿マルイ アネックス 4F。',
    src:[['docomo 精選 Seria 鉤環','https://ichioshi.smt.docomo.ne.jp/articles/common/501137']]}]},
+ {cat:'鞋子',items:[
+  {img:['buy/colehaan-plaintoe.jpg'],n:'Cole Haan ゼログランド リマスタード プレーントゥ オックスフォード',zh:'你們寫的「ゼログランド ディコン プレーン オックスフォード」日本官網找不到（美國舊款 2.ZERØGRAND Decon，男款），這是官網最接近的素面款：C38839 黑皮淺褐底・男款',q:1,p:30030,
+   pn:'Outlet 價 ¥30,030（原價 ¥42,900），官網線上全部尺寸缺貨。另一款「ゼログランド イオン プレーントゥ」C43599 Outlet ¥17,600，線上只剩 28.5cm。特價品不能用百貨公司優惠券。哪家店有貨：官網商品頁按「店舗在庫を確認する」，選尺寸後可以勾「在庫ありのみ」。買的地方見下一雙。',
+   src:[['官網 C38839','https://www.colehaan.co.jp/outlet/outlet-mens/outlet-mens-shoes/outlet-mens-shoes-oxfords/C38839.html'],['官網 C43599','https://www.colehaan.co.jp/outlet/outlet-mens/outlet-mens-shoes/outlet-mens-shoes-oxfords/C43599.html']]},
+  {img:['buy/colehaan-wingtip.jpg'],n:'Cole Haan ゼログランド リマスタード ウィングチップ オックスフォード',zh:'Cole Haan ZERØGRAND 翼紋牛津鞋・男款 C39601 黑（另有灰、咖啡）／女款 W39522–W39525',q:1,p:[37400,42900],
+   pn:'男款 ¥42,900、女款 ¥37,400（含稅，官網正價，目前沒特價）；男款 Outlet 色 C44806 淺咖啡 ¥30,030。行程上能買：Day 2 澀谷 Scramble Square 5F（和 SHIBUYA SKY 同一棟）、伊勢丹新宿 男館 B1F／本館 2F 女鞋；Day 6 西武池袋本店 本館 7F、東武池袋 5F；Day 5 大丸東京 3F 只有女鞋。百貨公司優惠券 95 折（特價品不適用，Cole Haan 櫃能不能用未查）。哪家店有貨：官網商品頁按「店舗在庫を確認する」自己查。年末營業時間未公告。',
+   cpn:['seibu','tobu'],
+   src:[['官網 男款','https://www.colehaan.co.jp/mens/mens-shoes/mens-shoes-oxfords/C39601.html'],['官網 女款','https://www.colehaan.co.jp/womens/womens-shoes/womens-shoes-oxfords/W39523.html'],['西武池袋 Cole Haan','https://www.sogo-seibu.jp/ikebukuro/brand/cole-haan'],['東京店家一覽（Fashion Press）','https://www.fashion-press.net/maps/pref_13/bline_429']]},
+  {img:['buy/ct70-parchment.jpg'],n:'Converse Chuck 70 Low Parchment（162062C）',zh:'Converse Chuck 70 低筒・米色（Parchment）',q:1,pt:'日本沒有正規售價・建議在台灣買（momo 官方旗艦館 NT$1,318）',
+   pn:'日本的 CONVERSE 商標屬於伊藤忠（Converse Japan），美國 Converse 的 Chuck 70（CT70）在日本沒有正規販售，ABC-MART、BILLY\'S 官網都搜不到，日本大型店買不到。日本只找得到二手或並行輸入，約 ¥20,000–25,000（文章估計）。從海外網站寄到日本會被海關沒收。建議在台灣買：momo「CONVERSE 官方旗艦館」12/16 促銷 NT$1,318（原價 NT$2,480）。尺寸：官方說偏大，建議小半號。想在東京碰運氣：Day 6 池袋 2nd STREET 二手店。',
+   src:[['momo 官方旗艦館','https://www.momoshop.com.tw/product/11315456'],['Converse 官方尺寸說明','https://converse.ca/chuck-70-low-top-162062c.html'],['伊藤忠 Converse 商標','https://www.itochu.co.jp/ja/business/textile/project/03.html'],['海關：侵權品','https://www.customs.go.jp/mizugiwa/chiteki/pages/d_010/index.html']]}]},
  {cat:'食物',items:[]},
  {cat:'泡湯的',items:[]}
 ];
 const yen=n=>'¥'+n.toLocaleString('en-US');
-const bSub=i=>[].concat(i.p).map(x=>x*i.q);
+const bSub=i=>i.p?[].concat(i.p).map(x=>x*i.q):[0];
 const yenR=a=>a.length>1&&a[0]!==a[1]?yen(a[0])+'–'+yen(a[1]).slice(1):yen(a[0]);
 function renderBuy(){
   const all=BUY.flatMap(c=>c.items),lo=all.reduce((t,i)=>t+Math.min(...bSub(i)),0),hi=all.reduce((t,i)=>t+Math.max(...bSub(i)),0);
   $('#buylede').innerHTML=`共 ${all.length} 項，參考價合計 <b>${yenR([lo,hi])}</b>（含稅，2026-12-16 查）。藥妝建議一次在同一家買：Day 3 阿美橫町松本清 ${cpnChips(['matsukiyo'])}，或 Day 6 池袋 Sundrug ${cpnChips(['sundrug'])}`;
   $('#buylist').innerHTML=BUY.map(c=>{const sub=c.items.length?yenR([c.items.reduce((t,i)=>t+Math.min(...bSub(i)),0),c.items.reduce((t,i)=>t+Math.max(...bSub(i)),0)]):'';
     return `<div class="buycat"><h3>${esc(c.cat)}</h3><span>${c.items.length?c.items.length+' 項・'+sub:'docx 裡還沒列東西'}</span></div>`+
-    (c.items.length?`<div class="buygrid">${c.items.map(i=>`<article class="card buy"><div class="buyimg">${i.logo?`<img class="blogo" src="${i.logo}" alt="${esc(i.n)}" loading="lazy">`:i.img.map(u=>`<a href="${u}" data-zoom data-cap="${esc(i.n)}" title="點一下放大"><img src="${u}" alt="${esc(i.n)}" loading="lazy"></a>`).join('')}</div><div><h3>${esc(i.n)}</h3><p class="zh">${esc(i.zh)}</p><div class="pr">${yenR([].concat(i.p))} <small>× ${i.q} ＝ ${yenR(bSub(i))}</small></div><p class="pn">${esc(i.pn)}</p><p class="pn">來源：${i.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p></div></article>`).join('')}</div>`:'');
+    (c.items.length?`<div class="buygrid">${c.items.map(i=>`<article class="card buy"><div class="buyimg">${i.logo?`<img class="blogo" src="${i.logo}" alt="${esc(i.n)}" loading="lazy">`:i.img.map(u=>`<a href="${u}" data-zoom data-cap="${esc(i.n)}" title="點一下放大"><img src="${u}" alt="${esc(i.n)}" loading="lazy"></a>`).join('')}</div><div><h3>${esc(i.n)}</h3><p class="zh">${esc(i.zh)}</p><div class="pr">${i.p?`${yenR([].concat(i.p))} <small>× ${i.q} ＝ ${yenR(bSub(i))}</small>`:`<small>${esc(i.pt)}</small>`}</div><p class="pn">${esc(i.pn)}</p>${i.cpn?`<p class="pn">${cpnChips(i.cpn)}</p>`:''}<p class="pn">來源：${i.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p></div></article>`).join('')}</div>`:'');
   }).join('');
 }
 
