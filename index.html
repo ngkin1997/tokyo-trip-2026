@@ -1560,7 +1560,7 @@ const CPN=[
   no:'酒、菸、POSA 卡、遊戲主機、單價未稅 ¥100,000 以上的商品等；不能和其他折扣或 majica 併用。',
   valid:'總頁沒寫期限；淺草、秋葉原店頁寫到 2027/12/31',
   live:'https://japanportal.donki-global.com/coupon/?ptcd=0099000701',
-  src:[['唐吉訶德官方優惠券頁（條碼在這裡現場開）','https://japanportal.donki-global.com/coupon/?ptcd=0099000701','official'],['LIVE JAPAN 唐吉訶德頁','https://livejapan.com/public/operation/coupon/donki/ja.html']]},
+  src:[['唐吉訶德官方優惠券頁（條碼在這裡現場開）','https://japanportal.donki-global.com/coupon/?ptcd=0099000701','official'],['LIVE JAPAN 唐吉訶德頁','https://livejapan.com/public/operation/coupon/donki/ja.html'],['@linshibi（林氏璧）2026-10-15：唐吉訶德券改成線上版、滿額 5%／7%','https://www.threads.com/@linshibi/post/DehRvUCmr2_','threads']]},
  {br:['bic'],t:'Bic Camera・Kojima 免稅優惠券',deal:'最多 7% OFF＋退稅 10%',
   tiers:['相機、手錶、家電、玩具、隱形眼鏡 7%','藥品、化妝品、日用品、食品 5%','日本酒 3%（獺祭、八海山除外）'],
   where:'Day 6 池袋東口 Bic Camera；全國 Bic、Kojima 都能用（含成田 T2 的 Air BIC）',
@@ -1640,7 +1640,7 @@ const CPN=[
 const SK={issue:'條碼出處',official:'店家官網',threads:'Threads 分享'};
 const srcLine=c=>Object.keys(SK).map(k=>{const a=c.src.filter(x=>(x[2]||'issue')===k);return a.length?`<b>${SK[k]}</b>：${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}`:''}).filter(Boolean).join('<br>');
 const cpnLogo=b=>{const B=BRAND[b];return B?`<span class="clogo"><img src="${B.img}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:''};
-$('#cpnlede').innerHTML='結帳<b>前</b>打開給店員掃，<b>點條碼會放大</b>，掃不到時把手機亮度調高。條碼不是 Threads 截圖：是從各店的<b>發券頁</b>（店家官網，或店家合作的外國旅客網站 LIVE JAPAN、FUN! JAPAN）抓券面，解碼後重畫成清楚的向量圖，每個都比對過和原券內容一樣；原券面在每張的「完整券面」。條件、有效期是 2026-12-16 看券面整理的，店家可能不通知就改，現場以店員說的為準。退稅（新制）另外在成田 T2 辦，見「出發前必看」。';
+$('#cpnlede').innerHTML='結帳<b>前</b>打開給店員掃，<b>點條碼會放大</b>，掃不到時把手機亮度調高。條碼不是 Threads 截圖：是從各店的<b>發券頁</b>（店家官網，或店家合作的外國旅客網站 LIVE JAPAN、FUN! JAPAN）抓券面，解碼後重畫成清楚的向量圖，每個都比對過和原券內容一樣；原券面在每張的「完整券面」。<b>Threads 上搜得到的多半是 11 月退稅新制前的舊券</b>（例如 Bic 2026/10 到期版），不要用；這次只找到唐吉訶德有同一活動的 Threads 貼文，附在那張卡上。條件、有效期是 2026-12-16 看券面整理的，店家可能不通知就改，現場以店員說的為準。退稅（新制）另外在成田 T2 辦，見「出發前必看」。';
 $('#cpnlist').innerHTML=CPN.map(c=>`<article class="card cpn">
  <div class="cpn-hd">${c.br.map(cpnLogo).join('')}<h3>${esc(c.t)}</h3></div>
  <div class="deal">${esc(c.deal)}</div>
