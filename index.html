@@ -64,7 +64,13 @@ section{padding-top:72px;scroll-margin-top:72px}
 .cpn .deal{font-weight:900;font-size:1.15rem;color:var(--accent)}
 .bcs{display:flex;flex-wrap:wrap;gap:10px}
 .bc{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:14px;text-decoration:none}
-.bc.qr{flex:1 1 80px;padding:10px}.bc img{width:100%;max-width:300px;height:auto;image-rendering:pixelated}.bc.wide img{max-width:100%}.bc span{color:#111;font-size:.8rem;font-weight:700;text-align:center}
+.bc.qr{flex:1 1 80px;padding:10px}.bc{cursor:zoom-in}.bc img{width:100%;max-width:300px;height:auto}.bc.wide img{max-width:100%}.bc span{color:#111;font-size:.8rem;font-weight:700;text-align:center}
+.zoom{border:0;border-radius:16px;padding:14px;background:#fff;color:#111;width:min(96vw,900px);max-height:94vh;overflow:auto}
+.zoom::backdrop{background:rgba(0,0,0,.78)}
+.zoom img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain}.zoom.tall img{max-height:none}
+.zoom .zc{margin:10px 0 0;text-align:center;font-weight:700}
+.zx{position:sticky;top:0;z-index:1;display:block;margin:0 0 10px auto;font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;background:#111;color:#fff}
+.cpnsrc{line-height:1.8}
 .cpn ul{margin:0;padding-left:1.1em}.cpn li{margin:3px 0}
 .pgdrop.open .pgmenu{display:flex}
 @media (hover:hover){.pgdrop:hover .pgmenu{display:flex}}
@@ -956,6 +962,7 @@ footer{margin-top:40px;padding-bottom:48px}
     <p class="note" style="margin-top:18px">查過、<b>目前沒有</b>外國旅客優惠券的：友都八喜、LOFT、@cosme STORE、大國藥妝、LUMINE、丸井、太陽城、東京 Solamachi（只有出示晴空塔門票的優惠）、SHIBUYA SKY 所在的 Scramble Square、中野百老匯、東京駅一番街、GRANSTA、Animate、駿河屋、まんだらけ、寶可夢中心、JUMP SHOP。PARCO 官網查詢時連不上，未查，到現場問服務台。國民藥妝的券要帳號才看得到條碼，沒放。</p>
   </section>
   </div><!-- /page-coupon -->
+  <dialog id="zoom" class="zoom" aria-label="放大的條碼"><button type="button" class="zx" aria-label="關閉">✕ 關閉</button><img alt=""><p class="zc"></p></dialog>
 
   <div id="page-kuji" hidden>
   <section id="kuji">
@@ -1553,30 +1560,30 @@ const CPN=[
   no:'酒、菸、POSA 卡、遊戲主機、單價未稅 ¥100,000 以上的商品等；不能和其他折扣或 majica 併用。',
   valid:'總頁沒寫期限；淺草、秋葉原店頁寫到 2027/12/31',
   live:'https://japanportal.donki-global.com/coupon/?ptcd=0099000701',
-  src:[['LIVE JAPAN 唐吉訶德頁','https://livejapan.com/public/operation/coupon/donki/ja.html']]},
+  src:[['唐吉訶德官方優惠券頁（條碼在這裡現場開）','https://japanportal.donki-global.com/coupon/?ptcd=0099000701','official'],['LIVE JAPAN 唐吉訶德頁','https://livejapan.com/public/operation/coupon/donki/ja.html']]},
  {br:['bic'],t:'Bic Camera・Kojima 免稅優惠券',deal:'最多 7% OFF＋退稅 10%',
   tiers:['相機、手錶、家電、玩具、隱形眼鏡 7%','藥品、化妝品、日用品、食品 5%','日本酒 3%（獺祭、八海山除外）'],
   where:'Day 6 池袋東口 Bic Camera；全國 Bic、Kojima 都能用（含成田 T2 的 Air BIC）',
   how:'只能在免稅（退稅）結帳時用，出示護照＋這張。①②兩個條碼都要讓店員掃。折扣後滿 ¥5,000。不同天、不同店可以重複用。',
   no:'Apple、部分進口錶、SEIKO、Panasonic、FUJIFILM、遊戲主機與軟體、DJI、原廠配件、Outlet、二手；酒要另外結帳；不能和其他優惠併用。',
   valid:'到 2027/04/30（券面）',
-  codes:[{img:'coupons/bic-1.png',cap:'① カウント JAN',no:'2000452828021'},{img:'coupons/bic-2.png',cap:'② 自動値引 JAN',no:'2402230007947'}],
-  full:'coupons/bic-full.jpg',src:[['LIVE JAPAN 發券頁','https://livejapan.com/public/operation/coupon/biccamera/zh-tw.html']]},
+  codes:[{img:'coupons/bic-1.svg',cap:'① カウント JAN',no:'2000452828021'},{img:'coupons/bic-2.svg',cap:'② 自動値引 JAN',no:'2402230007947'}],
+  full:'coupons/bic-full.jpg',src:[['LIVE JAPAN 發券頁','https://livejapan.com/public/operation/coupon/biccamera/zh-tw.html'],['Bic 官網免稅說明（券上 QR 連到這裡）','https://www.biccamera.co.jp/taxfree/','official']]},
  {br:['matsukiyo'],t:'松本清 店內商品優惠券',deal:'3%／5%／7% OFF，看結帳金額出示一個 QR',
   tiers:['¥10,000–29,999 → 3%（左）','¥30,000–49,999 → 5%（中）','¥50,000 以上 → 7%（右）'],
   where:'Day 3 阿美橫町 松本清 上野アメ横 Part1 店；Cocokara Fine 也能用同一組 QR（Outlet 等部分店不參加，結帳前先問）',
   how:'結帳前出示對應金額的 QR。券面沒寫含稅或未稅，也沒寫要不要護照。',
   no:'專櫃化妝品（有皮膚諮詢的櫃位）、菸、雜誌、嬰兒尿布、嬰兒食品；不能和其他優惠併用。',
   valid:'到 2027/03/31（券面）',
-  codes:[{img:'coupons/mk-3.png',cap:'3%',no:'9836564710038',qr:1},{img:'coupons/mk-5.png',cap:'5%',no:'9836564810059',qr:1},{img:'coupons/mk-7.png',cap:'7%',no:'9836564910070',qr:1}],
-  full:'coupons/mk-full.jpg',src:[['FUN! JAPAN 松本清券（合作平台，不是松本清官網）','https://www.fun-japan.jp/tw/light-coupons/27'],['FUN! JAPAN Cocokara 券','https://www.fun-japan.jp/tw/light-coupons/44']]},
+  codes:[{img:'coupons/mk-3.svg',cap:'3%',no:'9836564710038',qr:1},{img:'coupons/mk-5.svg',cap:'5%',no:'9836564810059',qr:1},{img:'coupons/mk-7.svg',cap:'7%',no:'9836564910070',qr:1}],
+  full:'coupons/mk-full.jpg',src:[['FUN! JAPAN 松本清券','https://www.fun-japan.jp/tw/light-coupons/27'],['FUN! JAPAN Cocokara 券','https://www.fun-japan.jp/tw/light-coupons/44']]},
  {br:['sundrug'],t:'Sundrug 免稅優惠券',deal:'3%／5%／7% OFF＋退稅',
   tiers:['未稅 ¥10,000 以上 3%','¥30,000 以上 5%','¥50,000 以上 7%'],
   where:'Day 6 太陽城・60 通り Sundrug CARER 池袋陽光通店（有列在適用店）；全日本可退稅的 Sundrug 都能用',
   how:'只限退稅結帳，要帶護照正本。門檻是未稅、單筆結帳計，每筆限用一次。依金額出示一個條碼。',
   no:'專櫃化妝品、部分醫藥品；不能和其他券併用。',
   valid:'頁面沒寫期限（發券頁 2026-09-02 更新）',
-  codes:[{img:'coupons/sd-3.png',cap:'3%',no:'2491000144890'},{img:'coupons/sd-5.png',cap:'5%',no:'2491000144906'},{img:'coupons/sd-7.png',cap:'7%',no:'2491000144913'}],
+  codes:[{img:'coupons/sd-3.svg',cap:'3%',no:'2491000144890'},{img:'coupons/sd-5.svg',cap:'5%',no:'2491000144906'},{img:'coupons/sd-7.svg',cap:'7%',no:'2491000144913'}],
   src:[['LIVE JAPAN 發券頁','https://livejapan.com/public/operation/coupon/sundrug/zh-tw.html']]},
  {br:['keio'],t:'京王百貨店 新宿店 訪日觀光客優待券',deal:'95 折（單筆滿 ¥3,000 未稅）',
   where:'Day 2 新宿西口（早上逛友都八喜 新宿西口那一帶）',
@@ -1590,21 +1597,21 @@ const CPN=[
   how:'結帳時出示畫面。限持外國護照的觀光客。',
   no:'食品、特價品、Chanel、Rolex、禮券；同棟的 Bic Camera 不能用（Bic 用上面那張）。',
   valid:'到 2028/03/31（券面）',
-  codes:[{w:1,img:'coupons/odakyu.png',cap:'Codabar 條碼（券上沒印號碼）',no:'C224102803310000008A'}],
+  codes:[{w:1,img:'coupons/odakyu.svg',cap:'Codabar 條碼',no:'C224102803310000008A'}],
   full:'coupons/odakyu-full.jpg',src:[['LIVE JAPAN 發券頁','https://livejapan.com/public/operation/coupon/odakyudepartmentstore/en.html']]},
  {br:['daimaru'],t:'大丸東京店 購物優惠券',deal:'95 折（單筆滿 ¥3,000 含稅）＋退稅滿 ¥100,000 送 ¥2,000 美食券',
   where:'Day 5 東京車站八重洲側 大丸東京（買伴手禮那棟）',
   how:'出示這個條碼＋本人護照，限入境未滿 6 個月；每次結帳用一次，有效期內可重複用。要拿美食券，得在辦退稅<b>之前</b>出示。也可以拿護照到 12F 免稅櫃檯領紙本券（1 人 1 張，官網沒寫期限）。',
   no:'食品、餐廳、咖啡廳（Day 5 買的シュガーバターの木等伴手禮不能折）、特價品、國際精品、手錶、禮券；不能和其他優惠券併用。',
   valid:'到 2027/08/31（券面）',
-  codes:[{w:1,img:'coupons/daimaru.png',cap:'Codabar',no:'A0952290060000002963A'}],
-  full:'coupons/daimaru-full.jpg',src:[['FUN! JAPAN 發券頁','https://www.fun-japan.jp/tw/light-coupons/35'],['大丸官網（12F 紙本券）','https://dmdepart.jp/flnews/e/services/']]},
+  codes:[{w:1,img:'coupons/daimaru.svg',cap:'Codabar',no:'A0952290060000002963A'}],
+  full:'coupons/daimaru-full.jpg',src:[['FUN! JAPAN 發券頁','https://www.fun-japan.jp/tw/light-coupons/35'],['大丸官網（12F 紙本券）','https://dmdepart.jp/flnews/e/services/','official']]},
  {br:['seibu'],t:'西武池袋本店 購物優惠券',deal:'95 折（滿 ¥1,000 未稅）',
   where:'Day 6 池袋東口（車站東口直通）。西武池袋在改裝，目前開放哪些樓層未查',
   how:'結帳前出示 QR＋本人護照，限本人使用。用券買的東西不能退換。',
   no:'食品、降價品、專賣店、餐廳咖啡廳、禮券、菸，以及 LV、Hermès、Chanel、Cartier、Tiffany、Rolex 等；不能和其他折扣、點數併用。這張不能在西武澀谷用。',
   valid:'到 2027/12/31（券面）',
-  codes:[{img:'coupons/seibu.png',cap:'QR',no:'299970570000005001',qr:1}],
+  codes:[{img:'coupons/seibu.svg',cap:'QR',no:'299970570000005001',qr:1}],
   full:'coupons/seibu-full.jpg',src:[['FUN! JAPAN 發券頁','https://www.fun-japan.jp/tw/light-coupons/29']]},
  {br:['tobu'],t:'東武百貨店 池袋 優惠券兌換券',deal:'95 折（單件 ¥1,000 未稅以上）',
   where:'池袋站西口（Day 6 走東口，有空再過去）',
@@ -1619,7 +1626,7 @@ const CPN=[
   how:'只限免稅（退稅）結帳，結帳前出示。依金額出示一個條碼。',
   no:'處方藥、專櫃化妝品、所有食品、POSA 卡；同一商品不能重複折扣。',
   valid:'2026/02/01–2027/02/28（券面）',
-  codes:[{img:'coupons/sugi-4.png',cap:'4%',no:'2687455104002270228'},{img:'coupons/sugi-6.png',cap:'6%',no:'2687456106005270228'},{img:'coupons/sugi-8.png',cap:'8%',no:'2687457108008270228'}],
+  codes:[{img:'coupons/sugi-4.svg',cap:'4%',no:'2687455104002270228'},{img:'coupons/sugi-6.svg',cap:'6%',no:'2687456106005270228'},{img:'coupons/sugi-8.svg',cap:'8%',no:'2687457108008270228'}],
   full:'coupons/sugi-full.jpg',src:[['FUN! JAPAN 發券頁','https://www.fun-japan.jp/tw/light-coupons/50']]},
  {br:['tsuruha'],t:'鶴羽集團 免稅優惠券（路線上沒排）',deal:'3%／5%／7% OFF＋退稅',
   tiers:['含稅 ¥10,000–29,999 → 3%','¥30,000–49,999 → 5%','¥50,000 以上 → 7%'],
@@ -1627,20 +1634,27 @@ const CPN=[
   how:'只限退稅、出示護照。結帳時出示，結帳後不能補折。依金額出示一個 QR。',
   no:'部分商品；不能和其他優惠併用。',
   valid:'頁面沒寫期限（發券頁 2026-09-02 更新）',
-  codes:[{img:'coupons/tr-3.png',cap:'3%',qr:1},{img:'coupons/tr-5.png',cap:'5%',qr:1},{img:'coupons/tr-7.png',cap:'7%',qr:1}],
+  codes:[{img:'coupons/tr-3.svg',cap:'3%',qr:1},{img:'coupons/tr-5.svg',cap:'5%',qr:1},{img:'coupons/tr-7.svg',cap:'7%',qr:1}],
   full:'coupons/tr-full.jpg',src:[['LIVE JAPAN 發券頁','https://livejapan.com/public/operation/coupon/tsuruhadrug/zh-tw.html']]}
 ];
+const SK={issue:'條碼出處',official:'店家官網',threads:'Threads 分享'};
+const srcLine=c=>Object.keys(SK).map(k=>{const a=c.src.filter(x=>(x[2]||'issue')===k);return a.length?`<b>${SK[k]}</b>：${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}`:''}).filter(Boolean).join('<br>');
 const cpnLogo=b=>{const B=BRAND[b];return B?`<span class="clogo"><img src="${B.img}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:''};
-$('#cpnlede').innerHTML='結帳<b>前</b>打開給店員掃。每張的條件、有效期都是 2026-12-16 看券面或發券頁整理的，店家可能不通知就改，現場以店員說的為準。點條碼可以開大圖，掃不到時把手機亮度調高。退稅（新制）另外在成田 T2 辦，見「出發前必看」。';
+$('#cpnlede').innerHTML='結帳<b>前</b>打開給店員掃，<b>點條碼會放大</b>，掃不到時把手機亮度調高。條碼不是 Threads 截圖：是從各店的<b>發券頁</b>（店家官網，或店家合作的外國旅客網站 LIVE JAPAN、FUN! JAPAN）抓券面，解碼後重畫成清楚的向量圖，每個都比對過和原券內容一樣；原券面在每張的「完整券面」。條件、有效期是 2026-12-16 看券面整理的，店家可能不通知就改，現場以店員說的為準。退稅（新制）另外在成田 T2 辦，見「出發前必看」。';
 $('#cpnlist').innerHTML=CPN.map(c=>`<article class="card cpn">
  <div class="cpn-hd">${c.br.map(cpnLogo).join('')}<h3>${esc(c.t)}</h3></div>
  <div class="deal">${esc(c.deal)}</div>
- ${c.codes?`<div class="bcs">${c.codes.map(x=>`<a class="bc${x.qr?' qr':''}${x.w?' wide':''}" href="${x.img}" target="_blank" title="開大圖"><img src="${x.img}" alt="${esc(c.t+' '+x.cap+' '+(x.no||''))}"><span>${esc(x.cap)}</span></a>`).join('')}</div>`:''}
+ ${c.codes?`<div class="bcs">${c.codes.map(x=>{const cap=x.cap+(x.qr&&x.no?'　'+x.no:'');return `<a class="bc${x.qr?' qr':''}${x.w?' wide':''}" href="${x.img}" data-zoom data-cap="${esc(c.t+'｜'+cap)}" title="點一下放大"><img src="${x.img}" alt="${esc(c.t+' '+cap+' '+(x.no||''))}"><span>${esc(cap)}</span></a>`}).join('')}</div>`:''}
  ${c.live?`<a class="btn" href="${c.live}" target="_blank" rel="noopener">結帳前打開官方條碼 ↗</a>`:''}
  <ul>${c.tiers?`<li><b>折扣</b>：${esc(c.tiers.join('；'))}</li>`:''}
   <li><b>在哪用</b>：${esc(c.where)}</li><li><b>怎麼用</b>：${c.how}</li><li><b>不適用</b>：${esc(c.no)}</li><li><b>有效期</b>：${esc(c.valid)}</li></ul>
- <p class="note">來源：${c.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('、')}${c.full?`・<a href="${c.full}" target="_blank">完整券面</a>`:''}</p>
+ <p class="note cpnsrc">${srcLine(c)}${c.full?`<br><a href="${c.full}" data-zoom="full" data-cap="${esc(c.t+'｜完整券面')}">看完整券面</a>`:''}</p>
 </article>`).join('');
+const zoom=$('#zoom');
+$('#cpnlist').addEventListener('click',e=>{const a=e.target.closest('[data-zoom]');if(!a)return;e.preventDefault();
+  const im=zoom.querySelector('img');im.src=a.getAttribute('href');im.alt=a.dataset.cap;zoom.querySelector('.zc').textContent=a.dataset.cap;
+  zoom.classList.toggle('tall',a.dataset.zoom==='full');zoom.showModal();zoom.scrollTop=0});
+zoom.addEventListener('click',e=>{if(e.target===zoom||e.target.closest('.zx'))zoom.close()});
 
 const PIN={
   nrt:{n:'成田機場 第 2 航廈',q:'35.7731,140.3870',z:16},
