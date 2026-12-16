@@ -71,6 +71,15 @@ section{padding-top:72px;scroll-margin-top:72px}
 .zoom .zc{margin:10px 0 0;text-align:center;font-weight:700}
 .zx{position:sticky;top:0;z-index:1;display:block;margin:0 0 10px auto;font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;background:#111;color:#fff}
 .cpnsrc{line-height:1.8}
+/* 一番賞：每天附近的店 */
+.kstop{margin-bottom:14px}.kat{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}.kat .t{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.kshop{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.kshop:hover,.kshop.sel{border-color:var(--accent)}.kshop.sel{box-shadow:inset 0 0 0 1px var(--accent)}
+.kshop .sn{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.35}.kshop .sn small{color:var(--muted);font-size:.8rem}
+.ktype{flex:none;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff}.ktype.official{background:var(--accent)}
+.kbtns{display:flex;flex-direction:column;gap:4px;flex:none;font-size:.8rem;text-align:right}
+.knone{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+@media (max-width:720px){#kujitabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#kujitabs .dtab{flex:none}.kshop{flex-wrap:wrap}.kbtns{flex-direction:row;gap:12px;width:100%;justify-content:flex-end}}
 .cpn{scroll-margin-top:84px}.cpn.flash{animation:cpnflash 2.2s ease-out}
 @keyframes cpnflash{0%,40%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 .cpnchip{display:inline-block;width:max-content;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;text-decoration:none}
@@ -198,7 +207,7 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .maphd{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
 .maphd b{font-size:.95rem}
 .maphd span{font-size:.8rem;color:var(--muted)}
-#gmap{display:block;width:100%;height:min(60vh,560px);border:0}
+#gmap,#kmap{display:block;width:100%;height:min(60vh,560px);border:0}
 
 /* booking page */
 .bookgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
@@ -585,7 +594,7 @@ footer{margin-top:56px;font-size:.82rem;color:var(--muted);border-top:1px solid 
 @media (max-width:820px){
   .dayview{grid-template-columns:minmax(0,1fr)}
   .mapcol{position:static;order:-1}
-  #gmap{height:52vh}
+  #gmap,#kmap{height:52vh}
   .sum{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tl li{grid-template-columns:54px minmax(0,1fr)}
 }
@@ -971,8 +980,19 @@ footer{margin-top:40px;padding-bottom:48px}
   <div id="page-kuji" hidden>
   <section id="kuji">
     <div class="eyebrow">一番賞</div>
-    <h2>動漫行程上哪裡可以抽一番賞</h2>
-    <p class="lede">一番くじ官網、一番くじ公式ショップ官網 2026-12-08 查。一番賞是「抽」的，每一抽都有獎、不能選；熱門的會賣完，<b>庫存每天變</b>，去之前看各店「在庫情報」頁。抽到的大獎如果沒抽中，二手可以去「找公仔（許願清單）」那幾家店找。</p>
+    <h2>每天行程附近哪裡可以抽一番賞</h2>
+    <p class="lede">選 Day 1–7，左邊是當天每個行程點附近能抽的店，<b>點店名，右邊地圖就換成那家店</b>；要導航按「Google 地圖 ↗」。公式ショップ是一番賞專門店，品項最多；其他地方附近沒有專門店，列全家（ガッシュ 12/12 起在全家賣，<b>不是每家都有貨</b>，全家沒有ヒロアカ）。店家、地址、營業時間是公式ショップ官網、全家官網店舖頁 2026-12-16 查；年末年始（12/29 起）各店都還沒公告，以現場為準。</p>
+    <div class="daytabs" role="tablist" id="kujitabs" aria-label="選擇哪一天"></div>
+    <div class="dayview">
+      <div id="kujipanel"></div>
+      <div class="mapcol">
+        <div class="mapbox">
+          <div class="maphd"><b id="kmaptitle"></b><span id="kmapsub"></span></div>
+          <iframe id="kmap" title="一番賞店家地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:22px">一番くじ官網、一番くじ公式ショップ官網 2026-12-08 查。一番賞是「抽」的，每一抽都有獎、不能選；熱門的會賣完，<b>庫存每天變</b>，去之前看各店「在庫情報」頁。抽到的大獎如果沒抽中，二手可以去「找公仔（許願清單）」那幾家店找。</p>
 
     <h3 style="margin-top:20px">你們旅程期間（12/24–12/30）可以抽的</h3>
     <div class="two">
@@ -999,19 +1019,10 @@ footer{margin-top:40px;padding-bottom:48px}
     </div>
     <p class="note" style="margin-top:8px">公式ショップ也還有：ドラゴンボール Fantastic Adventure 3（1 抽 ¥800，全家等便利商店也有）、ワンピース～あにまる大集合！～、HUNTER×HUNTER キメラアント②（部分店已賣完）。上一彈 ヒロアカ「最高のヒーローになるまでの物語」（9/12）四家公式ショップ的在庫頁都沒列，大概已經抽完，要找就看二手。</p>
 
-    <h3 style="margin-top:22px">行程上的一番くじ公式ショップ（一番賞專門店）</h3>
-    <div class="tw"><table style="min-width:820px">
-      <thead><tr><th>哪天</th><th>店</th><th>地址・時間</th><th>12/08 在庫（彼女たちの物語）</th><th>在庫頁</th></tr></thead>
-      <tbody>
-        <tr><td class="n">12/25 新宿</td><td class="rest-name">新宿東急歌舞伎町タワー店</td><td><div class="stack"><span>歌舞伎町1-29-1 東急歌舞伎町タワー 3F（namco TOKYO 裡）</span><span class="note">西武新宿站走 1 分、JR 新宿站走 7 分；營業時間看官網公告</span></div></td><td>有列（沒寫賣完）</td><td><a href="https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/NEWS/kabukicho/stock/" target="_blank" rel="noopener">在庫情報</a></td></tr>
-        <tr><td class="n">12/25 澀谷</td><td class="rest-name">渋谷MAGNET by SHIBUYA109店</td><td><div class="stack"><span>神南1-23-10 MAGNET by SHIBUYA109 B1F，10:00–21:00</span><span class="note">澀谷十字路口旁</span></div></td><td><b>賣完</b>（再入荷未定）</td><td><a href="https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/NEWS/shibuya109/stock/" target="_blank" rel="noopener">在庫情報</a></td></tr>
-        <tr><td class="n">12/26 秋葉原</td><td class="rest-name">秋葉原店</td><td><div class="stack"><span>外神田1-15-9 1F，10:00–21:00</span><span class="note">JR 秋葉原站走 1 分；ガッシュ 12/12 開賣</span></div></td><td><b>賣完</b>（再入荷未定）</td><td><a href="https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/NEWS/akihabara/stock/" target="_blank" rel="noopener">在庫情報</a></td></tr>
-        <tr><td class="n">12/29 池袋</td><td class="rest-name">池袋サンシャインシティ総本店</td><td><div class="stack"><span>東池袋3-1-3 太陽城 World Import Mart 3F，10:00–21:00</span><span class="note">總本店，品項最多（12/08 列 53 款）；就在太陽城裡</span></div></td><td><b>有貨</b></td><td><a href="https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/NEWS/ikebukuro/stock/" target="_blank" rel="noopener">在庫情報</a></td></tr>
-      </tbody>
-    </table></div>
     <ul class="tips" style="margin-top:12px">
-      <li>想抽 ヒロアカ 彼女たちの物語：12/29 池袋總本店最有機會；12/25 新宿歌舞伎町店也可以先看。</li>
-      <li>想抽 ガッシュ：12/24 晚上到飯店先看旁邊的全家，或 12/26 秋葉原公式ショップ。</li>
+      <li>想抽 ヒロアカ 彼女たちの物語：只有公式ショップ（全家沒有）。12/16 四家公式ショップ在庫頁都還有：12/25 歌舞伎町或澀谷、12/26 秋葉原、12/29 池袋總本店。</li>
+      <li>想抽 ガッシュ：12/24 晚上先看飯店旁的全家；公式ショップ 12/16 秋葉原、池袋、歌舞伎町有貨，<b>澀谷賣完</b>（再入荷未定）。</li>
+      <li>便利商店一款一家：全家是ガッシュ；ローソン 12/19 是 Mrs. GREEN APPLE（ローソン限定）；7-Eleven 今年是 Tamagotchi、鋼彈 UC 等。行程附近列的都是全家。</li>
       <li>年末年始（12/29 起）營業時間以各店官網公告為準。</li>
       <li>官網店舖搜尋：<a href="https://1kuji.com/shop_lists" target="_blank" rel="noopener">一番くじ 店舗検索</a>（選商品＋地區）；公式ショップ一覽：<a href="https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/" target="_blank" rel="noopener">一番くじ公式ショップ</a>。</li>
     </ul>
@@ -2107,6 +2118,70 @@ $('#pactbtn').addEventListener('click',async()=>{
 });
 renderPact();
 
+/* ---------- 一番賞：每天行程附近可以抽的店（2026-12-16 公式ショップ官網、全家官網店舖頁查） ---------- */
+const KSTK='https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/NEWS/';
+const KFM='https://store.family.co.jp/points/';
+const KUJI=[
+ {d:1,date:'12/24（四）',area:'晚上到大塚',stops:[
+  {t:'21:42',at:'到飯店（大塚）',shops:[
+   {k:'fm',n:'ファミリーマート 大塚空蝉橋店',d:'南大塚3-30-6・24 小時・飯店走約 1 分',src:KFM+'59013'},
+   {k:'fm',n:'ファミリーマート 大塚駅南口店',d:'南大塚2-45-8・24 小時・大塚站南口',src:KFM+'57363'}]}]},
+ {d:2,date:'12/25（五）',area:'新宿・澀谷',stops:[
+  {t:'09:30–11:00',at:'新宿西口・風雲児',shops:[
+   {k:'fm',n:'ファミリーマート 新宿駅南店',q:'ファミリーマート 新宿駅南店 代々木2-7-5',d:'代々木2-7-5・24 小時・和風雲児同在代々木2丁目',src:KFM+'57723'}]},
+  {t:'12:00–14:38',at:'新宿東口・三丁目',shops:[
+   {k:'official',n:'一番くじ公式ショップ 新宿東急歌舞伎町タワー店',q:'東急歌舞伎町タワー',d:'歌舞伎町1-29-1 東急歌舞伎町タワー 3F（namco TOKYO 裡）・週五 11:00–翌 1:00・JR 新宿站走 7 分、新宿三丁目站走 8 分',stock:KSTK+'kabukicho/stock/',src:'https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/shop/kabukicho/'}]},
+  {t:'14:56–16:10',at:'澀谷（SHIBUYA SKY 之前）',shops:[
+   {k:'official',n:'一番くじ公式ショップ 渋谷MAGNET by SHIBUYA109店',q:'MAGNET by SHIBUYA109',d:'神南1-23-10 MAGNET by SHIBUYA109 B1F・10:00–21:00（2025 資料）・澀谷十字路口旁；ガッシュ 12/16 賣完',stock:KSTK+'shibuya109/stock/',src:'https://www.gltjp.com/ja/directory/item/17771/'}]}]},
+ {d:3,date:'12/26（六）',area:'秋葉原・阿美橫町',stops:[
+  {t:'12:40–16:00',at:'秋葉原電器街',shops:[
+   {k:'official',n:'一番くじ公式ショップ 秋葉原店',q:'一番くじ公式ショップ 秋葉原店',d:'外神田1-15-9 1F・10:00–21:00・JR 秋葉原站走 1 分',stock:KSTK+'akihabara/stock/',src:'https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/shop/akihabara/'}]},
+  {t:'16:14–17:30',at:'阿美橫町',shops:[
+   {k:'fm',n:'ファミリーマート 上野四丁目店',q:'ファミリーマート 上野四丁目店 上野4-6-4',d:'上野4-6-4・24 小時・和大國藥妝（上野4-6-10）同一區',src:KFM+'57981'},
+   {k:'fm',n:'ファミリーマート 御徒町ぱんだ広場店',d:'上野3-21-8・07:00–23:00・御徒町站前',src:KFM+'57504'}]}]},
+ {d:4,date:'12/27（日）',area:'迪士尼海洋',stops:[
+  {t:'全天',at:'東京迪士尼海洋',shops:[],none:'園內沒有，舞濱站附近也沒查到。'},
+  {t:'22:15',at:'回到大塚',shops:[
+   {k:'fm',n:'ファミリーマート 大塚空蝉橋店',d:'南大塚3-30-6・24 小時・飯店走約 1 分',src:KFM+'59013'}]}]},
+ {d:5,date:'12/28（一）',area:'淺草・晴空塔・東京車站',stops:[
+  {t:'08:35–12:00',at:'淺草寺・雷門',shops:[
+   {k:'fm',n:'ファミリーマート 浅草雷門通り店',d:'浅草1-5-3・24 小時',src:KFM+'77486'},
+   {k:'fm',n:'ファミリーマート 雷門二丁目店',q:'東京都台東区雷門2-20-4 ファミリーマート',d:'雷門2-20-4（MJ HOTEL 淺草雷門）・營業時間未查',src:KFM+'57425'}]},
+  {t:'14:00–15:30',at:'晴空塔商場 Solamachi',shops:[
+   {k:'fm',n:'ファミリーマート 東京ソラマチ1F店',q:'ファミリーマート 東京ソラマチ１Ｆ店',d:'Solamachi 1F・06:00–23:30',src:KFM+'21137'}]},
+  {t:'15:55–17:30',at:'東京車站',shops:[
+   {k:'fm',n:'ファミリーマート ヤエチカ店',d:'八重洲地下街 北 1 號・07:00–23:00；東京動漫人物街沒查到賣一番賞的店',src:KFM+'57645'}]}]},
+ {d:6,date:'12/29（二）',area:'池袋・中野',stops:[
+  {t:'10:03–11:45',at:'太陽城',shops:[
+   {k:'official',n:'一番くじ公式ショップ 池袋サンシャインシティ総本店',q:'一番くじ公式ショップ 池袋サンシャインシティ総本店',d:'東池袋3-1-3 World Import Mart 3F・10:00–21:00・總本店，品項最多',stock:KSTK+'ikebukuro/stock/',src:'https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/shop/ikebukuro/'}]},
+  {t:'15:51–18:50',at:'中野百老匯',shops:[
+   {k:'fm',n:'ファミリーマート 中野駅北店',d:'中野5-36-8・營業時間未查；百老匯裡沒查到賣一番賞的店',src:KFM+'19373'},
+   {k:'fm',n:'ファミリーマート 中野五丁目店',q:'ファミリーマート 中野五丁目店 中野5-67-6',d:'中野5-67-6・24 小時',src:KFM+'24001'}]}]},
+ {d:7,date:'12/30（三）',area:'人形町・成田',stops:[
+  {t:'11:20–12:45',at:'人形町今半',shops:[
+   {k:'fm',n:'ファミリーマート 水天宮前店',d:'日本橋人形町2-1-12・24 小時',src:KFM+'24404'},
+   {k:'fm',n:'ファミリーマート 日本橋人形町三丁目店',d:'日本橋人形町3-4-15・24 小時',src:KFM+'59145'}]},
+  {t:'15:01',at:'成田機場 T2',shops:[],none:'全家官網有「ファミリーマート 空港第2ビル駅店」（成田市古込1-1，07:00–22:30），但 Google 地圖查不到確切位置，在不在剪票口內也未查，沒放地圖。'}]}
+];
+const KT={official:'公式ショップ',fm:'全家'};
+let kD=1,kSel='';
+const kq=s=>s.q||s.n;
+const kShop=k=>{const [i,j]=k.split('-').map(Number);return KUJI.find(x=>x.d===kD).stops[i].shops[j]};
+function kShow(k,scroll){kSel=k;const s=kShop(k);
+  $('#kmap').src='https://maps.google.com/maps?q='+encodeURIComponent(kq(s))+'&hl=zh-TW&z=17&output=embed';
+  $('#kmaptitle').textContent=s.n;$('#kmapsub').textContent=KT[s.k];
+  document.querySelectorAll('.kshop').forEach(e=>e.classList.toggle('sel',e.dataset.ks===k));
+  if(scroll){const mb=$('#kmap').closest('.mapbox'),r=mb.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)mb.scrollIntoView({behavior:'smooth',block:'center'})}}
+function renderKuji(){
+  $('#kujitabs').innerHTML=KUJI.map(d=>`<button class="dtab" role="tab" aria-selected="${d.d===kD}" data-kd="${d.d}"><b>Day ${d.d} · ${d.date}</b><span>${esc(d.area)}</span></button>`).join('');
+  const D=KUJI.find(x=>x.d===kD);
+  $('#kujipanel').innerHTML=D.stops.map((st,i)=>`<div class="kstop"><div class="kat"><span class="t">${esc(st.t)}</span><b>${esc(st.at)}</b></div>${st.none?`<p class="knone">${esc(st.none)}</p>`:''}${st.shops.map((s,j)=>`<div class="kshop" data-ks="${i}-${j}" tabindex="0" role="button" title="在地圖看：${esc(s.n)}"><span class="ktype ${s.k}">${KT[s.k]}</span><span class="sn"><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span><span class="kbtns"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kq(s))}" target="_blank" rel="noopener">Google 地圖 ↗</a>${s.stock?`<a href="${s.stock}" target="_blank" rel="noopener">在庫</a>`:''}<a href="${s.src}" target="_blank" rel="noopener">官網</a></span></div>`).join('')}</div>`).join('');
+  const first=D.stops.findIndex(st=>st.shops.length);kShow(first+'-0');
+}
+$('#kujitabs').addEventListener('click',e=>{const t=e.target.closest('[data-kd]');if(!t)return;kD=+t.dataset.kd;renderKuji()});
+$('#kujipanel').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('.kshop');if(r)kShow(r.dataset.ks,true)});
+$('#kujipanel').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('kshop')){e.preventDefault();kShow(e.target.dataset.ks,true)}});
+
 /* ---------- page switch（網址 #頁名 直接開那一頁，例如 #eat、#coupon） ---------- */
 const PAGES=['trip','coupon','eat','notes','food','threads','info','kuji','pact'];
 const closeMenus=()=>document.querySelectorAll('.pgdrop.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')});
@@ -2117,6 +2192,7 @@ function showPage(p,scroll){
   if(p==='eat'){renderEat();loadVotes()}
   if(p==='notes'){renderNotes();loadNotes()}
   if(p==='pact'){renderPact();loadPact()}
+  if(p==='kuji'&&!$('#kujitabs').children.length)renderKuji();
   if(scroll)(p==='trip'?$('#top'):$('#page-'+p)).scrollIntoView({behavior:'smooth'});
 }
 document.addEventListener('click',e=>{
