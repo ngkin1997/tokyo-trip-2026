@@ -444,6 +444,12 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .wxgrid i{font-style:normal;font-size:1.6rem;line-height:1.1}
 .wxgrid b{font-size:1rem}
 .wxgrid span{font-size:.74rem;color:var(--muted)}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0 6px}
+.fd{display:grid;justify-items:center;text-align:center;gap:2px;padding:10px 6px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.fd.warn{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.fd .dt{font-weight:800;font-size:.9rem}.fd .dt small{color:var(--muted);font-weight:600}.fd i{font-style:normal;font-size:1.7rem;line-height:1.15}
+.fd .wx{font-size:.8rem}.fd .tp{font-weight:800;font-variant-numeric:tabular-nums}.fd .tp span{color:var(--muted);font-weight:600}
+.fd .pp{font-size:.74rem;color:var(--muted)}.fd .pl{font-size:.72rem;color:var(--muted);line-height:1.35;margin-top:2px}.fd .rl{font-size:.68rem;color:var(--muted)}
 .wxlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .wxlist li{display:flex;gap:10px;align-items:flex-start}
 .wxlist li>i{font-style:normal;font-size:1.3rem;line-height:1.3;flex:none}
@@ -916,18 +922,26 @@ footer{margin-top:40px;padding-bottom:48px}
   <section id="weather">
     <div class="eyebrow">天氣</div>
     <h2>冬天的東京，乾燥又冷</h2>
+    <div class="card" style="margin-top:14px">
+      <div class="eyebrow">逐日預報（2026-12-18 查，越接近出發越準，會再變）</div>
+      <div class="fcgrid"><div class="fd"><span class="dt">12/24 <small>(四)</small></span><i>⛅</i><span class="wx">多雲轉晴</span><span class="tp">11° <span>/ 4°</span></span><span class="pp">☔ 30%</span><span class="pl">抵達日・晚上不會下雨</span></div><div class="fd warn"><span class="dt">12/25 <small>(五)</small></span><i>🌦️</i><span class="wx">晴，白天有雨</span><span class="tp">9° <span>/ 4°</span></span><span class="pp">☔ 70%</span><span class="pl">新宿室內逛街；中午到傍晚有雨，SHIBUYA SKY 16:20 可能還在轉陰</span></div><div class="fd"><span class="dt">12/26 <small>(六)</small></span><i>⛅</i><span class="wx">多雲轉晴</span><span class="tp">13° <span>/ 4°</span></span><span class="pp">☔ 40%</span><span class="pl">秋葉原・阿美橫町</span></div><div class="fd"><span class="dt">12/27 <small>(日)</small></span><i>🌤️</i><span class="wx">晴時多雲</span><span class="tp">10° <span>/ 3°</span></span><span class="pp">☔ 20%</span><span class="pl">迪士尼（浦安）晴，晚上越晚越冷（當天最低 3°C），看煙火要很保暖</span></div><div class="fd"><span class="dt">12/28 <small>(一)</small></span><i>☀️</i><span class="wx">晴</span><span class="tp">11° <span>/ -1°</span></span><span class="pp">☔ 20%</span><span class="pl">淺草早上很冷（最低 -1°C）</span></div><div class="fd warn"><span class="dt">12/29 <small>(二)</small></span><i>🌨️</i><span class="wx">晴，可能短暫下雪</span><span class="tp">10° <span>/ 0°</span></span><span class="pp">☔ 50%</span><span class="pl">池袋・中野多在室內；信賴度最低，會再變</span><span class="rl">信賴度 E</span></div><div class="fd"><span class="dt">12/30 <small>(三)</small></span><i>🌤️</i><span class="wx">晴時多雲</span><span class="tp">12° <span>/ 0°</span></span><span class="pp">☔ 20%</span><span class="pl">回國日</span><span class="rl">信賴度 C</span></div></div>
+      <p class="note" style="margin:6px 0 0">來源：tenki.jp 2 週預報（豊島區＝飯店所在地；12/27 用浦安市＝迪士尼）、日本氣象廳週預報（12/24 東京 13°/4°、降雨 30%、信賴度 A）。藍框＝要注意的日子。12/29–12/30 是 2 週預報的後段，信賴度 E／C，參考就好。tenki.jp 12/17 提到 12/20 夜–21 日早上東京都心可能下初雪（出發前，不影響行程，代表最近偏冷）。</p>
+    </div>
     <div class="two" style="margin-top:14px">
       <div class="card">
         <div class="eyebrow">東京 12 月平均（非預報）</div>
         <div class="thermo"><span class="big">12.9°</span><span class="lo">最高<br>最低 4.2°</span></div>
         <div class="wxgrid"><div><i>🌡️</i><b>12.9°C</b><span>平均最高</span></div><div><i>🥶</i><b>4.2°C</b><span>平均最低</span></div><div><i>☔</i><b>36.5 mm</b><span>月降雨量</span></div><div><i>❄️</i><b>很少</b><span>下雪</span></div><div><i>💨</i><b>乾燥</b><span>皮膚、嘴唇</span></div></div>
-        <p>月降雨量約 36.5 mm，雪很少見。出發前一週再看日本氣象廳或 tenki.jp 的實際預報。</p>
+        <p>月降雨量約 36.5 mm，雪很少見。今年預報比平均冷一點：最低 -1～4°C，最高 9～13°C。</p>
         <p class="note" style="margin-top:8px">資料：GoTokyo 東京 12 月天氣與穿著。</p>
       </div>
       <div class="card">
         <h3>行程怎麼看天氣</h3>
         <ul class="wxlist">
-          <li><i>🏙️</i><span><b>最看天氣：</b>12/25 SHIBUYA SKY 屋頂、12/27 迪士尼海洋、12/28 早上淺草寺，都在戶外，海邊、高處體感更冷。帶暖暖包，雨天可在園內買雨衣。</span></li>
+          <li><i>🏙️</i><span><b>最看天氣：</b>12/25 SHIBUYA SKY 屋頂、12/27 迪士尼海洋、12/28 早上淺草寺，都在戶外，海邊、高處體感更冷。帶暖暖包。</span></li>
+          <li><i>☔</i><span><b>12/25 有雨（12/18 預報）：</b>中午到傍晚降雨機率 70%，Day 2 新宿多在室內沒差，折疊傘帶著；SHIBUYA SKY 16:20 時可能還是陰天，屋頂下雨、強風時會不會關閉官方規定未查，當天出發前看官網公告。</span></li>
+          <li><i>🎆</i><span><b>12/27 迪士尼晴天：</b>浦安預報晴時多雲、10°/3°，降雨 20%；晚上越晚越冷（當天最低 3°C），20:30 看煙火在海邊吹風，帽子、手套、暖暖包都帶。</span></li>
+          <li><i>🌨️</i><span><b>12/29 可能飄雪：</b>預報「晴，一時下雪」、0°C，但信賴度 E（最不準）；池袋、中野多在室內，出發前再看。</span></li>
           <li><i>🏬</i><span><b>影響小：</b>秋葉原、池袋、中野、澀谷 PARCO、晴空塔商場、東京車站動漫街，大多在室內。</span></li>
           <li><i>🧥</i><span><b>穿搭：</b>保暖外套 🧤 手套 🧣 圍巾 🧢 帽子，洋蔥式穿法，進室內可脫。☂️ 折疊傘放包包。</span></li>
           <li><i>💧</i><span><b>防乾燥：</b>護唇膏、乳液、口罩；飯店房間暖氣很乾，睡前放一條濕毛巾或跟櫃台借加濕器（有沒有要問）。多喝水。</span></li>
