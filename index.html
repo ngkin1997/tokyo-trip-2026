@@ -316,6 +316,25 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .steps{margin:10px 0 12px;padding-left:1.3em;display:grid;gap:8px}
 .info-card{margin-top:16px}
 .info-card h4{margin:12px 0 0;font-size:.95rem}
+/* 熊本熊卡頁 */
+.kmrate{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.kmrate>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:4px}
+.kmrate>div.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.kmrate .pct{font-family:var(--font-display);font-size:2.4rem;line-height:1;font-weight:800;color:var(--accent)}
+.kmrate .ttl{font-weight:800;display:flex;align-items:center;gap:8px}.kmrate .ttl img{width:26px;height:26px;border-radius:50%;background:#fff;padding:2px}
+.kmrate small{color:var(--muted);font-size:.78rem;line-height:1.45}
+.kmshops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kmshop{display:grid;justify-items:center;text-align:center;gap:4px;padding:12px 8px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.kmshop img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff;padding:4px}
+.kmshop b{font-size:.9rem}.kmshop span{font-size:.74rem;color:var(--muted);line-height:1.35}
+.kmsteps{display:grid;gap:10px;margin:12px 0;padding:0;list-style:none}
+.kmsteps li{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kmsteps li i{flex:none;font-style:normal;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.4rem}
+.kmsteps li i img{width:30px;height:30px;object-fit:contain}
+.kmsteps li b{display:block;margin-bottom:2px}.kmsteps li span{font-size:.85rem;color:var(--muted);line-height:1.5}
+.kmtbl{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}.kmtbl th,.kmtbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.kmtbl img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px;vertical-align:-5px;margin-right:4px}
+
 
 /* 一番賞 */
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:10px;margin-top:10px}
@@ -774,6 +793,7 @@ footer{margin-top:40px;padding-bottom:48px}
         </div>
       </div>
       <button class="pg" role="tab" data-page="coupon" aria-selected="false">優惠券</button>
+      <button class="pg" role="tab" data-page="card" aria-selected="false">💳 熊本熊卡</button>
       <button class="pg" role="tab" data-page="buy" aria-selected="false">要買的東西</button>
       <button class="pg" role="tab" data-page="kuji" aria-selected="false">一番賞</button>
       <button class="pg" role="tab" data-page="info" aria-selected="false">出發前必看</button>
@@ -1162,6 +1182,58 @@ footer{margin-top:40px;padding-bottom:48px}
   </section>
   </div><!-- /page-threads -->
 
+  <div id="page-card" hidden>
+  <section id="card">
+    <div class="eyebrow">💳 玉山熊本熊卡（日圓雙幣卡）</div>
+    <h2>在日本怎麼刷最划算</h2>
+    <p class="lede">資料：玉山熊本熊卡官網活動頁（2026-12-20 查；活動期間 2026/7/1–12/31，你們 12/24–12/30 剛好在內）。回饋規則以官網為準，出發前再看一次。</p>
+
+    <div class="kmrate">
+      <div class="top"><span class="ttl"><img src="logo/esun.png" alt="">指定日本商店</span><span class="pct">8.5%</span><small>一般 2.5%＋加碼 6%。<b>要先登錄一次</b>（2025 年登錄過也要重登）。加碼 6% 每期帳單上限 NT$500＝指定店約刷 NT$8,333（約 ¥4 萬）就封頂。</small></div>
+      <div><span class="ttl"><img src="logo/paypay.png" alt="">PayPay（玉山 Wallet）</span><span class="pct">5%</span><small>3.5% 回饋＋免 1.5% 國外手續費。3.5% 每季上限 NT$100（約刷 NT$2,857）。用台幣扣款，<b>不能</b>跟 2.5%／6% 疊加。</small></div>
+      <div><span class="ttl"><img src="logo/jcb.png" alt="">日本一般消費</span><span class="pct">2.5%</span><small>無上限，免登錄。但所有國外刷卡都收 <b>1.5% 國外交易服務費</b>（雙幣卡也收），實拿約 1%。</small></div>
+    </div>
+
+    <article class="card info-card">
+      <h3>行程上刷了有 8.5% 的店</h3>
+      <p class="note">官網指定商店裡，你們行程會經過的。判定看帳單上的商店名稱：店開在百貨、車站、商場裡，帳單名稱看不出是這家店的話不算（官網注意事項）。</p>
+      <div class="kmshops"><div class="kmshop"><img src="logo/suica.png" alt="" loading="lazy"><b>Suica 儲值</b><span>iPhone Apple Pay 綁卡儲值・每天搭車</span></div><div class="kmshop"><img src="logo/yodobashi.png" alt="" loading="lazy"><b>Yodobashi</b><span>Day 2 新宿西口 Hobby 館・Day 3 Akiba</span></div><div class="kmshop"><img src="logo/bic.png" alt="" loading="lazy"><b>Bic Camera</b><span>Day 6 池袋東口（另有 Bic 優惠券）</span></div><div class="kmshop"><img src="logo/donki.png" alt="" loading="lazy"><b>唐吉訶德</b><span>Day 2 澀谷 MEGA・Day 3 秋葉原・Day 5 淺草</span></div><div class="kmshop"><img src="logo/matsukiyo.png" alt="" loading="lazy"><b>松本清</b><span>Day 3 阿美橫町</span></div><div class="kmshop"><img src="logo/daikoku.png" alt="" loading="lazy"><b>大國藥妝</b><span>Day 3 阿美橫町</span></div><div class="kmshop"><img src="logo/uniqlo.png" alt="" loading="lazy"><b>UNIQLO</b><span>Day 2 新宿本店・Day 6 池袋 60 通り</span></div><div class="kmshop"><img src="logo/gu.png" alt="" loading="lazy"><b>GU</b><span>Day 2 新宿・Day 6 池袋東口</span></div><div class="kmshop"><img src="logo/alpen.png" alt="" loading="lazy"><b>Alpen</b><span>Day 2 新宿三丁目（Coleman 後背包）</span></div><div class="kmshop"><img src="logo/muji.png" alt="" loading="lazy"><b>無印良品</b><span>行李箱可選</span></div><div class="kmshop"><img src="logo/ichiran.png" alt="" loading="lazy"><b>一蘭</b><span>Day 6 午餐 池袋</span></div><div class="kmshop"><img src="logo/imahan.png" alt="" loading="lazy"><b>人形町今半</b><span>Day 7 午餐</span></div></div>
+      <p class="note">不在名單、只有 2.5%：3COINS、Seria、LOFT、Sundrug、@cosme、ABC-MART、PORTER、餐廳（一蘭、今半以外）。官網名單另有：東京迪士尼（你們門票已買；園內消費能不能認列未查）、鳥貴族、松屋、SUKIYA、壽司郎、藏壽司、敘敘苑、牛角、Shake Shack、DOUTOR、Montbell、LaLaport。</p>
+    </article>
+
+    <article class="card info-card">
+      <h3>最好的結帳順序</h3>
+      <ol class="kmsteps">
+        <li><i><img src="logo/esun.png" alt=""></i><div><b>出發前：登錄 6% 加碼、換好日圓</b><span>在玉山官網活動頁或玉山 Wallet 登錄「指定日本商店」活動（活動期間只要登錄 1 次）。雙幣卡國外消費從日圓帳戶扣款，可以先在玉山 App 挑匯率好的時候買日圓放外幣帳戶。</span></div></li>
+        <li><i>💴</i><div><b>每一筆都選「日圓」結帳</b><span>店員或刷卡機問要日圓還是台幣（DCC）時一律選日圓（円／JPY）。選台幣會多一層匯差，官網也提醒雙幣卡要確認消費幣別是日圓。</span></div></li>
+        <li><i><img src="logo/bic.png" alt=""></i><div><b>指定店：優惠券＋退稅＋熊本熊卡</b><span>先出示店家優惠券（本站「優惠券」頁：Bic 最多 7%、唐吉訶德 95 折、松本清等），未稅滿 ¥5,000 辦退稅，再刷熊本熊卡拿 8.5%。三樣可以一起用。</span></div></li>
+        <li><i><img src="logo/suica.png" alt=""></i><div><b>Suica：iPhone Apple Pay 綁熊本熊卡儲值</b><span>官網把 Suica／PASMO／ICOCA 儲值列為指定（8.5%），但會一起吃掉 6% 的 NT$500 上限。Android 綁 JCB 儲值能不能用未查。</span></div></li>
+        <li><i><img src="logo/paypay.png" alt=""></i><div><b>非指定的小店、超商：有 PayPay 就用玉山 Wallet 掃</b><span>3COINS、超商、自販機等看到紅色 PayPay 標誌就用，5% 比刷卡實拿 1% 好；但這一季（10–12 月）3.5% 只回饋到 NT$100，刷超過約 NT$2,857 後就只剩免手續費，改回刷卡較好。</span></div></li>
+        <li><i><img src="logo/jcb.png" alt=""></i><div><b>其他：直接刷熊本熊卡</b><span>2.5% 無上限（扣 1.5% 手續費實拿約 1%）。JCB 在少數小店、餐廳可能不收，備一張 Visa／Master 或現金（初小川只收現金）。</span></div></li>
+      </ol>
+    </article>
+
+    <article class="card info-card">
+      <h3>上限怎麼算</h3>
+      <table class="kmtbl">
+        <tr><th>項目</th><th>上限</th><th>大約刷到多少就封頂</th></tr>
+        <tr><td><img src="logo/esun.png" alt="">指定店加碼 6%</td><td>每期帳單 NT$500（每歸戶，正附卡合併）</td><td>約 NT$8,333（約 ¥4 萬）</td></tr>
+        <tr><td><img src="logo/paypay.png" alt="">PayPay 3.5%</td><td>每季 NT$100（每歸戶）</td><td>約 NT$2,857</td></tr>
+        <tr><td><img src="logo/jcb.png" alt="">日本一般 2.5%</td><td>無上限</td><td>—</td></tr>
+      </table>
+      <p class="note">上限是每個正卡人各自算，Kin、Ming 各有自己的熊本熊正卡就各有一份上限；附卡跟正卡合併算。12/24–12/30 如果跨過你的帳單結帳日，會分在兩期，6% 上限也變兩份（結帳日看自己的帳單）。超過上限後的指定店消費只剩 2.5%。</p>
+    </article>
+
+    <article class="card info-card">
+      <h3>其他活動（行程沒排到，參考）</h3>
+      <ul class="wxlist">
+        <li><i>🏬</i><span><b>三越伊勢丹 20%：</b>12/1–12/31 先在 JCB 網站登錄（限量），伊勢丹新宿店等累積刷滿 ¥50,000 回饋 ¥10,000。</span></li>
+        <li><i>☕</i><span><b>JCB 其他：</b>札幌、博多、名古屋的活動，東京用不到。</span></li>
+      </ul>
+      <p class="note">來源：<a href="https://event.esunbank.com.tw/credit/kumamon-card/japan-discount.html" target="_blank" rel="noopener">玉山「遊日本 卡片付」</a>、<a href="https://event.esunbank.com.tw/credit/kumamon-card/japan-discount-paypay.html" target="_blank" rel="noopener">玉山「遊日本 PayPay付」</a>、<a href="https://event.esunbank.com.tw/credit/kumamon-card/index.html" target="_blank" rel="noopener">雙幣卡說明</a>、<a href="https://event.esunbank.com.tw/credit/kumamon-card/campaign.html" target="_blank" rel="noopener">限時活動</a>（2026-12-20 查）。</p>
+    </article>
+  </section>
+  </div>
   <div id="page-info" hidden>
   <section id="info">
     <div class="eyebrow">出發前必看</div>
@@ -2445,7 +2517,7 @@ $('#shimapanel').addEventListener('click',e=>{if(e.target.closest('a'))return;co
 $('#shimapanel').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('kshop')){e.preventDefault();sShow(e.target.dataset.ss,true)}});
 
 /* ---------- page switch（網址 #頁名 直接開那一頁，例如 #eat、#coupon） ---------- */
-const PAGES=['trip','coupon','buy','eat','notes','food','threads','info','kuji','pact'];
+const PAGES=['trip','coupon','card','buy','eat','notes','food','threads','info','kuji','pact'];
 const closeMenus=()=>document.querySelectorAll('.pgdrop.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')});
 function showPage(p,scroll){
   PAGES.forEach(x=>{$('#page-'+x).hidden=p!==x});
