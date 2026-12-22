@@ -333,6 +333,8 @@ nav.jump a:hover{border-color:var(--accent);color:var(--accent)}
 .kmsteps li i img{width:30px;height:30px;object-fit:contain}
 .kmsteps li b{display:block;margin-bottom:2px}.kmsteps li span{font-size:.85rem;color:var(--muted);line-height:1.5}
 .kmtbl{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}.kmtbl th,.kmtbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.taxtbl .taxco td{background:var(--surface-2);padding-top:10px}.taxtbl td:nth-child(3){white-space:nowrap}
+.taxtbl2 td:first-child{white-space:nowrap;color:var(--muted)}.taxtbl2 td:nth-child(4){white-space:nowrap}
 .kmtbl img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px;vertical-align:-5px;margin-right:4px}
 
 
@@ -796,6 +798,7 @@ footer{margin-top:40px;padding-bottom:48px}
       <button class="pg" role="tab" data-page="card" aria-selected="false">💳 熊本熊卡</button>
       <button class="pg" role="tab" data-page="jiho" aria-selected="false">💳 吉鶴卡</button>
       <button class="pg" role="tab" data-page="buy" aria-selected="false">要買的東西</button>
+      <button class="pg" role="tab" data-page="tax" aria-selected="false">退稅</button>
       <button class="pg" role="tab" data-page="kuji" aria-selected="false">一番賞</button>
       <button class="pg" role="tab" data-page="info" aria-selected="false">出發前必看</button>
       <button class="pg" role="tab" data-page="notes" aria-selected="false">記事本</button>
@@ -1049,11 +1052,112 @@ footer{margin-top:40px;padding-bottom:48px}
     </div>
     <ul class="tips" style="margin-top:18px">
       <li>價格是 2026-12-16 從各家網購、官方網站查的參考價（含稅），日本藥妝店每家、每天都不一樣，以店頭為準。松本清、@cosme 網頁擋自動讀取，這兩家的價格是搜尋結果顯示的，沒有點進頁面核對。</li>
-      <li>藥妝全部在同一家、同一天買：約 ¥18,000，<b>過退稅門檻</b>（稅前滿 ¥5,000，新制先付含稅價、機場再退，見「出發前必看」），也過松本清／Sundrug 優惠券最低一級（¥10,000 打 97 折）。</li>
+      <li>藥妝全部在同一家、同一天買：約 ¥18,000，<b>過退稅門檻</b>（稅前滿 ¥5,000，新制先付含稅價、機場再退，見<a href="#tax" data-goto="tax">「退稅」頁</a>），也過松本清／Sundrug 優惠券最低一級（¥10,000 打 97 折）。</li>
       <li>髮油、洗面乳放托運：Milky 髮油 105mL、洗面乳 130g 都超過隨身液體每瓶 100ml 的上限。</li>
     </ul>
   </section>
   </div><!-- /page-buy -->
+  <div id="page-tax" hidden>
+  <section id="tax">
+    <div class="eyebrow">退稅</div>
+    <h2>退稅新制、手續費、行程上的店</h2>
+    <p class="lede">2026-11-01 起日本退稅改成<b>先付含稅價、出境時再退</b>，退稅公司會扣手續費，每家店不同。流程用觀光廳、日本海關、成田機場官網核對；手續費多數只有林氏璧用網友收據整理，官方沒公布（2026-12-22 查），出發前再看一次。</p>
+
+    <article class="card info-card" id="taxrefund">
+      <h3>1. 新制怎麼退：2026-11-01 起「先付稅、出境退」</h3>
+      <p class="note">你們 12/24–12/30 的旅程完全適用新制。網路上 11 月以前的退稅教學（結帳直接免稅、免稅袋不能拆）<b>已經過時</b>。</p>
+      <ol class="steps">
+        <li><b>買的時候</b>：同一家店同一天<b>未稅滿 ¥5,000</b> 才能退。結帳出示護照，或出示 Visit Japan Web 的「免稅 QR」，先付<b>含稅價</b>。（觀光廳）</li>
+        <li><b>收好收據</b>：店家會給有 QR 的單據，是各退稅公司的登錄頁。只想<b>退現金</b>的話，多數網友說可以不註冊，直接到機場刷護照。</li>
+        <li><b>不要拆來用</b>：消耗品（藥妝、食品）不用特殊包裝了，但在日本吃掉、用掉就不能退；同一張收據少一件，整張可能都不能退。購買後 90 天內要帶出日本。</li>
+        <li><b>12/30 成田 T2：托運行李前</b>，到第 2 航廈 3F（安檢前，05:30–23:00）的海關機台刷護照；或在 Visit Japan Web 連機場退稅專用 Wi-Fi 按確認。<b>綠燈</b>＝完成；<b>紅燈</b>＝要給海關看商品。<b>托運之後就不能辦</b>。（成田機場、觀光廳）</li>
+        <li><b>拿錢</b>：T2 有兩種退日圓現金的機台。<b>安檢前</b>本館 3F 是 Glory「Self Tax Refund」（06:00–24:00），收 J-TaxRefund、JPrefund 等，<b>不收 Global Blue</b>；<b>安檢後</b>本館 3F 兩處＋衛星樓 3F 是 Cash JAPAN（成田官網寫 24 小時、Cash JAPAN 官網寫 06:00–23:00，只有機台、沒有人工櫃台，單筆上限 ¥10 萬），收 Global Blue、J-TaxRefund、JPrefund。PIE VAT 不能領現金。要退信用卡就到收據 QR 的退稅公司網站登錄。（成田機場、Cash JAPAN、2026-12-22 查）</li>
+      </ol>
+      <div class="two">
+        <div>
+          <h4>Threads 上實際退過的人說</h4>
+          <ul class="tips">
+            <li>成田 T2：A 櫃台旁有一排確認機台，刷護照 2–3 秒綠燈；過安檢後往 61、71 號登機門的路上有 Cash Japan 機台。<a href="https://www.threads.com/@kai__816/post/Dgq0oaZiLZN" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@shih_ju1211/post/DgAT-rmDzrI" target="_blank" rel="noopener">原文</a></li>
+            <li><b>JPrefund</b>（阿卡將本舖、3COINS 等）的單，有人在 Cash Japan 機台領不到現金，要另外登錄退信用卡。<a href="https://www.threads.com/@h_o4fm3_h/post/Df6zbF7k9OB" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@beurlife.tw/post/Dgmzc_CgcZh" target="_blank" rel="noopener">原文</a></li>
+            <li>手續費各家不同：網友整理 Bic Camera、唐吉訶德、多慶屋是 0%，Yodobashi 0%，松本清 0.33%，GU 1%；機場領現金另有手續費，有人實際拿回約 75%。<b>核對：Yodobashi 不是 0%，是 Global Blue 2.3%</b>（見下面手續費表）。<a href="https://www.threads.com/@chiwawa_has_money/post/DfMuim1E72N" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@rui.note/post/DfmPkevkvhn" target="_blank" rel="noopener">原文</a></li>
+            <li>要退信用卡的話，退稅網站常用<b>台灣手機簡訊</b>驗證：出國前先開「漫遊收簡訊」。<a href="https://www.threads.com/@juma_buy/post/Df9qUnoCIju" target="_blank" rel="noopener">原文</a></li>
+            <li>用 Visit Japan Web 在機場線上確認，一定要先連機場的退稅專用 Wi-Fi，不然會失敗。<a href="https://www.threads.com/@guineapig.00/post/DgnAOJXEQ7z" target="_blank" rel="noopener">原文</a></li>
+            <li>有人店家辦完退稅，消費卻沒出現在 Visit Japan Web，最後沒退到；結帳後到 VJW「退稅」頁確認有登錄。<a href="https://www.threads.com/@dr_chang_chien/post/Df7XkNDH1sR" target="_blank" rel="noopener">原文</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>你們這趟怎麼做</h4>
+          <ul class="tips">
+            <li>12/30 14:06 從大塚出發、15:01 到成田 T2，飛機 18:25：先去 3F 海關機台刷護照 → J-TaxRefund、JPrefund 的收據在<b>安檢前</b> Glory 機台領現金 → 虎航櫃台托運 → 過安檢後 Global Blue（友都八喜、大丸等百貨）的在 Cash JAPAN 領。時間很充裕。</li>
+            <li>要退稅的東西（Bic Camera、唐吉訶德、藥妝）都集中在同一個行李箱，或放手提行李，紅燈時方便拿給海關看。</li>
+            <li>要退的戰利品不要先拆來吃或用。</li>
+          </ul>
+          <p class="note">官方：<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">觀光廳 旅客專頁</a>・<a href="https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm" target="_blank" rel="noopener">日本海關</a>・<a href="https://www.narita-airport.jp/ja/service/exchange/taxrefund/" target="_blank" rel="noopener">成田機場 退稅頁</a></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card info-card" id="taxfees">
+      <h3>2. 4 大退稅公司手續費速查（網路流傳的圖，逐行核對）</h3>
+      <p class="note">手續費都是用<b>未稅金額</b>當分母（例：買未稅 ¥10,000，退稅 ¥1,000，手續費 1%＝扣 ¥100）。✅＝店家、退稅公司或官方文件確認；📝＝只有林氏璧用網友收據反推（官方沒公布），有些只有一張收據；⚠＝圖上寫得不完整。<b>同一家店可能接兩家退稅公司</b>，以收據上 QR 的公司為準。2026-12-22 查。</p>
+      <div class="tw"><table class="kmtbl taxtbl">
+        <tr><th>退稅公司</th><th>店家</th><th>手續費</th><th>核對</th></tr>
+        <tr class="taxco"><td colspan="4"><b>J-TaxRefund</b>：可以不註冊，直接到機場刷護照後領現金（林氏璧叫「佛系退稅」）。成田 T2 安檢前、安檢後都能領。退刷卡的話，單筆退稅額未滿 ¥2,000 時退 VISA 會多扣 US$0.7（約 ¥110，讀者案例），所以小額退現金或退 JCB。</td></tr>
+        <tr><td></td><td>唐吉訶德、Bic Camera</td><td><b>0%</b></td><td>✅ 唐吉：PPIH 新聞稿（機場領現金的費用除外，可能不經通知取消）；Bic：官方 0 円</td></tr>
+        <tr><td></td><td>多慶屋、山田電機、鶴羽、大國藥妝</td><td><b>0%</b></td><td>📝</td></tr>
+        <tr><td></td><td>SUNDRUG</td><td><b>0%</b></td><td>📝 ⚠ 有些分店（例：上野）收據上只有 Global Blue 的 QR，手續費 1.56%</td></tr>
+        <tr><td></td><td>札幌藥妝</td><td><b>0%</b></td><td>📝 其實是收 1%、再直接降價 1% 補回</td></tr>
+        <tr><td></td><td>松本清</td><td><b>0.33%</b></td><td>📝 林氏璧寫只收匯款費；官方查不到</td></tr>
+        <tr><td></td><td>UNIQLO、GU、東武百貨</td><td><b>1%</b></td><td>📝</td></tr>
+        <tr><td></td><td>無印良品</td><td><b>1.3%</b></td><td>📝</td></tr>
+        <tr><td></td><td>ABC-MART、寶可夢中心、2nd STREET</td><td><b>1.5%</b></td><td>📝</td></tr>
+        <tr class="taxco"><td colspan="4"><b>Global Blue</b>：一樣可以不註冊、機場領現金，但成田 T2 <b>只有安檢後</b>的 Cash JAPAN 能領（安檢前的 Glory 機台不收 Global Blue）。退刷卡建議退 <b>JCB</b>（日圓入帳）；退 VISA／Master 會換成台幣，案例實拿約 90%。</td></tr>
+        <tr><td></td><td>SUGI 藥局</td><td><b>0%</b></td><td>📝 12/1 起才改 0%</td></tr>
+        <tr><td></td><td>JINS</td><td><b>1.6%</b></td><td>📝</td></tr>
+        <tr><td></td><td>EDION（愛電王）</td><td><b>定額 ¥210</b></td><td>📝</td></tr>
+        <tr><td></td><td>友都八喜（Yodobashi）</td><td><b>2.3%</b></td><td>📝 有人說 3%，找不到出處。⚠ 在店裡直接領現金（市區退現）要再扣<b>退稅額</b>的 5%（每筆 ¥150–500），還要登錄 VISA／Master 卡當擔保</td></tr>
+        <tr><td></td><td>東京車站一番街、主要百貨公司</td><td><b>2.3%</b></td><td>✅ 高島屋官網：扣稅額的 23%（＝未稅價 2.3%）</td></tr>
+        <tr class="taxco"><td colspan="4"><b>JPrefund</b>：<b>一定要註冊</b>，掃收據上那筆交易自己的 QR 登錄，出境前選「機場現金領取」。成田 Cash JAPAN 常領不到，林氏璧建議在<b>安檢前的 Glory 機台</b>先領。</td></tr>
+        <tr><td></td><td>3COINS、HANDS</td><td><b>0.5%</b></td><td>📝</td></tr>
+        <tr><td></td><td>OK 超市、二木菓子</td><td><b>0.4%</b></td><td>📝</td></tr>
+        <tr><td></td><td>WORKMAN、駿河屋</td><td><b>1.5%</b></td><td>📝 ⚠ 駿河屋也接 J-TaxRefund，走那邊是 4%</td></tr>
+        <tr><td></td><td>PARCO</td><td><b>1.7%</b></td><td>📝 只有一張收據，林氏璧也列在「待確認」</td></tr>
+        <tr><td></td><td>AEON</td><td><b>定額約 US$1.5</b>（約 ¥239）</td><td>📝 ⚠ 另外還扣匯款金額 4% 的中轉匯款費</td></tr>
+        <tr class="taxco"><td colspan="4"><b>PIE VAT</b>：<b>不能領現金</b>（成田的 Glory、Cash JAPAN 都不收）。圖上寫「只能退信用卡」不完整：選日圓也能退 PayPal 或日本銀行帳戶。另外還有提領費（未稅價 0.28–0.36%）。</td></tr>
+        <tr><td></td><td>三井 Outlet Park、LaLaport</td><td><b>1.5%</b></td><td>📝</td></tr>
+        <tr><td></td><td>澀谷 109</td><td><b>1.55%</b></td><td>📝</td></tr>
+        <tr><td></td><td>Montbell</td><td><b>約 2–3%</b>（看分店）</td><td>📝</td></tr>
+      </table></div>
+      <p class="note"><b>機場領現金還要再扣</b>（店家 0% 也一樣，店家不吸收）：安檢前 Glory 機台＝未稅價 1.1%，退款未滿 ¥100 的零頭捨去（Glory 條款）；安檢後 Cash JAPAN＝扣完店家手續費後退稅額的 10%（約未稅價 1%），林氏璧寫每筆最少 ¥100、最多 ¥500（Cash JAPAN 條款）。所以圖上「機場領現金約 1%」大致對，但小額會超過 1%。</p>
+      <p class="note">來源：<a href="https://linshibi.com/?p=53059" target="_blank" rel="noopener">林氏璧 各店手續費總表</a>（11/17 發文、11/20 更新，12/1 補 SUGI）・<a href="https://linshibi.com/?p=53374" target="_blank" rel="noopener">J-TaxRefund</a>（11/24）・<a href="https://linshibi.com/?p=53345" target="_blank" rel="noopener">Global Blue</a>（11/16）・<a href="https://linshibi.com/?p=53470" target="_blank" rel="noopener">JPrefund</a>（12/05）・<a href="https://linshibi.com/?p=53268" target="_blank" rel="noopener">佛系退稅</a>（12/02）・<a href="https://linshibi.com/?p=48616" target="_blank" rel="noopener">新制總整理</a>（12/20）・<a href="https://linshibi.com/?p=53637" target="_blank" rel="noopener">FAQ</a>（12/19）・<a href="https://www.hokkaido-np.co.jp/article/1386454" target="_blank" rel="noopener">PPIH 唐吉訶德免手續費</a>（10/08）・<a href="https://livejapan.com/en/article-a0006089/" target="_blank" rel="noopener">LIVE JAPAN Bic Camera</a>・<a href="https://www.takashimaya.co.jp/store/special/tax_refund_procedure/index_en.html" target="_blank" rel="noopener">高島屋 退稅手續</a>・<a href="https://www.glory.co.jp/files/user/selftaxrefund/pdf/STRterms_CN(tw)_20261101.pdf" target="_blank" rel="noopener">Glory 條款</a>（11/01）・<a href="https://www.cashjapan.com/zh-tw/terms-and-conditions/" target="_blank" rel="noopener">Cash JAPAN 條款</a>・<a href="https://www.narita-airport.jp/ja/service/exchange/taxrefund/" target="_blank" rel="noopener">成田機場 退稅頁</a></p>
+    </article>
+
+    <article class="card info-card" id="taxshops">
+      <h3>3. 行程上的店：用哪家退稅、手續費多少</h3>
+      <p class="note">上面的圖沒列、但行程或「要買的東西」會經過的店也補上了。✅＝官方、📝＝林氏璧整理。同一家店、同一天<b>未稅滿 ¥5,000</b> 才能退（觀光廳），太陽城、PARCO 這種商場大多每家店分開算；大丸東京、LUMINE 有共同櫃台的可以合併。2026-12-22 查。</p>
+      <div class="tw"><table class="kmtbl taxtbl2" style="min-width:760px">
+        <tr><th>哪天</th><th>店</th><th>退稅公司</th><th>手續費</th><th>注意</th></tr>
+        <tr><td>Day 1 大塚</td><td><img src="logo/lawson.png" alt="" loading="lazy">羅森（大塚兩家）</td><td>—</td><td><b>—</b></td><td>不在羅森退稅門市名單（池袋區只有東池袋 1-31-10）；便利商店只有指定門市能退</td></tr><tr><td>Day 2 新宿</td><td><img src="logo/yodobashi.png" alt="" loading="lazy">Yodobashi 新宿西口本店</td><td>Global Blue</td><td><b>2.3%</b></td><td>📝 可以在店裡直接領現金，但要再扣退稅額 5%（每筆 ¥150–500），還要登錄本人 VISA／Master 卡當擔保</td></tr><tr><td>Day 2 新宿</td><td><img src="logo/coins3.png" alt="" loading="lazy">3COINS ルミネエスト新宿</td><td>JPrefund</td><td><b>0.5%</b></td><td>📝 一定要註冊 JPrefund。12/07 起店家吸收、只收 0.5%。⚠ 如果店員叫你去 LUMINE 免稅櫃台，是 2.42%（沒確認走哪個）</td></tr><tr><td>Day 2 新宿</td><td><img src="logo/gu.png" alt="" loading="lazy"><img src="logo/uniqlo.png" alt="" loading="lazy">GU、UNIQLO</td><td>J-TaxRefund</td><td><b>1%</b></td><td>📝</td></tr><tr><td>Day 2 新宿</td><td><img src="logo/seria.png" alt="" loading="lazy">Seria 新宿マルイ アネックス</td><td>查不到</td><td><b>查不到</b></td><td>官網擋自動讀取；100 均買不到 ¥5,000 也退不了</td></tr><tr><td>Day 2 新宿</td><td><img src="logo/surugaya.png" alt="" loading="lazy">駿河屋</td><td>JPrefund（也接 J-TaxRefund）</td><td><b>1.5%（J-TaxRefund 4%）</b></td><td>📝 看收據上的 QR 是哪家</td></tr><tr><td>Day 2 新宿・澀谷</td><td><img src="logo/hands.png" alt="" loading="lazy">ハンズ（Ashimaru 鞋墊）</td><td>JPrefund</td><td><b>0.5%</b></td><td>📝 要註冊</td></tr><tr><td>Day 2 新宿</td><td><img src="logo/alpen.png" alt="" loading="lazy">Alpen TOKYO（Coleman 後背包）</td><td>JPrefund</td><td><b>2%</b></td><td>📝 要註冊</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/parco.png" alt="" loading="lazy">澀谷 PARCO</td><td>JPrefund</td><td><b>1.7%</b></td><td>📝 只有一張收據，林氏璧也列待確認</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/pokemon.png" alt="" loading="lazy">寶可夢中心（PARCO 內）</td><td>J-TaxRefund</td><td><b>1.5%</b></td><td>📝</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/nintendo.png" alt="" loading="lazy">Nintendo TOKYO</td><td>—</td><td><b>—</b></td><td>部落客和店員說不能退稅（沒寫日期），到店再問</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/jump.png" alt="" loading="lazy">JUMP SHOP</td><td>查不到</td><td><b>查不到</b></td><td>PARCO 用 JPrefund，但 JUMP SHOP 本身沒確認</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/mandarake.png" alt="" loading="lazy">まんだらけ（澀谷、秋葉原、池袋、中野）</td><td>JPrefund</td><td><b>約 1–1.5%</b></td><td>官網確認用 JPrefund；手續費只有 HK01 一篇。只能在買的那家店登錄，中野在服務櫃台辦</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/loft.png" alt="" loading="lazy">LOFT（澀谷、池袋）</td><td>官網沒寫</td><td><b>沒公布</b></td><td>✅ 官方免稅店名單有澀谷、池袋；官網只寫會扣手續費＋匯款費，沒寫多少，結帳時問</td></tr><tr><td>Day 2 澀谷</td><td><img src="logo/owndays.png" alt="" loading="lazy">OWNDAYS</td><td>Smaregi</td><td><b>1.86%</b></td><td>📝 只有澀谷一家的例子</td></tr><tr><td>多天</td><td><img src="logo/donki.png" alt="" loading="lazy">唐吉訶德（LEGEND WALKER 行李箱、猩猩按摩器也在這買）</td><td>J-TaxRefund</td><td><b>0%</b></td><td>✅ PPIH 官方（機場領現金的費用除外，可能不經通知取消）</td></tr><tr><td>多天</td><td><img src="logo/abcmart.png" alt="" loading="lazy">ABC-MART（HAWKINS 等鞋）</td><td>J-TaxRefund</td><td><b>1.5%</b></td><td>📝</td></tr><tr><td>Day 3 秋葉原</td><td><img src="logo/yodobashi.png" alt="" loading="lazy">Yodobashi Akiba</td><td>Global Blue</td><td><b>2.3%</b></td><td>📝 免稅櫃台 3F，9:30–22:00；店內領現金規則同新宿</td></tr><tr><td>Day 3 秋葉原</td><td><img src="logo/animate.png" alt="" loading="lazy">Animate（秋葉原、池袋本店）</td><td>Ocean</td><td><b>2.1%</b></td><td>📝 只有部分門市能退，到店確認；可能另收提領費（最低 ¥180）</td></tr><tr><td>Day 3 秋葉原</td><td><img src="logo/kuji.png" alt="" loading="lazy"><img src="logo/gashapon.png" alt="" loading="lazy">一番くじ、扭蛋</td><td>查不到</td><td><b>—</b></td><td>扭蛋機投幣沒有收據，應該不能退（推測）</td></tr><tr><td>Day 3 秋葉原</td><td><img src="logo/graniph.png" alt="" loading="lazy">graniph</td><td>查不到</td><td><b>—</b></td><td>官網沒提免稅</td></tr><tr><td>Day 3 阿美橫町</td><td><img src="logo/daikoku.png" alt="" loading="lazy">大國藥妝</td><td>J-TaxRefund</td><td><b>0%</b></td><td>📝</td></tr><tr><td>Day 3 阿美橫町</td><td><img src="logo/matsukiyo.png" alt="" loading="lazy">松本清</td><td>J-TaxRefund</td><td><b>0.33%</b></td><td>📝 只收匯款費（官方查不到）</td></tr><tr><td>Day 4 迪士尼</td><td><img src="logo/disney.png" alt="" loading="lazy">迪士尼樂園內</td><td>—</td><td><b>—</b></td><td>✅ 官方 FAQ：園內商品不免稅</td></tr><tr><td>Day 5 晴空塔</td><td><img src="logo/workman.png" alt="" loading="lazy">Workman Colors（晴空塔、太陽城）</td><td>JPrefund</td><td><b>1.5%</b></td><td>📝 要註冊</td></tr><tr><td>Day 5 東京車站</td><td><img src="logo/daimaru.png" alt="" loading="lazy">大丸東京（ハンズ 東京店在 8–10F）</td><td>Global Blue</td><td><b>最高 2.3%</b></td><td>✅ 官網；12F 免稅櫃台 10:00–20:00，館內當天收據可以合併滿 ¥5,000，要帶商品、收據、護照、付款的卡。退稅公司是林氏璧說的</td></tr><tr><td>Day 5 東京車站</td><td><img src="logo/ichibangai.png" alt="" loading="lazy">東京車站一番街（動漫人物街）</td><td>Global Blue</td><td><b>2.3%</b></td><td>📝 看各店有沒有加入；一番街免稅櫃台 10:00–21:00</td></tr><tr><td>Day 6 池袋</td><td><img src="logo/sunshine.png" alt="" loading="lazy">太陽城</td><td>各店不同</td><td><b>—</b></td><td>✅ 太陽城沒有共同免稅櫃台，每家店分開算 ¥5,000。⚠ 太陽城 12 月免稅名單沒有寶可夢中心 MEGA TOKYO，到店再問</td></tr><tr><td>Day 6 池袋</td><td><img src="logo/sundrug.png" alt="" loading="lazy">Sundrug</td><td>J-TaxRefund</td><td><b>0%</b></td><td>📝 ⚠ 有些分店收據只有 Global Blue 的 QR（上野那家 1.56%），看收據</td></tr><tr><td>Day 6 池袋</td><td><img src="logo/secondst.png" alt="" loading="lazy">2nd STREET</td><td>J-TaxRefund</td><td><b>1.5%</b></td><td>📝</td></tr><tr><td>Day 6 池袋</td><td><img src="logo/bic.png" alt="" loading="lazy">Bic Camera</td><td>J-TaxRefund</td><td><b>0%</b></td><td>✅ 官方 0 円（機場領現金那筆不吸收，可能不預告結束）</td></tr><tr><td>Day 6 池袋</td><td><img src="logo/cosme.png" alt="" loading="lazy">@cosme STORE 池袋 LUMINE</td><td>查不到</td><td><b>查不到</b></td><td>官網擋自動讀取；如果走 LUMINE 免稅櫃台是 2.42%，刷卡名義要跟護照一樣</td></tr>
+      </table></div>
+      <p class="note">查不到或被擋的：Seria、@cosme 官網擋自動讀取（沒硬闖）；graniph、JUMP SHOP、一番くじ、LOFT 的手續費金額查不到；Nintendo TOKYO 只有一篇沒日期的文章。手續費常在變，結帳時問「免税手数料はいくらですか？」（退稅手續費多少？）。</p>
+      <p class="note">來源：<a href="https://linshibi.com/?p=53059" target="_blank" rel="noopener">林氏璧 各店手續費總表</a>・<a href="https://www.threads.com/@linshibi/post/DgogsaiEbIR" target="_blank" rel="noopener">林氏璧 JPrefund 更新</a>（12/07）・<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00019.html" target="_blank" rel="noopener">觀光廳 ¥5,000 門檻</a>・<a href="https://www.loft.co.jp/pages/taxfreeshops/" target="_blank" rel="noopener">LOFT 免稅店名單</a>・<a href="https://www.lumine.ne.jp/taxfree/index.html" target="_blank" rel="noopener">LUMINE 免稅</a>・<a href="https://honichi.com/news/2026/12/03/ocean_tax_refund/" target="_blank" rel="noopener">Animate（Ocean）</a>・<a href="https://earth.mandarake.co.jp/info/tax_free-en.html" target="_blank" rel="noopener">まんだらけ 免稅</a>・<a href="https://www.daimaru.co.jp/tokyo/service/gaikoku.html" target="_blank" rel="noopener">大丸東京 免稅</a>・<a href="https://wisebook-one.jp/html/tokyoeki-1bangai/4465/" target="_blank" rel="noopener">東京車站一番街 導覽</a>・<a href="https://sunshinecity.jp/file/official/pdf/taxfree.pdf" target="_blank" rel="noopener">太陽城 免稅店名單（12 月）</a>・<a href="https://netshop.impress.co.jp/n/2026/11/02/16968" target="_blank" rel="noopener">Yodobashi 市區領現金</a>・<a href="https://faq-en.tokyodisneyresort.jp/answer/680ba054d7820362f46c7d8e" target="_blank" rel="noopener">迪士尼 FAQ</a>・<a href="https://www.lawson.co.jp/service/others/in/lang/en.html" target="_blank" rel="noopener">羅森 免稅</a>・<a href="https://uptogo.com.tw/%E6%97%85%E9%81%8A/%E6%9D%B1%E4%BA%AC%E4%BB%BB%E5%A4%A9%E5%A0%82%E6%9C%89%E5%85%8D%E7%A8%85%E5%97%8E%EF%BC%9F/" target="_blank" rel="noopener">Nintendo TOKYO（uptogo）</a></p>
+    </article>
+
+
+    <article class="card info-card" id="taxhow">
+      <h3>4. 你們這趟：退現金還是退卡</h3>
+      <ul class="tips">
+        <li><b>小額、懶得註冊</b>：J-TaxRefund（唐吉、Bic、UNIQLO、GU、藥妝）和 Global Blue（Yodobashi、大丸、一番街）的收據可以不註冊，12/30 在成田刷護照後直接領現金。現金機台會再扣：安檢前 Glory＝未稅價 1.1%；安檢後 Cash JAPAN＝退稅額 10%（每筆 ¥100–500）。</li>
+        <li><b>金額大的</b>（例如 UNIQLO 羽絨、Bic、Yodobashi）：上收據 QR 的退稅公司網站登錄，退到<b>熊本熊卡（JCB 日圓帳戶）</b>，省掉機場現金的手續費。林氏璧整理的讀者案例：J-TaxRefund、JPrefund、Global Blue 退到這張卡都是日圓全額入帳。網站會傳台灣手機簡訊，記得開漫遊收簡訊。</li>
+        <li><b>不要退 VISA／Master</b>：Global Blue 會換成台幣，案例實拿約 90%；J-TaxRefund 單筆退稅額未滿 ¥2,000 時，退 VISA 會多扣 US$0.7。</li>
+        <li><b>JPrefund 一定要註冊</b>（3COINS、Hands、Workman、駿河屋、Alpen、まんだらけ、PARCO）：買完當天掃收據 QR 登錄，選「機場現金領取」或退卡。成田的 Cash JAPAN 常領不到，先在安檢前 Glory 領。</li>
+        <li>行程上沒有 PIE VAT 的店（三井 Outlet、LaLaport、109、Montbell），不用管。</li>
+      </ul>
+      <p class="note">來源：<a href="https://linshibi.com/?p=53268" target="_blank" rel="noopener">林氏璧 佛系退稅</a>・<a href="https://linshibi.com/?p=53637" target="_blank" rel="noopener">林氏璧 退稅 FAQ</a>（12/19）・<a href="https://linshibi.com/?p=53470" target="_blank" rel="noopener">JPrefund</a>・<a href="https://www.glory.co.jp/files/user/selftaxrefund/pdf/STRterms_CN(tw)_20261101.pdf" target="_blank" rel="noopener">Glory 條款</a>・<a href="https://www.cashjapan.com/zh-tw/terms-and-conditions/" target="_blank" rel="noopener">Cash JAPAN 條款</a></p>
+    </article>
+
+  </section>
+  </div><!-- /page-tax -->
 
   <div id="page-kuji" hidden>
   <section id="kuji">
@@ -1168,7 +1272,7 @@ footer{margin-top:40px;padding-bottom:48px}
           <li>迪士尼一進園就先用 App 行動點餐，熱門餐廳沒點到會吃不到。<a href="https://www.threads.com/@tingjunglai/post/Da6q1JDEw5e" target="_blank" rel="noopener">原文</a></li>
           <li>迪士尼的表演餐廳要在一個月前預約。<a href="https://www.threads.com/@tdrvip66/post/De08IgDkr3h" target="_blank" rel="noopener">原文</a></li>
           <li>迪士尼海洋網友最推現烤窯烤披薩。<a href="https://www.threads.com/@immichelle12/post/DZepIrDkqu7" target="_blank" rel="noopener">原文</a></li>
-          <li>退稅新制：托運行李前先去海關機台刷護照（見「出發前必看」）。<a href="https://www.threads.com/@shih_ju1211/post/DgAT-rmDzrI" target="_blank" rel="noopener">原文</a></li>
+          <li>退稅新制：托運行李前先去海關機台刷護照（見<a href="#tax" data-goto="tax">「退稅」頁</a>）。<a href="https://www.threads.com/@shih_ju1211/post/DgAT-rmDzrI" target="_blank" rel="noopener">原文</a></li>
         </ol>
       </div>
       <div class="card">
@@ -1325,38 +1429,9 @@ footer{margin-top:40px;padding-bottom:48px}
     <h2>退稅、入境、網路</h2>
     <p class="lede">官方規定用觀光廳、日本海關、成田機場、數位廳官網核對（2026-12-08）；實際經驗來自 Threads 近半年的貼文，連結在每段下面。</p>
 
-    <article class="card info-card" id="taxrefund">
-      <h3>1. 退稅：2026-11-01 起是「先付稅、出境退」新制</h3>
-      <p class="note">你們 12/24–12/30 的旅程完全適用新制。網路上 11 月以前的退稅教學（結帳直接免稅、免稅袋不能拆）<b>已經過時</b>。</p>
-      <ol class="steps">
-        <li><b>買的時候</b>：同一家店同一天<b>未稅滿 ¥5,000</b> 才能退。結帳出示護照，或出示 Visit Japan Web 的「免稅 QR」，先付<b>含稅價</b>。（觀光廳）</li>
-        <li><b>收好收據</b>：店家會給有 QR 的單據，是各退稅公司的登錄頁。只想<b>退現金</b>的話，多數網友說可以不註冊，直接到機場刷護照。</li>
-        <li><b>不要拆來用</b>：消耗品（藥妝、食品）不用特殊包裝了，但在日本吃掉、用掉就不能退；同一張收據少一件，整張可能都不能退。購買後 90 天內要帶出日本。</li>
-        <li><b>12/30 成田 T2：托運行李前</b>，到第 2 航廈 3F（安檢前，05:30–23:00）的海關機台刷護照；或在 Visit Japan Web 連機場退稅專用 Wi-Fi 按確認。<b>綠燈</b>＝完成；<b>紅燈</b>＝要給海關看商品。<b>托運之後就不能辦</b>。（成田機場、觀光廳）</li>
-        <li><b>拿錢</b>：要現金的話，T2 有退日圓現金的機台：安檢前 3F（06:00–24:00），安檢後本館 3F 兩處、衛星樓 3F（都是 24 小時，CASH JAPAN）。要退信用卡就到店家指定的退稅公司網站登錄。（成田機場）</li>
-      </ol>
-      <div class="two">
-        <div>
-          <h4>Threads 上實際退過的人說</h4>
-          <ul class="tips">
-            <li>成田 T2：A 櫃台旁有一排確認機台，刷護照 2–3 秒綠燈；過安檢後往 61、71 號登機門的路上有 Cash Japan 機台。<a href="https://www.threads.com/@kai__816/post/Dgq0oaZiLZN" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@shih_ju1211/post/DgAT-rmDzrI" target="_blank" rel="noopener">原文</a></li>
-            <li><b>JPrefund</b>（阿卡將本舖、3COINS 等）的單，有人在 Cash Japan 機台領不到現金，要另外登錄退信用卡。<a href="https://www.threads.com/@h_o4fm3_h/post/Df6zbF7k9OB" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@beurlife.tw/post/Dgmzc_CgcZh" target="_blank" rel="noopener">原文</a></li>
-            <li>手續費各家不同：網友整理 Bic Camera、唐吉訶德、多慶屋是 0%，Yodobashi 0%，松本清 0.33%，GU 1%；機場領現金另有手續費，有人實際拿回約 75%。<a href="https://www.threads.com/@chiwawa_has_money/post/DfMuim1E72N" target="_blank" rel="noopener">原文</a>・<a href="https://www.threads.com/@rui.note/post/DfmPkevkvhn" target="_blank" rel="noopener">原文</a></li>
-            <li>要退信用卡的話，退稅網站常用<b>台灣手機簡訊</b>驗證：出國前先開「漫遊收簡訊」。<a href="https://www.threads.com/@juma_buy/post/Df9qUnoCIju" target="_blank" rel="noopener">原文</a></li>
-            <li>用 Visit Japan Web 在機場線上確認，一定要先連機場的退稅專用 Wi-Fi，不然會失敗。<a href="https://www.threads.com/@guineapig.00/post/DgnAOJXEQ7z" target="_blank" rel="noopener">原文</a></li>
-            <li>有人店家辦完退稅，消費卻沒出現在 Visit Japan Web，最後沒退到；結帳後到 VJW「退稅」頁確認有登錄。<a href="https://www.threads.com/@dr_chang_chien/post/Df7XkNDH1sR" target="_blank" rel="noopener">原文</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>你們這趟怎麼做</h4>
-          <ul class="tips">
-            <li>12/30 14:06 從大塚出發、15:01 到成田 T2，飛機 18:25：先去 3F 海關機台刷護照 → 再到虎航櫃台托運 → 過安檢後領現金。時間很充裕。</li>
-            <li>要退稅的東西（Bic Camera、唐吉訶德、藥妝）都集中在同一個行李箱，或放手提行李，紅燈時方便拿給海關看。</li>
-            <li>要退的戰利品不要先拆來吃或用。</li>
-          </ul>
-          <p class="note">官方：<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">觀光廳 旅客專頁</a>・<a href="https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm" target="_blank" rel="noopener">日本海關</a>・<a href="https://www.narita-airport.jp/ja/service/exchange/taxrefund/" target="_blank" rel="noopener">成田機場 退稅頁</a></p>
-        </div>
-      </div>
+    <article class="card info-card" id="taxmoved">
+      <h3>1. 退稅：整理在「退稅」頁</h3>
+      <p class="note">新制流程、4 大退稅公司手續費、行程上每家店用哪家退稅公司，都搬到 <a href="#tax" data-goto="tax"><b>退稅</b></a> 頁。</p>
     </article>
 
     <article class="card info-card" id="vjw">
@@ -2631,7 +2706,7 @@ $('#shimapanel').addEventListener('click',e=>{if(e.target.closest('a'))return;co
 $('#shimapanel').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('kshop')){e.preventDefault();sShow(e.target.dataset.ss,true)}});
 
 /* ---------- page switch（網址 #頁名 直接開那一頁，例如 #eat、#coupon） ---------- */
-const PAGES=['trip','coupon','card','jiho','buy','eat','notes','food','threads','info','kuji','pact'];
+const PAGES=['trip','coupon','card','jiho','buy','tax','eat','notes','food','threads','info','kuji','pact'];
 const closeMenus=()=>document.querySelectorAll('.pgdrop.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')});
 function showPage(p,scroll){
   PAGES.forEach(x=>{$('#page-'+x).hidden=p!==x});
