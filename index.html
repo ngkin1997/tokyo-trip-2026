@@ -834,7 +834,7 @@ footer{margin-top:40px;padding-bottom:48px}
       <div class="ph"><b>來回機票・住宿</b><span>12/24（四）– 12/30（三）</span></div>
       <div class="ticket">
         <span class="code">TPE</span><span class="mid">虎航 IT202</span><span class="code">NRT</span>
-        <span class="t">12/24 15:35 T1</span><span></span><span class="t r">19:35 T2</span>
+        <span class="t">12/24 15:35 T1</span><span></span><span class="t r">19:35 T2<br><small>延誤→約 20:25</small></span>
       </div>
       <div class="ticket">
         <span class="code">NRT</span><span class="mid">虎航 IT203</span><span class="code">TPE</span>
@@ -967,7 +967,7 @@ footer{margin-top:40px;padding-bottom:48px}
         <ul class="wxlist">
           <li><i>🏙️</i><span><b>最看天氣：</b>12/25 SHIBUYA SKY 屋頂、12/27 迪士尼海洋、12/28 早上淺草寺，都在戶外，海邊、高處體感更冷。帶暖暖包。</span></li>
           <li><i>☔</i><span><b>12/25 白天都在下雨（12/23 預報）：</b>tenki.jp 9 點起小雨，15 點前後最大（每小時約 3 mm），18 點後停，整天約 10 mm、降雨 90%；氣象廳 70%。最高只有 7°C，又濕又冷。Day 2 新宿、澀谷多在室內，傘一定要帶；SHIBUYA SKY 16:20 剛好在雨尾，屋頂下雨、強風會不會關閉官方規定未查，當天出發前看官網公告。HAWKINS 冷感款鞋底有通氣孔、會進水，這天換別雙。</span></li>
-          <li><i>🌦️</i><span><b>12/24 抵達日：</b>雨下在半夜到早上，9 點後轉晴，19:35 落地、晚上到飯店都是晴天。</span></li>
+          <li><i>🌦️</i><span><b>12/24 抵達日：</b>雨下在半夜到早上，9 點後轉晴，IT202 延誤約 20:25 落地，晚上到飯店都是晴天。</span></li>
           <li><i>⛅</i><span><b>12/26 不下雪了：</b>12/23 預報改成多雲時晴、0 mm（tenki.jp 40%、氣象廳多雲 40%），之前說的下午轉雪取消。</span></li>
           <li><i>🎆</i><span><b>12/27 迪士尼很冷：</b>浦安晴時多雲、0 mm，但最高只有 7°C、最低 0°C（氣象廳 晴時多雲 8°/1°、降雨 20%、信賴度 A）。20:30 看煙火在海邊吹風，帽子、手套、圍巾、暖暖包都帶。</span></li>
           <li><i>🥶</i><span><b>12/28–12/29 晴但很冷：</b>最低 -1～0°C，早上出門要穿最厚的。</span></li>
@@ -1699,7 +1699,7 @@ const THR={bouya:14,marushichi:10,yamabe:9,jojoen_sky:6,kiwamiya:6,mutekiya:4,ro
 const thrTag=k=>THR[k]?`<a class="etag thr" href="#threads" data-goto="threads">Threads 好評 ${THR[k]} 人</a>`:'';
 const resTag=k=>{const r=RESL[resOf(k)];return `<span class="etag res-${r[1]}">${r[0]}${RESNOTE[k]?'：'+esc(RESNOTE[k]):''}</span>`};
 const MEALS={
- 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（21:42 到大塚）',opts:['conv_famima','conv_seven','conv_lawson3','super_delid','super_shimadaya','super_maruetsu','super_seiyu','tori_otsuka'],def:'conv_famima'}],
+ 1:[{id:'d1d',label:'晚餐／宵夜',where:'飯店附近（IT202 延誤，約 22:44 到大塚）',opts:['conv_famima','conv_seven','conv_lawson3','super_delid','super_shimadaya','super_maruetsu','super_seiyu','tori_otsuka'],def:'conv_famima'}],
  2:[{id:'d2l',label:'午餐',where:'新宿（南口・東口一帶）',opts:['ichiran_shinjuku','fuunji','nakamuraya','seiohtei','ushigoro']},
     {id:'d2d',label:'晚餐',where:'澀谷（SHIBUYA SKY 看完）',opts:['kiraku','ichiran_shibuya','kenick','midori','araiya','morimoto'],def:'kiraku'}],
  3:[{id:'d3l',label:'午餐',where:'秋葉原',opts:['matsuya','honda','marugo','ethiopia','kubota','lemon_akiba'],def:'matsuya'},
@@ -1729,10 +1729,10 @@ ART.d7=`<svg viewBox="0 0 240 150" role="img" aria-label="鳥居與澀谷高樓"
 /* ---------- days（2026-12-06 購物動漫版：住 APA 山手大塚站前塔；美景只留淺草寺、SHIBUYA SKY；交通皆 Google 地圖 12/06 查） ---------- */
 const DAYS=[
 {n:1,date:'12/24',wd:'四',title:'抵達，直接回飯店',art:'d1',tags:['飛行日'],items:[
- {map:{pin:'nrt'},t:'15:35',x:'台灣虎航 IT202 桃園 T1 起飛，19:35 落地成田 T2。'},
- {map:{leg:0},t:'20:43',br:['skyliner'],x:'成田空港第2・第3航廈站搭 Skyliner，21:20 到日暮里，轉 JR 山手線到大塚。',go:'¥2,780／人（外國人網路優惠票 Skyliner 單程 ¥2,310）；下一班 21:03 → 22:01 到飯店'},
- {map:{pin:'hotel'},t:'21:42',br:['apa'],x:'到 APA 山手大塚站前塔，先放行李。',go:'大塚站南口走 4 分（270 m）'},
- {map:{w:['hotel','shimadaya']},t:'21:50',meal:'d1d',plan:'super_shimadaya',mt:'21:50–22:30',x:'晚餐：放完行李先到ローソン 大塚駅南口店問有沒有 Coleman 折疊傘，再去スーパーシマダヤ 大塚店買便當、熟食回飯店吃（開到 23:15）。',go:'飯店 → ローソン 直線約 220 m → シマダヤ 約 120 m → 飯店 約 210 m',stops:[{br:['lawson'],n:'ローソン 大塚駅南口店',d:'南大塚3-53-11・24 小時・問：「コールマンの折りたたみ傘、ありますか？」（象牙白 ¥2,980，見「要買的東西」）',pin:'lawsonotsuka'},{br:["jins"],n:"JINS アトレヴィ大塚店",opt:1,d:"眼鏡・大塚站 アトレヴィ大塚 3F（飯店旁）・官網 10:00–21:00・免稅・今晚到飯店已經關了，其他天早點回來可以去",pin:"jinsotsuka"}]}],meals:['super_shimadaya'],note:'到飯店已經 21 點多，這晚不排行程。'},
+ {map:{pin:'nrt'},t:'15:35',x:'台灣虎航 IT202 桃園 T1 起飛。⚠ 12/24 延誤：成田官網預計 20:25 到 T2（原 19:35，晚 50 分），83 號登機口。',go:'成田機場官網 12/24 16:41 查；起飛後再看一次'},
+ {map:{leg:0},t:'21:44',br:['skyliner'],x:'入境、領行李後，到 B1 成田空港第2・第3航廈站，用 Klook QR＋護照換票（21:00 後到 Skyliner 售票櫃台換；售票機發不了 10–15 分內要開的車），搭 Skyliner 80 號，22:23 到日暮里，22:30 轉 JR 山手線到大塚 22:40。',go:'Klook 票沒綁班次，換票時選車。出關快：21:24（178 號）→ 22:26 到飯店；慢：22:03（182 號）→ 23:03；再晚 22:23、23:03（末班）'},
+ {map:{pin:'hotel'},t:'22:44',br:['apa'],x:'到 APA 山手大塚站前塔，先放行李。',go:'大塚站南口走 4 分（270 m）'},
+ {map:{w:['hotel','shimadaya']},t:'22:50',meal:'d1d',plan:'super_shimadaya',mt:'22:50–23:15',x:'晚餐：放完行李先去スーパーシマダヤ 大塚店（23:15 關，先去這家）買便當、熟食，再到ローソン 大塚駅南口店（24 小時）問有沒有 Coleman 折疊傘。シマダヤ 來不及就買全家、Lawson。',go:'飯店 → シマダヤ 約 240 m → ローソン 約 120 m → 飯店 直線約 220 m',stops:[{br:['lawson'],n:'ローソン 大塚駅南口店',d:'南大塚3-53-11・24 小時・問：「コールマンの折りたたみ傘、ありますか？」（象牙白 ¥2,980，見「要買的東西」）',pin:'lawsonotsuka'},{br:["jins"],n:"JINS アトレヴィ大塚店",opt:1,d:"眼鏡・大塚站 アトレヴィ大塚 3F（飯店旁）・官網 10:00–21:00・免稅・今晚到飯店已經關了，其他天早點回來可以去",pin:"jinsotsuka"}]}],meals:['super_shimadaya'],note:'IT202 延誤 50 分，到飯店約 22:44，這晚不排行程。'},
 {n:2,date:"12/25",wd:"五",title:"新宿・澀谷：3COINS、GU、UNIQLO、Seria＋任天堂、寶可夢",art:"d7",tags:["3COINS・Seria","購物","美景①"],items:[{map:{leg:0},t:"09:04",x:"出飯店，大塚 09:08 搭 JR 山手線到新宿，走到ヨドバシカメラ 新宿西口本店。",go:"09:27 到，全程 23 分（步行 10 分），¥210"},{map:{pin:"yodohobby"},t:"09:30",br:["yodobashi"],x:"ヨドバシカメラ 新宿西口本店 ホビー・おもちゃ館（9:30 開門）：2F 角色周邊、收藏玩具，3F 模型、鋼彈周邊用品，5F 扭蛋機台；旁邊還有遊戲館。10:50 往風雲児走。",go:"官網營業 9:30–22:00"},{map:{leg:1},t:"11:00",meal:"d2l",plan:"fuunji",mt:"11:00–12:00",x:"午餐：風雲児 新宿本店（雞白湯魚介沾麵，Tabelog 3.76，不到 ¥1,000；11:00 開門，無固定公休，不收訂位；開門前到排第一輪）。",go:"10:50 從ヨドバシ ホビー館走 7 分（450 m）"},{map:{leg:2},t:"12:00",x:"新宿東口・新宿三丁目逛街（12:00–14:35，照下面順序走，每段 3–5 分）",go:"從風雲児走 12 分（800 m）到ルミネエスト",stops:[{br:["coins3"],n:"3COINS ルミネエスト新宿店",d:"ルミネエスト 3F・平日 11:00–21:00・可辦退稅・12:00–12:35",pin:"lumineest"},{br:["gu"],n:"GU 新宿フラッグス店",d:"Flags 7F 女裝、8F 男裝・11:00–21:00（Google 地圖）・走 3 分",pin:"guflags"},{br:["uniqlo"],n:"UNIQLO 新宿本店",d:"1–3F 超大型店・官網 10:00–22:00・可辦退稅・走 5 分",pin:"uniqloshinjuku"},{br:["seria"],n:"Seria 新宿マルイ アネックス店",d:"4F・平日 11:00–20:00・走 4 分",pin:"maruiannex"},{br:["surugaya"],n:"駿河屋 新宿マルイアネックス店",d:"同一棟・賈修二手 ¥4,900（12/08 網站）"},{br:["owndays"],n:"OWNDAYS 新宿マルイアネックス店",opt:1,d:"眼鏡・同一棟 4F（跟 Seria 同層）・官網平日 11:00–20:00",pin:"odshinjuku"},{br:["jins"],n:"JINS 新宿店",opt:1,d:"眼鏡・新宿三丁目・新宿3-1-20・官網 10:30–21:30・免稅",pin:"jinsshinjuku"}]},{map:{leg:6},t:"14:43",x:"新宿三丁目站搭副都心線到澀谷，逛澀谷十字路口一帶（15:00–16:10，16:10 前回到 Scramble Square）",go:"14:38 從マルイ アネックス出發，14:56 到，全程 18 分（步行 11 分），¥180",stops:[{br:["parco","jump","nintendo","pokemon","capcom"],n:"澀谷 PARCO",d:"6F JUMP SHOP、Nintendo TOKYO、Pokémon Center SHIBUYA、CAPCOM STORE（樓層以現場為準）",pin:"parcoshibuya"},{br:["mandarake"],n:"まんだらけ 渋谷店",d:"渋谷 BEAM B2F・極狐雷射推進型態 ¥9,350 起、オーバーレイデク約 ¥15,400"},{br:["loft"],n:"澀谷 LOFT",opt:1,d:"文具、美妝、雜貨・官網 11:00–21:00（12/30 前照常）",pin:"loftshibuya"},{br:["owndays"],n:"OWNDAYS 渋谷ロフト店",opt:1,d:"眼鏡・澀谷 LOFT 1F・官網 11:00–21:00",pin:"odshibuya"},{br:["jins"],n:"JINS 渋谷店",opt:1,d:"眼鏡・宇田川町31-1（澀谷 LOFT、MEGA 唐吉訶德旁）・官網 11:00–21:00・免稅",pin:"jinsshibuya"},{br:["linefriends"],n:"LINE FRIENDS SQUARE SHIBUYA（えもじの子（仮））",opt:1,d:"神南1-19-10 B1F～2F・官網 11:00–20:00・えもじの子（仮）新年款娃娃、吊飾、紅包袋（12/4 起），扭蛋 2 種只有這家；盲抽和紅包袋每人 3 個、其他每人 1 個",pin:"lfshibuya"},{br:["donki"],n:"MEGA 唐吉訶德 澀谷本店",opt:1,d:"藥妝、零食、伴手禮・官網 24 小時",pin:"donkishibuya"}]},{map:{pin:"sky"},t:"16:20",br:["sky"],x:"SHIBUYA SKY（門票已買，16:20 入場）：先上頂樓 SKY STAGE 看日落（約 16:30），17:00 後天全黑看夜景，大約待到 17:50。",go:"Scramble Square 14 樓入口，16:10 前到；手機準備好 QR code，頂樓風大要穿暖"},{map:{leg:7},t:"18:00",meal:"d2d",plan:"midori",mt:"18:00–19:30",x:"晚餐：梅丘寿司の美登利 渋谷店（Mark City 東館 4F，Tabelog 3.40，¥4,000–4,999）。TableCheck 訂 18:00（要選套餐、先付款；套餐用餐 90 分）。沒訂到就用 LINE 抽號碼牌（見訂房・訂位頁）。",go:"17:50 從 SHIBUYA SKY 走 4 分（300 m）"},{map:{leg:8},t:"19:39",br:["apa"],x:"澀谷搭 JR 山手線直達大塚。",go:"19:33 從美登利出發，20:01 到飯店，全程 28 分，¥210"}],meals:["fuunji","midori"]},
 {n:3,date:"12/26",wd:"六",title:"秋葉原動漫＋阿美橫町藥妝",art:"d3",tags:["動漫","扭蛋","藥妝"],items:[{map:{leg:0},t:"09:02",x:"出飯店，大塚 09:06 搭 JR 山手線直達秋葉原，走到友都八喜 Akiba。",go:"09:28 到，全程 26 分（步行 8 分），¥210"},{map:{pin:"yodo"},t:"09:30",br:["yodobashi"],x:"友都八喜 Akiba（ヨドバシ Akiba，9:30 開門）：6 樓玩具、模型、鋼彈。"},{map:{leg:1},t:"10:30",br:["animate"],x:"Animate 秋葉原（我英官方周邊；官網 1・2 號館每天 10:00–21:00）。",go:"從友都八喜走 7 分（450 m，沿中央通り）"},{map:{leg:2},t:"11:30",meal:"d3l",plan:"lemon_akiba",mt:"11:30–12:30",x:"午餐：牛たんの檸檬 秋葉原店（厚切牛舌，¥4,000–4,999；週六 11:30–15:00，可在日文版 Tabelog 免費線上訂位）。",go:"11:20 從 Animate 走 11 分（750 m）"},{map:{leg:3},t:"12:40",x:"秋葉原電器街逛街（12:50–16:00）：找公仔、扭蛋、一番賞",go:"從牛たんの檸檬走 12 分（800 m）到駿河屋本館",stops:[{br:["surugaya"],n:"駿河屋 秋葉原本館・駅前店",d:"外神田3-11-3・二手公仔、模型",pin:"surugaya"},{br:["mandarake"],n:"まんだらけ コンプレックス",d:"二手動漫、公仔（另外 Jungle、Lashinbang 碰運氣）"},{br:["kuji"],n:"一番くじ公式ショップ 秋葉原店",d:"站前 1 分"},{br:["graniph"],n:"graniph atré 秋葉原店",d:"atré 秋葉原1 3F・設計 T 恤、常有動漫聯名・10:00 開"},{n:"秋葉原扭蛋會館",d:"上千台扭蛋機"},{br:["donki"],n:"唐吉訶德 秋葉原店",opt:1,d:"藥妝、零食・官網 24 小時（部分樓層時間不同）",pin:"donkiakiba"},{br:["owndays"],n:"OWNDAYS 秋葉原ラジオ会館店",opt:1,d:"眼鏡・ラジオ会館 1F（電器街口前）・官網 10:00–20:00",pin:"odakiba"},{br:["jins"],n:"JINS ヨドバシAkiba店",opt:1,d:"眼鏡・ヨドバシAkiba 7F（早上 9:30 第一站同一棟）・官網 9:30–22:00・免稅",pin:"jinsyodoakiba"},{br:["jins"],n:"JINS アトレ秋葉原1店",opt:1,d:"眼鏡・アトレ秋葉原1 2F（graniph 在 3F）・官網 10:00–21:00・免稅",pin:"jinsatreakiba"}]},{map:{leg:4},t:"16:08",x:"末廣町站搭銀座線到上野廣小路，逛阿美橫町（藥妝、零食，16:15–17:15）",go:"16:02 從駿河屋本館出發，16:14 到，全程 12 分（步行 11 分），¥180；用走的 17 分（1.2 km）",stops:[{br:["daikoku"],n:"大國藥妝 上野阿美橫店",d:"上野4-6-10・官網 09:35–22:50",pin:"daikoku"},{br:["matsukiyo"],n:"松本清 上野阿美橫 Part1 店",d:"上野4-10-16・阿美橫商店街官網 09:30–23:00",pin:"matsukiyo"},{br:["owndays"],n:"OWNDAYS 上野マルイ店",opt:1,d:"眼鏡・上野マルイ 2F（上野站前、阿美橫町入口）・官網 11:00–20:00",pin:"odueno"},{br:["jins"],n:"JINS アトレ上野店",opt:1,d:"眼鏡・上野站 アトレ上野 1F・官網 10:00–21:00・免稅",pin:"jinsueno"},{br:["graniph"],n:"graniph 上野マルイ店",opt:1,d:"設計 T 恤、動漫聯名・上野マルイ B1（跟 OWNDAYS 同一棟）・官網 11:00–20:00",pin:"granueno"}]},{map:{leg:5},t:"17:30",meal:"d3d",plan:"ponta",mt:"17:30–19:00",x:"晚餐：ぽん多本家（1905，炸豬排，Tabelog 3.77；晚餐 ¥6,000–7,999；週六 16:30 開始、週一休，2 人以上可電話訂 +81 3-3831-2351）。",go:"17:15 從阿美橫町走 7 分（550 m）"},{map:{leg:6},t:"19:05",br:["apa"],x:"御徒町搭 JR 山手線回大塚。",go:"全程 23 分，¥210"}],meals:["lemon_akiba","ponta"]},
 {n:4,date:'12/27',wd:'日',title:'東京迪士尼海洋',art:'d4',tags:['整天','人潮相對少'],items:[
@@ -2036,7 +2036,7 @@ const PIN={
   sbt:{n:'シュガーバターの木 大丸東京店',q:'シュガーバターの木 大丸東京店'}
 };
 const LEGS={
-1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'20:43','20:43 → 21:20 日暮里 → 21:29 山手線 → 21:38 大塚 → 21:42 到飯店',2780,'¥2,780','只轉一次車；步行合計約 7 分；下一班 21:03 → 22:01']],
+1:[['nrt','hotel','r',['skyliner','walk','yamanote','walk'],'21:44','21:44 Skyliner 80 號 → 22:23 日暮里 → 22:30 山手線 → 22:40 大塚 → 22:44 到飯店',2780,'¥2,780','IT202 延誤改班（Yahoo 12/24 查）；前一班 21:24 → 22:26、下一班 22:03 → 23:03']],
 2:[['hotel','yodohobby','r',['walk','yamanote','walk'],'09:04','大塚 09:08 → 新宿，09:27 到，全程 23 分',210,'¥210','步行合計 10 分；9:30 開門'],
    ['yodohobby','fuunji','w',['walk'],'10:50','步行 7 分（450 m）',0,'免費','風雲児 11:00 開門'],
    ['fuunji','lumineest','w',['walk'],'12:00','步行 13 分（850 m）',0,'免費','3COINS 在ルミネエスト 3F'],
@@ -2455,7 +2455,7 @@ const KSTK='https://bandainamco-am.co.jp/chara_shop/ichibankuji-official-shop/NE
 const KFM='https://store.family.co.jp/points/';
 const KUJI=[
  {d:1,date:'12/24（四）',area:'晚上到大塚',stops:[
-  {t:'21:42',at:'到飯店（大塚）',shops:[
+  {t:'22:44',at:'到飯店（大塚）',shops:[
    {k:'fm',n:'ファミリーマート 大塚空蝉橋店',d:'南大塚3-30-6・24 小時・飯店走約 1 分',src:KFM+'59013'},
    {k:'fm',n:'ファミリーマート 大塚駅南口店',d:'南大塚2-45-8・24 小時・大塚站南口',src:KFM+'57363'}]}]},
  {d:2,date:'12/25（五）',area:'新宿・澀谷',stops:[
@@ -2748,7 +2748,7 @@ $('#buylist').addEventListener('change',async e=>{
 const SHO='https://www.shimamura.gr.jp/shop/map_detail_';
 const SHASA={n:'しまむら 浅草ROX・3G店',src:SHO+'0604.html'};
 const SHIMA=[
- {d:'Day 1・每晚',at:'大塚（飯店）',none:'飯店附近沒有；最近的椎名町、高田馬場店離飯店直線約 3 km，而且 21:42 到大塚時都打烊了。'},
+ {d:'Day 1・每晚',at:'大塚（飯店）',none:'飯店附近沒有；最近的椎名町、高田馬場店離飯店直線約 3 km，而且 12/24 約 22:44 到大塚時都打烊了。'},
  {d:'Day 2・12/25',at:'新宿・澀谷：附近沒有，要搭 2 站',shops:[
   {n:'しまむら 高田馬場店',d:'新宿区高田馬場1-28-7 ピーコックストア 2F・10:00–20:00・新宿搭山手線 2 站，早稲田口走 5 分',src:SHO+'0588.html'},
   {n:'しまむら 三軒茶屋店',d:'世田谷区三軒茶屋2-11-20・10:00–20:00・澀谷搭田園都市線 2 站，世田谷通り口走 5 分',src:SHO+'0591.html'}]},
@@ -2805,7 +2805,7 @@ showPage(PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'trip');
 
 /* ---------- transit ---------- */
 const T=[
-['12/24 晚','成田 T2 → 飯店','Skyliner → 日暮里轉 JR 山手線 → 大塚，走 4 分','20:43 → 21:42（下一班 21:03 → 22:01）','¥2,780'],
+['12/24 晚','成田 T2 → 飯店','Skyliner → 日暮里轉 JR 山手線 → 大塚，走 4 分','21:44 → 22:44（IT202 延誤改班；前一班 21:24、下一班 22:03）','¥2,780'],
 ['12/25','飯店 → 新宿（京王百貨店）','JR 山手線直達','全程 21 分','¥210'],
 ['12/25','新宿 → 澀谷','JR 埼京線（或山手線 15 分）','12 分','¥200'],
 ['12/25 晚','SHIBUYA SKY → 喜楽','步行','9 分（550 m）','免費'],
