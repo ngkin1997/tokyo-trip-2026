@@ -74,6 +74,8 @@ section{padding-top:72px;scroll-margin-top:72px}
 /* 要買的東西 */
 .buygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:22px}
 .buy{display:flex;gap:14px;align-items:flex-start}
+.bchk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px;font-size:.85rem;font-weight:800;cursor:pointer}.bchk input,.bonly input{width:20px;height:20px;accent-color:var(--accent);margin:0}.bchk small{font-weight:600;color:var(--muted)}.bonly{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+.card.buy.got{opacity:.6}.card.buy.got h3{text-decoration:line-through}#buylist.only .card.buy.got{display:none}
 .buyimg{flex:none;display:flex;flex-direction:column;gap:6px;width:116px}.buyimg a{cursor:zoom-in}.buyimg img{display:block;width:100%;height:116px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
 .buyimg img.blogo{height:72px;padding:18px}
 .buy h3{margin:0;font-size:1rem;line-height:1.35}.buy .zh{margin:2px 0 8px;font-size:.85rem;color:var(--muted)}
@@ -1039,6 +1041,7 @@ footer{margin-top:40px;padding-bottom:48px}
     <div class="eyebrow">要買的東西</div>
     <h2>購物清單（東京.docx）</h2>
     <p class="lede" id="buylede"></p>
+    <div class="votebar"><span class="vlabel">誰在勾</span><div class="vwho" id="buywho" role="group" aria-label="選擇勾選的人"><button type="button" data-who="Kin" aria-pressed="false">Kin</button><button type="button" data-who="Ming" aria-pressed="false">Ming</button></div><label class="bonly"><input type="checkbox" id="buyonly"> 只看還沒買的</label><span class="note" id="buystatus" role="status"></span></div>
     <div id="buylist"></div>
     <h3 style="margin-top:26px">思夢樂（しまむら）：每天行程附近</h3>
     <p class="lede">走路到得了的只有 <b>Day 5 淺草</b>（浅草 ROX・3G 店，離雷門約 330 m，行程上已列為可選）；Day 3 從秋葉原搭筑波快線 2 站也能到同一家。其他天最近的都要專程繞路。行程附近也沒有アベイル（Avail）。點店名，右邊地圖換成那家店。地址、營業時間是 2026-12-16 搜尋結果裡的思夢樂官網摘要（官網擋自動讀取，沒點進去核對），年末年始都還沒公告；距離是用地址換算的直線距離，都是「約」。</p>
@@ -2232,6 +2235,11 @@ const TB=p=>'https://tabelog.com/tokyo/'+p+'/';
 /* ---------- 投票（Google 試算表 Apps Script；每人每餐一票，用名字識別，不用登入） ---------- */
 const VOTE_URL='https://script.google.com/macros/s/AKfycbxumrosBJBeFy0ugHaHY93ZRrAfaj7Dbf_NCX9CkSaWkJ94V5nWyPpum6CPfe9N4QkFWQ/exec'; // 部署 vote-apps-script.gs 後的「網頁應用程式網址」
 let gv=[],vBusy=false,vName='';
+/* 要買的東西「已買」勾選：ponytail: 借用 votes 工作表（名字欄＝「買」＋品名雜湊、哪一餐固定 d0a、店家欄＝誰_月日時分），不用重新部署 Apps Script；品名改了勾選會掉 */
+const BUYMEAL='d0a';
+let bought={},bBusy=false;try{bought=JSON.parse(localStorage.getItem('tokyo-bought')||'{}')||{}}catch(e){}
+const bKey=n=>{let h=2166136261;for(const c of n){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return '買'+h.toString(36)};
+const bRec=v=>{const m=/^(\w+)_(\d\d)(\d\d)(\d\d)(\d\d)$/.exec(v);return m?`${m[1]} ${+m[2]}/${+m[3]} ${m[4]}:${m[5]} 勾`:''};
 const VOTERS=['Kin','Ming'];
 try{vName=localStorage.getItem('tokyo-vote-name')||''}catch(e){}
 if(!VOTERS.includes(vName))vName='';
@@ -2241,7 +2249,9 @@ async function vcall(params){
   if(!r.ok)throw new Error('HTTP '+r.status);
   const j=await r.json();if(!j.ok)throw new Error(j.error||'error');
   const all=Array.isArray(j.votes)?j.votes.filter(v=>v&&typeof v.name==='string'&&typeof v.meal==='string'&&typeof v.shop==='string'):[];
-  gv=all.filter(v=>v.name!==PLAN_NAME);
+  gv=all.filter(v=>v.name!==PLAN_NAME&&v.meal!==BUYMEAL);
+  const b={};all.filter(v=>v.meal===BUYMEAL).forEach(v=>{b[v.name]=v.shop});
+  if(JSON.stringify(b)!==JSON.stringify(bought)){bought=b;try{localStorage.setItem('tokyo-bought',JSON.stringify(b))}catch(e){}if($('#buylist').children.length)try{renderBuy()}catch(e){}}
   const p={};all.filter(v=>v.name===PLAN_NAME).forEach(v=>{p[v.meal]=v.shop});
   const changed=JSON.stringify(p)!==JSON.stringify(plan);plan=p;
   try{localStorage.setItem('tokyo-eat-picks',JSON.stringify(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v==='none'?'':v]))))}catch(e){}
@@ -2277,10 +2287,10 @@ function goEat(mealId){
   showPage('eat',false);renderEat();history.replaceState(null,'','#eat');
   const t=mealId&&document.getElementById('eat-'+mealId);(t||$('#page-eat')).scrollIntoView({behavior:'smooth'});
 }
-const paintWho=()=>document.querySelectorAll('#votename [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===vName)));paintWho();
+const paintWho=()=>document.querySelectorAll('#votename [data-who],#buywho [data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===vName)));paintWho();
 $('#votename').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;vName=b.dataset.who;try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}paintWho();setV('嗨 '+vName+'，可以投票了');renderEat()});
 /* 選餐廳頁、行程頁每 30 秒同步一次共用行程（分頁在背景時不跑，切回來馬上同步）；行程頁只有雲端有變才重畫 */
-const vPoll=()=>{if(document.hidden||vBusy||!VOTE_URL)return;if(!$('#page-eat').hidden||!$('#page-trip').hidden)loadVotes(true)};
+const vPoll=()=>{if(document.hidden||vBusy||!VOTE_URL)return;if(!$('#page-eat').hidden||!$('#page-trip').hidden||!$('#page-buy').hidden)loadVotes(true)};
 setInterval(vPoll,30000);
 document.addEventListener('visibilitychange',vPoll);
 if(VOTE_URL)loadVotes(true);
@@ -2549,7 +2559,13 @@ const BUY=[
    src:[['ululis 官方網路商店','https://h2o-shop.jp/products/waterconc-ex-repair-hairoil'],['@cosme','https://www.cosme.net/products/10252614/']]},
   {img:['buy/ululis-blackserum-oil.png'],sh:[['matsukiyo','Day 3 阿美橫町'],['daikoku','Day 3 阿美橫町'],['donki','Day 2 澀谷・Day 3 秋葉原・Day 5 淺草'],['sundrug','Day 6 池袋太陽城']],n:'ululis プレミアム ウォーターコンク ブラックセラム ヘアオイル 100mL',zh:'ululis 髮油・黑色 Black Serum：高強度受損修護・Black Fleur 花香',q:1,p:1650,
    pn:'官方網路商店 ¥1,650（含稅，100mL，2026-12-23 查），2026-02-27 發售的 Premium 系列，JAN 4571509303559。認黑色瓶身、寫「Premium」「Black Serum Hair Oil」；同系列還有洗髮精、護髮乳、髮膜，價格也是 ¥1,650，別拿錯。哪家有貨未查。圖：官方網路商店。',
-   src:[['ululis 官方網路商店','https://h2o-shop.jp/products/waterconc-premium-hairoil'],['ululis Premium 官網','https://www.ululis.jp/premium/']]}]},
+   src:[['ululis 官方網路商店','https://h2o-shop.jp/products/waterconc-premium-hairoil'],['ululis Premium 官網','https://www.ululis.jp/premium/']]},
+  {img:['buy/meiji-amino-collagen.jpg'],sh:[['matsukiyo','Day 3 阿美橫町'],['daikoku','Day 3 阿美橫町'],['sundrug','Day 6 池袋太陽城']],n:'明治 アミノコラーゲン 196g（約28日分）',zh:'明治 膠原蛋白粉 5000mg（白底粉紅袋，約 28 天份）',q:1,p:2158,
+   pn:'ANA Mall 網購 ¥2,158（含稅，2026-12-24 查）；明治官網沒寫建議售價。認白底粉紅袋、寫「アミノコラーゲン」「5000mg」「約28日分」，JAN 4902777313696；同系列還有プレミアム、Ca styles、NMN，價格不同別拿錯。哪家有貨未查。',
+   src:[['明治 商品頁','https://www.meiji.co.jp/products/beauty/4902777313696.html'],['ANA Mall ¥2,158','https://anamall.ana.co.jp/shop/g/g0075-10026021/']]},
+  {img:['buy/yukinoue.jpg'],n:'雪の上 YUKI NO UE 薬用美白オールインワンジェル 80g',zh:'雪之上 全效水凝霜（紅色罐）・医薬部外品',q:1,p:4268,
+   pn:'樂天網購 ¥4,268（含稅，80g，2026-12-24 查）。製造商ステップワールド（東京），主要賣台灣、香港、新加坡；日本實體店有沒有這款未查（同牌金色「雪の上 GOLD」ナイトジェル 40g ¥4,972 是 2025-09 起在折扣店、大型藥妝上架，是不同商品）。台灣屈臣氏也有賣，可以先比價。圖是你們給的截圖。',
+   src:[['樂天 ¥4,268','https://item.rakuten.co.jp/duck/003021/'],['薬事日報（雪の上 GOLD 上架）','https://www.yakuji.co.jp/entry122854.html']]}]},
  {cat:'衣服・雜貨',items:[
   {img:['buy/uniqlo-hybrid-coat.jpg'],sh:[['uniqlo','Day 2 新宿本店'],['uniqlo','Day 6 池袋60通り']],n:'ユニクロ ハイブリッドダウンコート（MEN）',zh:'UNIQLO Hybrid 羽絨大衣 男裝・XS–4XL',q:1,p:14900,
    pn:'UNIQLO 日本官網男裝大衣頁 ¥14,900（搜尋結果顯示）。同系列「ハイブリッドダウンパーカ（男女兼用）」12/17 前限時 ¥12,900，你們去的時候是不是特價未查。行程上：Day 2 UNIQLO 新宿本店、Day 6 池袋サンシャイン60通り店。圖是 UNIQLO 官方 2025 年款（商品編號 478278）的照片，今年店頭的款式可能略有不同。',
@@ -2685,7 +2701,10 @@ const BUY=[
    pn:'效能：疲勞恢復、預防；維持體力、集中力等。一天 1 瓶，睡前別喝。迪士尼日早上可以喝。',
    src:[['大正 官網','https://brand.taisho.co.jp/lipovitan/lipod/about/']],
    th:[['ddnotebook','2024-11','她買的是加強版リポビタンDハイパー，配クエン酸2700，「發現超好用」','https://www.threads.com/@ddnotebook/post/DCq_zyHPIie']]}]},
- {cat:'食物',items:[]},
+ {cat:'食物',items:[
+  {img:['buy/kokuto-karinto.jpg'],n:'山脇製菓 黒糖かりんとう（透明袋、紅標籤）',zh:'黑糖花林糖・標籤寫「コクとうまみがさえています。」',q:1,pt:'價格未查',
+   pn:'圖是你們給的照片，標籤右下角印章是「山脇製菓」。這款透明袋紅標籤的品名查不到；同廠「伝承匠の味 黒糖かりんとう 100g」「極上黒糖かりんとう 117g」Yodobashi 網購都是 ¥264（2026-12-24 查），包裝不一樣。哪裡有賣未查。',
+   src:[['Yodobashi 山脇製菓 かりんとう','https://www.yodobashi.com/?word=%E5%B1%B1%E8%84%87%E8%A3%BD%E8%8F%93%20%E3%81%8B%E3%82%8A%E3%82%93%E3%81%A8%E3%81%86']]}]},
  {cat:'泡湯的',items:[]}
 ];
 const yen=n=>'¥'+n.toLocaleString('en-US');
@@ -2694,12 +2713,25 @@ const yenR=a=>a.length>1&&a[0]!==a[1]?yen(a[0])+'–'+yen(a[1]).slice(1):yen(a[0
 function shopRow(sh){if(!sh||!sh.length)return '<div class="bsh"><i>哪裡買</i><span class="unk">未查</span></div>';return '<div class="bsh"><i>哪裡買</i>'+sh.map(([k,d])=>{const B=BRAND[k];return `<span class="shop${B.wide?' wide':''}" title="${esc(B.n)}"><img src="${B.img}" alt="" loading="lazy" referrerpolicy="no-referrer">${B.wide?'':`<b>${esc(B.n)}</b>`}${d?esc(d):''}</span>`}).join('')+'</div>'}
 function renderBuy(){
   const all=BUY.filter(c=>!c.ref).flatMap(c=>c.items);
-  $('#buylede').innerHTML=`共 ${all.length} 項，價格是單價參考價（含稅，2026-12-16 查），數量到時候自己決定。藥妝建議一次在同一家買：Day 3 阿美橫町松本清 ${cpnChips(['matsukiyo'])}，或 Day 6 池袋 Sundrug ${cpnChips(['sundrug'])}`;
+  const got=all.filter(i=>bought[bKey(i.n)]).length;
+  $('#buylede').innerHTML=`<b>已買 ${got}／${all.length}</b>（勾選 Kin、Ming 共用，存在 Google 試算表）。共 ${all.length} 項，價格是單價參考價（含稅，2026-12-16 查），數量到時候自己決定。藥妝建議一次在同一家買：Day 3 阿美橫町松本清 ${cpnChips(['matsukiyo'])}，或 Day 6 池袋 Sundrug ${cpnChips(['sundrug'])}`;
   $('#buylist').innerHTML=BUY.map(c=>{
     return `<div class="buycat"><h3>${esc(c.cat)}</h3><span>${c.ref?esc(c.note):c.items.length?c.items.length+' 項':'docx 裡還沒列東西'}</span></div>`+
-    (c.items.length?`<div class="buygrid">${c.items.map(i=>`<article class="card buy"><div class="buyimg">${i.logo?`<img class="blogo" src="${i.logo}" alt="${esc(i.n)}" loading="lazy">`:i.img.map(u=>`<a href="${u}" data-zoom data-cap="${esc(i.n)}" title="點一下放大"><img src="${u}" alt="${esc(i.n)}" loading="lazy"></a>`).join('')}</div><div><h3>${esc(i.n)}${i.opt?' <span class="etag">可選</span>':''}</h3><p class="zh">${esc(i.zh)}</p><div class="pr">${i.p?yenR([].concat(i.p)):`<small>${esc(i.pt)}</small>`}</div>${shopRow(i.sh)}<p class="pn">${esc(i.pn)}</p>${i.cpn?`<p class="pn">${cpnChips(i.cpn)}</p>`:''}${i.ul?i.ul.map(([h,l])=>`<div class="thlist"><span class="etag">${esc(h)}</span><ul>${l.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>・${esc(d)}</li>`).join('')}</ul></div>`).join(''):''}${i.th?`<div class="thlist"><span class="etag thr">Threads 心得 ${i.th.length} 篇</span><ul>${i.th.map(([h,d,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">@${esc(h)}</a>（${d}）${esc(t)}</li>`).join('')}</ul></div>`:''}<p class="pn">來源：${i.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p></div></article>`).join('')}</div>`:'');
+    (c.items.length?`<div class="buygrid">${c.items.map(i=>{const k=bKey(i.n),r=bought[k];return `<article class="card buy${r?' got':''}"><div class="buyimg">${i.logo?`<img class="blogo" src="${i.logo}" alt="${esc(i.n)}" loading="lazy">`:i.img.map(u=>`<a href="${u}" data-zoom data-cap="${esc(i.n)}" title="點一下放大"><img src="${u}" alt="${esc(i.n)}" loading="lazy"></a>`).join('')}</div><div><label class="bchk"><input type="checkbox" data-bk="${k}"${r?' checked':''}${bBusy?' disabled':''}> ${r?'已買':'還沒買'}${r&&bRec(r)?` <small>${esc(bRec(r))}</small>`:''}</label><h3>${esc(i.n)}${i.opt?' <span class="etag">可選</span>':''}</h3><p class="zh">${esc(i.zh)}</p><div class="pr">${i.p?yenR([].concat(i.p)):`<small>${esc(i.pt)}</small>`}</div>${shopRow(i.sh)}<p class="pn">${esc(i.pn)}</p>${i.cpn?`<p class="pn">${cpnChips(i.cpn)}</p>`:''}${i.ul?i.ul.map(([h,l])=>`<div class="thlist"><span class="etag">${esc(h)}</span><ul>${l.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>・${esc(d)}</li>`).join('')}</ul></div>`).join(''):''}${i.th?`<div class="thlist"><span class="etag thr">Threads 心得 ${i.th.length} 篇</span><ul>${i.th.map(([h,d,t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">@${esc(h)}</a>（${d}）${esc(t)}</li>`).join('')}</ul></div>`:''}<p class="pn">來源：${i.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('、')}</p></div></article>`}).join('')}</div>`:'');
   }).join('');
 }
+const bStat=t=>{$('#buystatus').textContent=t};
+$('#buywho').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;vName=b.dataset.who;try{localStorage.setItem('tokyo-vote-name',vName)}catch(err){}paintWho();bStat('嗨 '+vName+'，可以勾了')});
+$('#buyonly').addEventListener('change',e=>$('#buylist').classList.toggle('only',e.target.checked));
+$('#buylist').addEventListener('change',async e=>{
+  const cb=e.target.closest('[data-bk]');if(!cb)return;
+  const k=cb.dataset.bk,on=cb.checked;
+  if(!VOTERS.includes(vName)){cb.checked=!on;bStat('先在上面選你是 Kin 還是 Ming');$('#buywho').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!VOTE_URL||bBusy){cb.checked=!on;return}
+  const d=new Date(),z=x=>String(x).padStart(2,'0'),val=on?`${vName}_${z(d.getMonth()+1)}${z(d.getDate())}${z(d.getHours())}${z(d.getMinutes())}`:'';
+  bBusy=true;bStat('存檔中…');
+  try{await vcall({action:'vote',name:k,meal:BUYMEAL,shop:val});bStat(on?'已記錄：'+vName+' 買了':'已改回還沒買')}catch(err){bStat('沒有存上去（網路？），請再按一次')}
+  bBusy=false;renderBuy()});
 
 /* ---------- 思夢樂：每天行程附近（2026-12-16 查，官網摘要） ---------- */
 const SHO='https://www.shimamura.gr.jp/shop/map_detail_';
